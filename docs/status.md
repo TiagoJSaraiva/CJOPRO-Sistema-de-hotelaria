@@ -10,12 +10,13 @@ Git. Leia também o [plano em andamento](plans/2026-11-debug-real-stack.md) e as
 
 Fase 4 da depuração no sistema real, com novas features congeladas. Os defeitos com decisão
 tomada foram corrigidos, o Next foi atualizado para a 16.4.5 e a auditoria de segurança passa.
-`pnpm check:ci` passa. Faltam as três rodadas finais e a passada manual.
+As três rodadas finais passaram em 2026-11-08, a última só com reset real: 33 jornadas em dev e 14 em
+produção por rodada, varredura sem achados, invariantes sem violação, `pnpm check:ci` e `pnpm test:db`.
+Faltam o aceite dos S4 restantes e a passada manual.
 
 ## Próximos passos
 
-1. Rodar as três rodadas seguidas, a última com `JOURNEY_REAL_RESET=true`, além de
-   `pnpm check:ci` e `pnpm test:db`.
+1. Aceite dos S4 restantes pelo usuário.
 2. Passada manual do usuário, procurando o que está confuso, não o que está quebrado.
 3. Primeira feature depois da depuração: editor de versões de tarifa ([decisão](decisions/0009-tarifas-so-consulta.md)).
 
