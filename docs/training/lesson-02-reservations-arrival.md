@@ -8,9 +8,9 @@ o titular responde pela reserva, mas os acompanhantes também ficam hospedados.
 
 ## Preparação
 
-Para esta lição, inicie todos os serviços em um terminal com `pnpm dev`. O link
-de pré-chegada abre o site público na porta 3000; ele não estará disponível se
-somente PMS/backend estiverem rodando. O padrão local é
+Para esta lição, inicie os serviços em um terminal com `pnpm dev:pms-backend`. O
+link de pré-chegada abre o site público na porta 3000, que o comando sobe junto
+com PMS, booking engine e backend. O padrão local é
 `http://localhost:3000`, que só pode ser aberto no computador onde os serviços
 estão em execução. Consulte o [guia de desenvolvimento](../development-guide.md)
 se precisar configurar outra origem.
@@ -61,8 +61,8 @@ O quarto 101 está pronto; o 103 possui um bloqueio de limpeza programada.
    data da faixa **Limpeza programada**. O bloqueio deve explicar o motivo e o
    período. Isso não troca o quarto da reserva. Não use exceção para contorná-lo.
 5. No painel de `LOCAL-AUR-001`, clique em **Gerar link de pré-chegada** e em
-   **Abrir formulário público**. Se a página não abrir, confirme que `pnpm dev`
-   segue executando e que a porta 3000 responde. Na página pública, preencha titular com dados
+   **Abrir formulário público**. Se a página não abrir, confirme que
+   `pnpm dev:pms-backend` segue executando e que a porta 3000 responde. Na página pública, preencha titular com dados
    exclusivamente sintéticos: nome `Ana Treinamento`, tipo de documento
    `treinamento`, número `LOCAL-ANA-02`, nascimento `1990-01-10`; informe
    acompanhante `Bruno Treinamento` e horário previsto `14:00`.

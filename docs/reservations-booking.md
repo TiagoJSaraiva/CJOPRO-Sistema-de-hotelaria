@@ -143,7 +143,7 @@ inventar garantia.
 
 O mesmo painel gera o link de pré-chegada por 24 horas reais. O PMS usa
 `PUBLIC_SITE_URL` (padrão local `http://localhost:3000`); o app público precisa
-estar em execução na porta 3000. Um endereço localhost só abre no computador que
+estar em execução na porta 3000, como faz `pnpm dev:pms-backend`. Um endereço localhost só abre no computador que
 executa o app. Gerar outro acesso revoga o anterior. Após o envio público,
 **Atualizar envio** consulta o horário e as pessoas. O formulário não realiza
 check-in nem confirma pedidos especiais; a recepção pode atender uma chegada

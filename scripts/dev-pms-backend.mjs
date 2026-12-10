@@ -8,7 +8,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(SCRIPT_DIR, "..");
 const BACKEND_DIR = path.join(ROOT_DIR, "apps", "backend-service");
+const PUBLIC_PORT = 3000;
 const PMS_PORT = 3001;
+const BOOKING_PORT = 3333;
 const BACKEND_PORT = 3334;
 const READINESS_TIMEOUT_MS = readPositiveInteger(
   process.env.HOTEL_DEV_READINESS_TIMEOUT_MS,
@@ -19,8 +21,18 @@ const SHUTDOWN_GRACE_MS = 3_000;
 const EXPECTED_SUPABASE_KEY_PLACEHOLDER =
   "obtenha-com-pnpm-exec-supabase-status";
 
-let servicesProcess;
-let servicesExited;
+/**
+ * O link de pré-chegada abre o site público, que conversa com o booking engine; por isso os
+ * quatro serviços sobem juntos.
+ */
+export const DEV_SERVICES = [
+  { name: "site público", port: PUBLIC_PORT, readiness: "/" },
+  { name: "PMS", port: PMS_PORT, readiness: "/login" },
+  { name: "booking engine", port: BOOKING_PORT, readiness: "/health" },
+  { name: "backend", port: BACKEND_PORT, readiness: "/health" },
+];
+
+const services = [];
 let activeProcess;
 let activeProcessExited;
 let shutdownPromise;
@@ -107,8 +119,27 @@ export function backendConfigurationErrors(configured) {
   return errors;
 }
 
+/**
+ * O booking engine não carrega arquivos .env. Ele recebe o Supabase já validado do backend,
+ * para que os dois leiam o mesmo banco, e a porta fixa que o site público espera.
+ */
+export function bookingEngineEnvironment(
+  backendConfigured,
+  environment = process.env,
+) {
+  return {
+    ...environment,
+    PORT: String(BOOKING_PORT),
+    SUPABASE_URL: backendConfigured.SUPABASE_URL,
+    SUPABASE_SERVICE_ROLE_KEY:
+      backendConfigured.SUPABASE_SECRET_KEY ??
+      backendConfigured.SUPABASE_SERVICE_ROLE_KEY,
+  };
+}
+
 function validateBackendEnvironment() {
-  const errors = backendConfigurationErrors(resolveBackendConfiguration());
+  const configured = resolveBackendConfiguration();
+  const errors = backendConfigurationErrors(configured);
 
   if (errors.length > 0) {
     throw new Error(
@@ -117,6 +148,8 @@ function validateBackendEnvironment() {
         "preencha somente credenciais adequadas ao ambiente. Nenhum valor foi exibido.",
     );
   }
+
+  return configured;
 }
 
 function checkAddress(port, host) {
@@ -144,10 +177,7 @@ function checkAddress(port, host) {
 }
 
 async function validatePorts() {
-  for (const { port, service } of [
-    { port: PMS_PORT, service: "PMS" },
-    { port: BACKEND_PORT, service: "backend" },
-  ]) {
+  for (const { port, name: service } of DEV_SERVICES) {
     for (const host of ["127.0.0.1", "::1"]) {
       try {
         await checkAddress(port, host);
@@ -245,39 +275,62 @@ async function probe(url, deadline) {
   throw new Error(`Timeout aguardando ${url} (${lastError}).`);
 }
 
-function startServices() {
-  console.log("Iniciando PMS e backend...");
-  servicesProcess = spawnPnpm(
-    [
-      "--parallel",
-      "--filter",
-      "@hotel/pms",
-      "--filter",
-      "@hotel/backend-service",
-      "run",
-      "dev",
-    ],
-    { detached: process.platform !== "win32" },
+function trackService(child) {
+  const service = { child, exited: waitForExit(child) };
+  services.push(service);
+  return service;
+}
+
+function startServices(backendConfigured) {
+  console.log("Iniciando site público, PMS, booking engine e backend...");
+  const detached = process.platform !== "win32";
+  trackService(
+    spawnPnpm(
+      [
+        "--parallel",
+        "--filter",
+        "@hotel/public",
+        "--filter",
+        "@hotel/pms",
+        "--filter",
+        "@hotel/backend-service",
+        "run",
+        "dev",
+      ],
+      { detached },
+    ),
   );
-  servicesExited = waitForExit(servicesProcess);
-  return servicesProcess;
+  trackService(
+    spawnPnpm(["--filter", "@hotel/booking-engine-service", "run", "dev"], {
+      detached,
+      env: bookingEngineEnvironment(backendConfigured),
+    }),
+  );
+}
+
+function firstExit() {
+  return Promise.race(services.map((service) => service.exited));
+}
+
+function describeExit(result) {
+  return result.signal
+    ? `sinal ${result.signal}`
+    : `código ${result.code ?? "desconhecido"}`;
 }
 
 async function waitForServices() {
   const deadline = Date.now() + READINESS_TIMEOUT_MS;
-  const readiness = Promise.all([
-    probe(`http://127.0.0.1:${PMS_PORT}/login`, deadline),
-    probe(`http://127.0.0.1:${BACKEND_PORT}/health`, deadline),
-  ]).then(() => ({ ready: true }));
-  const exited = servicesExited.then((result) => ({ ready: false, result }));
+  const readiness = Promise.all(
+    DEV_SERVICES.map(({ port, readiness: route }) =>
+      probe(`http://127.0.0.1:${port}${route}`, deadline),
+    ),
+  ).then(() => ({ ready: true }));
+  const exited = firstExit().then((result) => ({ ready: false, result }));
   const outcome = await Promise.race([readiness, exited]);
 
   if (!outcome.ready) {
-    const detail = outcome.result.signal
-      ? `sinal ${outcome.result.signal}`
-      : `código ${outcome.result.code ?? "desconhecido"}`;
     throw new Error(
-      `O processo de desenvolvimento encerrou antes do readiness (${detail}).`,
+      `O processo de desenvolvimento encerrou antes do readiness (${describeExit(outcome.result)}).`,
     );
   }
 }
@@ -301,8 +354,14 @@ function isProcessGroupAlive(pid) {
 }
 
 async function terminateServices() {
-  const child = servicesProcess ?? activeProcess;
-  const exited = servicesExited ?? activeProcessExited;
+  const running =
+    services.length > 0
+      ? services
+      : [{ child: activeProcess, exited: activeProcessExited }];
+  await Promise.all(running.map(terminateProcess));
+}
+
+async function terminateProcess({ child, exited }) {
   if (!child?.pid) {
     return;
   }
@@ -367,10 +426,10 @@ function shutdown() {
 
 async function handleSignal(signal) {
   shutdownRequested = true;
-  console.log(`\n${signal} recebido. Encerrando PMS e backend...`);
+  console.log(`\n${signal} recebido. Encerrando os serviços...`);
   try {
     await shutdown();
-    console.log("PMS e backend encerrados; portas 3001 e 3334 liberadas.");
+    console.log(`Serviços encerrados; portas ${portList()} liberadas.`);
     process.exit(0);
   } catch (error) {
     console.error(`Falha ao encerrar os serviços: ${error.message}`);
@@ -378,28 +437,31 @@ async function handleSignal(signal) {
   }
 }
 
+function portList() {
+  const ports = DEV_SERVICES.map(({ port }) => String(port));
+  return `${ports.slice(0, -1).join(", ")} e ${ports.at(-1)}`;
+}
+
 async function main() {
-  validateBackendEnvironment();
+  const backendConfigured = validateBackendEnvironment();
   await validatePorts();
   if (!(await buildShared())) {
     await shutdownPromise;
     return;
   }
-  startServices();
+  startServices(backendConfigured);
   await waitForServices();
 
-  console.log("\nPMS e backend estão prontos:");
-  console.log(`- PMS: http://localhost:${PMS_PORT}/login`);
-  console.log(`- Backend: http://localhost:${BACKEND_PORT}/health`);
-  console.log("Pressione Ctrl+C uma vez para encerrar os dois serviços.");
+  console.log("\nServiços prontos:");
+  for (const { name, port, readiness } of DEV_SERVICES) {
+    console.log(`- ${name}: http://localhost:${port}${readiness}`);
+  }
+  console.log("Pressione Ctrl+C uma vez para encerrar todos os serviços.");
 
-  const result = await servicesExited;
+  const result = await firstExit();
   if (!shutdownRequested) {
-    const detail = result.signal
-      ? `sinal ${result.signal}`
-      : `código ${result.code ?? "desconhecido"}`;
     throw new Error(
-      `O processo de desenvolvimento encerrou inesperadamente (${detail}).`,
+      `O processo de desenvolvimento encerrou inesperadamente (${describeExit(result)}).`,
     );
   }
 }

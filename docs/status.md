@@ -4,7 +4,7 @@ Onde o trabalho está agora. Este arquivo é sobrescrito a cada etapa; o histór
 Git. Leia também o [plano em andamento](plans/2026-11-debug-real-stack.md) e as
 [decisões](decisions/README.md) da área antes de planejar.
 
-**Atualizado em:** 2026-11-07
+**Atualizado em:** 2026-12-09
 
 ## Etapa atual
 
@@ -13,6 +13,10 @@ tomada foram corrigidos, o Next foi atualizado para a 16.4.5 e a auditoria de se
 As três rodadas finais passaram em 2026-11-08, a última só com reset real: 33 jornadas em dev e 14 em
 produção por rodada, varredura sem achados, invariantes sem violação, `pnpm check:ci` e `pnpm test:db`.
 Faltam o aceite dos S4 restantes e a passada manual.
+
+Na passada manual da lição 2, o link de pré-chegada não abria: `pnpm dev:pms-backend` subia só PMS e
+backend. Agora ele sobe também o site público e o booking engine
+([decisão 0019](decisions/0019-dev-pms-backend-sobe-o-site-publico.md)).
 
 ## Próximos passos
 

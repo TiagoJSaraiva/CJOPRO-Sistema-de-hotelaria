@@ -43,17 +43,19 @@ CORS. Obtenha credenciais exclusivamente locais com `pnpm db:status`; não copie
 chaves para código, documentação ou logs.
 
 Para trabalhar no fluxo principal, execute `pnpm dev:pms-backend` na raiz. O
-comando valida as configurações do backend e as portas `3001`/`3334`, compila
-`@hotel/shared` uma vez e só anuncia as URLs depois que `/login` e `/health`
-respondem. PMS e backend permanecem vinculados ao terminal; um único `Ctrl+C`
-encerra toda a árvore e libera as duas portas. Ele não inicia nem encerra o
-Supabase.
+comando valida as configurações do backend e as portas `3000`/`3001`/`3333`/`3334`,
+compila `@hotel/shared` uma vez e só anuncia as URLs depois que o site público, o
+`/login` do PMS e os `/health` do booking engine e do backend respondem. Os quatro
+serviços permanecem vinculados ao terminal; um único `Ctrl+C` encerra toda a árvore
+e libera as portas. Ele não inicia nem encerra o Supabase.
 
-Jornadas que abrem o site público, como o link de pré-chegada da lesson-02,
-precisam também do app público na porta `3000`. Use `pnpm dev` para iniciar os
-workspaces em watch. `PUBLIC_SITE_URL=http://localhost:3000` só funciona no
-mesmo computador que executa o app; para abrir o link em outro dispositivo,
-configure uma origem acessível por ele.
+O site público e o booking engine sobem junto porque o link de pré-chegada da
+lesson-02 abre o site na porta `3000`, que chama o booking engine na `3333`. O
+booking engine não lê arquivos `.env`: o comando entrega a ele a URL e a chave do
+Supabase já validadas do backend, para que os dois usem o mesmo banco.
+`PUBLIC_SITE_URL=http://localhost:3000` só funciona no mesmo computador que
+executa o app; para abrir o link em outro dispositivo, configure uma origem
+acessível por ele.
 
 Use `pnpm dev` quando precisar de todos os workspaces em modo watch, inclusive
 o booking engine e a recompilação contínua de `@hotel/shared`. Para executar um

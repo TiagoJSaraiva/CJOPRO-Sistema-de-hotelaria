@@ -30,12 +30,13 @@ pnpm bootstrap
 pnpm dev:pms-backend
 ```
 
-O PMS usa a porta `3001`, o booking engine usa `3333`, o backend usa `3334` e
-a API local do Supabase usa `54321`. Copie o `.env.example` de cada aplicação
-para um arquivo local ignorado pelo Git antes de iniciar integrações reais.
-`pnpm dev:pms-backend` prepara o pacote compartilhado e mantém somente PMS e
-backend no terminal; um único `Ctrl+C` encerra ambos. Use `pnpm dev` quando
-precisar de todos os workspaces em modo watch, inclusive o pacote compartilhado.
+O site público usa a porta `3000`, o PMS usa `3001`, o booking engine usa `3333`,
+o backend usa `3334` e a API local do Supabase usa `54321`. Copie o `.env.example`
+de cada aplicação para um arquivo local ignorado pelo Git antes de iniciar
+integrações reais. `pnpm dev:pms-backend` prepara o pacote compartilhado e mantém
+site público, PMS, booking engine e backend no terminal; um único `Ctrl+C` encerra
+todos. Use `pnpm dev` quando precisar de todos os workspaces em modo watch,
+inclusive o pacote compartilhado.
 
 ## Validação
 

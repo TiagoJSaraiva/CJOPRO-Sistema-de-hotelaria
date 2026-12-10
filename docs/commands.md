@@ -5,27 +5,28 @@ atualizar arquivos acompanhados pelo Git.
 
 ## Ambiente, desenvolvimento e qualidade
 
-| Comando                | Finalidade                                                            | Requisito adicional                                    | Versionados |
-| ---------------------- | --------------------------------------------------------------------- | ------------------------------------------------------ | ----------- |
-| `pnpm bootstrap`       | instala o lockfile congelado e diagnostica o ambiente                 | runtime fixado                                         | não         |
-| `pnpm run doctor`      | valida versões, workspaces, lockfile e CLIs                           | nenhum                                                 | não         |
-| `pnpm dev`             | inicia os workspaces em modo watch                                    | `.env` conforme o serviço                              | não         |
-| `pnpm dev:pms-backend` | compila shared e inicia somente PMS e backend; `Ctrl+C` encerra ambos | configuração do backend; portas `3001` e `3334` livres | não         |
-| `pnpm build`           | compila todos os workspaces                                           | nenhum                                                 | não         |
-| `pnpm typecheck`       | verifica TypeScript                                                   | nenhum                                                 | não         |
-| `pnpm lint`            | valida scripts e código                                               | nenhum                                                 | não         |
-| `pnpm lint:scripts`    | valida a sintaxe dos orquestradores da raiz                           | nenhum                                                 | não         |
-| `pnpm clean`           | remove outputs de build conhecidos                                    | nenhum                                                 | não         |
-| `pnpm docs:check`      | valida documentação e instruções para agentes                         | nenhum                                                 | não         |
-| `pnpm check`           | executa docs, OpenAPI, lint, typecheck e build                        | nenhum                                                 | não         |
-| `pnpm check:full`      | acrescenta cobertura e E2E, agregando falhas                          | Chromium instalado                                     | não         |
-| `pnpm check:ci`        | acrescenta auditoria ao check completo                                | acesso ao registry                                     | não         |
+| Comando                | Finalidade                                                                          | Requisito adicional                                                    | Versionados |
+| ---------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------- |
+| `pnpm bootstrap`       | instala o lockfile congelado e diagnostica o ambiente                               | runtime fixado                                                         | não         |
+| `pnpm run doctor`      | valida versões, workspaces, lockfile e CLIs                                         | nenhum                                                                 | não         |
+| `pnpm dev`             | inicia os workspaces em modo watch                                                  | `.env` conforme o serviço                                              | não         |
+| `pnpm dev:pms-backend` | compila shared e inicia site, PMS, booking engine e backend; `Ctrl+C` encerra todos | configuração do backend; portas `3000`, `3001`, `3333` e `3334` livres | não         |
+| `pnpm build`           | compila todos os workspaces                                                         | nenhum                                                                 | não         |
+| `pnpm typecheck`       | verifica TypeScript                                                                 | nenhum                                                                 | não         |
+| `pnpm lint`            | valida scripts e código                                                             | nenhum                                                                 | não         |
+| `pnpm lint:scripts`    | valida a sintaxe dos orquestradores da raiz                                         | nenhum                                                                 | não         |
+| `pnpm clean`           | remove outputs de build conhecidos                                                  | nenhum                                                                 | não         |
+| `pnpm docs:check`      | valida documentação e instruções para agentes                                       | nenhum                                                                 | não         |
+| `pnpm check`           | executa docs, OpenAPI, lint, typecheck e build                                      | nenhum                                                                 | não         |
+| `pnpm check:full`      | acrescenta cobertura e E2E, agregando falhas                                        | Chromium instalado                                                     | não         |
+| `pnpm check:ci`        | acrescenta auditoria ao check completo                                              | acesso ao registry                                                     | não         |
 
 `pnpm run doctor -- --json` e `pnpm docs:check -- --json` fornecem saída
 estruturada. Use `pnpm run doctor`, pois `pnpm doctor` é um comando interno do pnpm 9.
 O comando `pnpm dev:pms-backend` compila `@hotel/shared` apenas na inicialização;
 reinicie-o após mudanças nesse pacote ou use `pnpm dev` para recompilação contínua.
-Ele não gerencia o Supabase e não possui comando separado de parada.
+Ele não gerencia o Supabase e não possui comando separado de parada. O booking engine
+recebe a URL e a chave do Supabase já validadas do backend, sem ler arquivos `.env` próprios.
 
 ## Espaço em disco
 

@@ -3,7 +3,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+  DEV_SERVICES,
   backendConfigurationErrors,
+  bookingEngineEnvironment,
   resolveBackendConfiguration,
 } from "../../../../scripts/dev-pms-backend.mjs";
 
@@ -103,6 +105,73 @@ describe("pnpm dev:pms-backend", () => {
       expect(() => resolveBackendConfiguration(directory, {})).toThrow(
         /o conteúdo não foi exibido/,
       );
+    });
+  });
+
+  describe("serviços iniciados", () => {
+    it("sobe o site público e o booking engine junto com PMS e backend", () => {
+      // O link de pré-chegada abre o site público (3000), que chama o booking engine (3333).
+      expect(
+        DEV_SERVICES.map(({ port, readiness }) => [port, readiness]),
+      ).toEqual([
+        [3000, "/"],
+        [3001, "/login"],
+        [3333, "/health"],
+        [3334, "/health"],
+      ]);
+    });
+  });
+
+  describe("ambiente do booking engine", () => {
+    it("usa o mesmo Supabase do backend e a porta 3333", () => {
+      const environment = { PORT: "3334", ALLOWED_ORIGINS: "http://x" };
+      expect(
+        bookingEngineEnvironment(VALID_BACKEND, environment),
+      ).toMatchObject({
+        PORT: "3333",
+        ALLOWED_ORIGINS: "http://x",
+        SUPABASE_URL: "http://127.0.0.1:54321",
+        SUPABASE_SERVICE_ROLE_KEY: SECRET,
+      });
+      expect(environment.PORT).toBe("3334");
+    });
+
+    it("aceita a chave do backend informada como service role", () => {
+      expect(
+        bookingEngineEnvironment(
+          {
+            ...VALID_BACKEND,
+            SUPABASE_SECRET_KEY: undefined,
+            SUPABASE_SERVICE_ROLE_KEY: "service-role-local",
+          },
+          {},
+        ).SUPABASE_SERVICE_ROLE_KEY,
+      ).toBe("service-role-local");
+    });
+
+    it("substitui um Supabase herdado do terminal pelo do backend", () => {
+      expect(
+        bookingEngineEnvironment(VALID_BACKEND, {
+          SUPABASE_URL: "https://remoto.example",
+          SUPABASE_SERVICE_ROLE_KEY: "outra",
+        }),
+      ).toMatchObject({
+        SUPABASE_URL: "http://127.0.0.1:54321",
+        SUPABASE_SERVICE_ROLE_KEY: SECRET,
+      });
+    });
+
+    it("segue o .env.local do backend quando o .env aponta para o remoto", () => {
+      const directory = serviceDirectory({
+        ".env":
+          "SUPABASE_URL=https://remoto.example\nSUPABASE_SECRET_KEY=remota\nPORT=3334\n",
+        ".env.local": `SUPABASE_URL=http://127.0.0.1:54321\nSUPABASE_SECRET_KEY=${SECRET}\n`,
+      });
+      const backend = resolveBackendConfiguration(directory, {});
+      expect(bookingEngineEnvironment(backend, {})).toMatchObject({
+        SUPABASE_URL: "http://127.0.0.1:54321",
+        SUPABASE_SERVICE_ROLE_KEY: SECRET,
+      });
     });
   });
 });
