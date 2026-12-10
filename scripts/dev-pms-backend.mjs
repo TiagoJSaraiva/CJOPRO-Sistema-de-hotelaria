@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import { parseEnv } from "node:util";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(SCRIPT_DIR, "..");
@@ -39,8 +39,8 @@ function readPositiveInteger(value, fallback, name) {
   return parsed;
 }
 
-function readEnvFile(filename) {
-  const envPath = path.join(BACKEND_DIR, filename);
+function readEnvFile(directory, filename) {
+  const envPath = path.join(directory, filename);
   if (!existsSync(envPath)) {
     return {};
   }
@@ -48,19 +48,27 @@ function readEnvFile(filename) {
   try {
     return parseEnv(readFileSync(envPath, "utf8"));
   } catch {
+    const relative = path.relative(ROOT_DIR, envPath).split(path.sep).join("/");
     throw new Error(
-      `Não foi possível interpretar apps/backend-service/${filename}. ` +
+      `Não foi possível interpretar ${relative}. ` +
         "Corrija a sintaxe do arquivo; o conteúdo não foi exibido para proteger secrets.",
     );
   }
 }
 
-function validateBackendEnvironment() {
-  const configured = {
-    ...readEnvFile(".env"),
-    ...process.env,
-    ...readEnvFile(".env.local"),
+/** Mesma precedência do backend: .env, depois o ambiente do processo, depois .env.local. */
+export function resolveBackendConfiguration(
+  directory = BACKEND_DIR,
+  environment = process.env,
+) {
+  return {
+    ...readEnvFile(directory, ".env"),
+    ...environment,
+    ...readEnvFile(directory, ".env.local"),
   };
+}
+
+export function backendConfigurationErrors(configured) {
   const errors = [];
 
   if (!configured.SUPABASE_URL) {
@@ -95,6 +103,12 @@ function validateBackendEnvironment() {
   } else if (configured.PORT !== String(BACKEND_PORT)) {
     errors.push("PORT deve ser exatamente 3334");
   }
+
+  return errors;
+}
+
+function validateBackendEnvironment() {
+  const errors = backendConfigurationErrors(resolveBackendConfiguration());
 
   if (errors.length > 0) {
     throw new Error(
@@ -390,21 +404,27 @@ async function main() {
   }
 }
 
-process.once("SIGINT", () => void handleSignal("SIGINT"));
-process.once("SIGTERM", () => void handleSignal("SIGTERM"));
+async function run() {
+  process.once("SIGINT", () => void handleSignal("SIGINT"));
+  process.once("SIGTERM", () => void handleSignal("SIGTERM"));
 
-try {
-  await main();
-} catch (error) {
   try {
-    await shutdown();
-  } catch (shutdownError) {
-    console.error(
-      `Falha adicional durante a limpeza: ${shutdownError.message}`,
-    );
+    await main();
+  } catch (error) {
+    try {
+      await shutdown();
+    } catch (shutdownError) {
+      console.error(
+        `Falha adicional durante a limpeza: ${shutdownError.message}`,
+      );
+    }
+    if (!shutdownRequested) {
+      console.error(`\nErro: ${error.message}`);
+      process.exitCode = 1;
+    }
   }
-  if (!shutdownRequested) {
-    console.error(`\nErro: ${error.message}`);
-    process.exitCode = 1;
-  }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
+  await run();
 }
