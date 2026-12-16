@@ -19,18 +19,14 @@ backend. Agora ele sobe também o site público e o booking engine
 ([decisão 0019](decisions/0019-dev-pms-backend-sobe-o-site-publico.md)).
 
 Em paralelo, a refatoração visual do PMS ficou fora do congelamento
-([decisão 0020](decisions/0020-refatoracao-visual-do-pms.md)). O piloto de Reservas foi aprovado e
-o design system já cobre todos os módulos do PMS. As capturas `win32` regeneradas esperam a revisão
-do usuário e ainda não foram versionadas, e as capturas `linux` do CI não foram regeneradas. Até
-lá, `pnpm test:visual` falha.
+([decisão 0020](decisions/0020-refatoracao-visual-do-pms.md)). O design system cobre todos os
+módulos do PMS, o usuário aprovou o visual e as capturas `win32` e `linux` foram versionadas.
 
 ## Próximos passos
 
-1. Revisão dos demais módulos pelo usuário; depois, versionar as capturas `win32` e regenerar as
-   `linux` ([design system](design-system.md)).
-2. Aceite dos S4 restantes pelo usuário.
-3. Passada manual do usuário, procurando o que está confuso, não o que está quebrado.
-4. Primeira feature depois da depuração: editor de versões de tarifa ([decisão](decisions/0009-tarifas-so-consulta.md)).
+1. Aceite dos S4 restantes pelo usuário.
+2. Passada manual do usuário, procurando o que está confuso, não o que está quebrado.
+3. Primeira feature depois da depuração: editor de versões de tarifa ([decisão](decisions/0009-tarifas-so-consulta.md)).
 
 ## Decisões pendentes
 
