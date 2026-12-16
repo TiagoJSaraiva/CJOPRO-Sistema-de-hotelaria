@@ -34,7 +34,7 @@ export function ChannelCreateForm() {
         </p>
       ) : null}
       {state.secret ? (
-        <div className="md:col-span-3 rounded-lg border border-amber-300 bg-amber-50 p-3">
+        <div className="md:col-span-3 rounded-lg border border-warn/30 bg-warn-soft p-3">
           <strong>Copie agora: este segredo aparece uma única vez.</strong>
           <output
             className="mt-2 block break-all font-mono"

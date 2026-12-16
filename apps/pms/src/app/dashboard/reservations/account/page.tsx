@@ -83,7 +83,7 @@ export default async function StayAccountPage({
         <h2 className="mt-0">Conta da estadia</h2>
         <p>Não foi possível carregar a conta. Tente novamente.</p>
         <Link
-          className="inline-flex rounded-lg border border-slate-300 bg-white px-3 py-2 no-underline"
+          className="inline-flex rounded-lg border border-line bg-white px-3 py-2 no-underline"
           href={`/dashboard/reservations/account?stay_id=${encodeURIComponent(params.stay_id)}`}
         >
           Tentar novamente
@@ -163,7 +163,7 @@ export default async function StayAccountPage({
           <div className="flex flex-wrap justify-between gap-3">
             <div>
               <h2 className="m-0">Quarto {account.room_number}</h2>
-              <p className="m-0 text-sm text-slate-600">
+              <p className="m-0 text-sm text-ink-muted">
                 {account.reservation_code} ·{" "}
                 {account.guest_name || "Hóspede não informado"}
               </p>
@@ -236,7 +236,7 @@ export default async function StayAccountPage({
             </thead>
             <tbody>
               {account.folio.entries.map((entry) => (
-                <tr className="border-t border-slate-200" key={entry.id}>
+                <tr className="border-t border-line" key={entry.id}>
                   <td className="py-2">
                     {formatHotelInstant(entry.posted_at, timeZone)}
                   </td>

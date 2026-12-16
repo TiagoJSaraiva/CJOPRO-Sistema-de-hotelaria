@@ -16,7 +16,7 @@ const ACTION_LABEL: Record<ClosureAction, string> = {
 };
 const MIN_REASON = 3;
 const buttonClass =
-  "cursor-pointer rounded-lg border border-[#d0d5dd] bg-white px-3 py-2 text-sm font-semibold text-[#344054] disabled:cursor-not-allowed disabled:opacity-60";
+  "cursor-pointer rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-ink disabled:cursor-not-allowed disabled:opacity-60";
 
 function SummaryLine({ label, value }: { label: string; value: number }) {
   return (
@@ -106,7 +106,7 @@ export function StayClosurePanel({
         </button>
       </div>
       {blockReasons.map((text) => (
-        <p className="m-0 text-xs text-[#52606d]" key={text}>
+        <p className="m-0 text-xs text-ink-muted" key={text}>
           {text}
         </p>
       ))}
@@ -114,7 +114,7 @@ export function StayClosurePanel({
         <div
           role="group"
           aria-label={`Confirmar ${ACTION_LABEL[action]}`}
-          className="grid gap-2 rounded-lg border border-[#e4e7ec] p-3"
+          className="grid gap-2 rounded-lg border border-line p-3"
         >
           <p className="m-0 text-sm">
             Encerra a estadia e a reserva e libera o quarto.
@@ -260,7 +260,7 @@ export function ClosureSettlement({
           </select>
         </label>
         {!cashSession ? (
-          <p className="m-0 text-xs text-[#52606d]">
+          <p className="m-0 text-xs text-ink-muted">
             Dinheiro exige uma sessão de caixa aberta por você.
           </p>
         ) : null}
@@ -294,7 +294,7 @@ export function ClosureSettlement({
           {refund ? "Registrar devolução" : "Registrar recebimento"}
         </button>
         {message ? (
-          <p className="m-0 text-sm text-[#8a3b12]" role="alert">
+          <p className="m-0 text-sm text-warn" role="alert">
             {message}
           </p>
         ) : null}

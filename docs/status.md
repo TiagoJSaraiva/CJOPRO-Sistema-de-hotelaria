@@ -4,7 +4,7 @@ Onde o trabalho está agora. Este arquivo é sobrescrito a cada etapa; o histór
 Git. Leia também o [plano em andamento](plans/2026-11-debug-real-stack.md) e as
 [decisões](decisions/README.md) da área antes de planejar.
 
-**Atualizado em:** 2026-12-09
+**Atualizado em:** 2026-12-16
 
 ## Etapa atual
 
@@ -18,11 +18,19 @@ Na passada manual da lição 2, o link de pré-chegada não abria: `pnpm dev:pms
 backend. Agora ele sobe também o site público e o booking engine
 ([decisão 0019](decisions/0019-dev-pms-backend-sobe-o-site-publico.md)).
 
+Em paralelo, a refatoração visual do PMS ficou fora do congelamento
+([decisão 0020](decisions/0020-refatoracao-visual-do-pms.md)). Já foram entregues o design system
+(tokens, fonte local e primitivas de layout), o menu lateral, o login, os componentes compartilhados e
+o piloto de Reservas. Os snapshots visuais regenerados esperam a revisão do usuário e ainda não foram
+versionados, então `pnpm test:visual` falha até essa aprovação.
+
 ## Próximos passos
 
-1. Aceite dos S4 restantes pelo usuário.
-2. Passada manual do usuário, procurando o que está confuso, não o que está quebrado.
-3. Primeira feature depois da depuração: editor de versões de tarifa ([decisão](decisions/0009-tarifas-so-consulta.md)).
+1. Revisão do piloto de Reservas pelo usuário; depois, versionar os snapshots e seguir módulo a
+   módulo ([design system](design-system.md)).
+2. Aceite dos S4 restantes pelo usuário.
+3. Passada manual do usuário, procurando o que está confuso, não o que está quebrado.
+4. Primeira feature depois da depuração: editor de versões de tarifa ([decisão](decisions/0009-tarifas-so-consulta.md)).
 
 ## Decisões pendentes
 

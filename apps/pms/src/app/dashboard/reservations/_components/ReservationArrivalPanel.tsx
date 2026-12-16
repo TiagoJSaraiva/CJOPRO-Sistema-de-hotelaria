@@ -183,19 +183,19 @@ export function ReservationArrivalPanel({
             {data.accommodations.map((item) => (
               <article
                 key={item.id}
-                className="rounded-lg border border-[#e4e7ec] bg-[#f8fafc] p-3"
+                className="rounded-lg border border-line bg-surface-sunken p-3"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                  <strong className="text-[#202939]">{item.room_type}</strong>
-                  <span className="text-xs text-[#52606d]">
+                  <strong className="text-ink">{item.room_type}</strong>
+                  <span className="text-xs text-ink-muted">
                     {formatDateDisplay(item.checkin_date)} →{" "}
                     {formatDateDisplay(item.checkout_date)}
                   </span>
                 </div>
-                <p className="mb-1 mt-2 text-sm text-[#344054]">
+                <p className="mb-1 mt-2 text-sm text-ink">
                   {item.adults} adulto(s) · {item.children} criança(s)
                 </p>
-                <p className="m-0 text-xs text-[#52606d]">
+                <p className="m-0 text-xs text-ink-muted">
                   {item.nights
                     .map(
                       (night) =>
@@ -209,13 +209,13 @@ export function ReservationArrivalPanel({
 
           <div
             data-usage-guide="arrival-guarantee"
-            className="grid gap-3 border-t border-[#e4e7ec] pt-3"
+            className="grid gap-3 border-t border-line pt-3"
           >
             <div>
-              <h5 className="m-0 text-sm font-semibold text-[#202939]">
+              <h5 className="m-0 text-sm font-semibold text-ink">
                 Sinal / adiantamento
               </h5>
-              <p className="mb-0 mt-1 text-xs text-[#52606d]">
+              <p className="mb-0 mt-1 text-xs text-ink-muted">
                 Política:{" "}
                 {guaranteePolicyLabel(
                   data.accommodations[0]?.guarantee_type ?? null,
@@ -249,7 +249,7 @@ export function ReservationArrivalPanel({
                 />
               </div>
             </div>
-            <p className="m-0 rounded-lg bg-[#f1f6f5] p-3 text-xs leading-relaxed text-[#344054]">
+            <p className="m-0 rounded-lg bg-lobby-soft p-3 text-xs leading-relaxed text-ink">
               Este controle registra dinheiro que o hotel já recebeu. Ele não
               envia cobrança Pix nem processa cartão. Antes do check-in, o
               adiantamento fica na reserva; na chegada, entra na conta da
@@ -261,7 +261,7 @@ export function ReservationArrivalPanel({
                   event.preventDefault();
                   void act("guarantees");
                 }}
-                className="grid gap-2 rounded-lg border border-[#e4e7ec] p-3"
+                className="grid gap-2 rounded-lg border border-line p-3"
               >
                 <label className="pms-field">
                   <span>Meio de pagamento recebido</span>
@@ -285,13 +285,13 @@ export function ReservationArrivalPanel({
                   </select>
                 </label>
                 {method === "cash" && cashSession ? (
-                  <p className="m-0 text-xs text-[#52606d]">
+                  <p className="m-0 text-xs text-ink-muted">
                     Será associado à sua sessão aberta:{" "}
                     {cashSession.registerName}.
                   </p>
                 ) : null}
                 {!cashSession ? (
-                  <p className="m-0 text-xs text-[#8a3b12]">
+                  <p className="m-0 text-xs text-warn">
                     Dinheiro exige uma sessão de caixa aberta por você; sem uma
                     sessão ativa, essa opção fica indisponível.
                   </p>
@@ -337,13 +337,13 @@ export function ReservationArrivalPanel({
           {canManagePrearrival ? (
             <div
               data-usage-guide="arrival-prearrival"
-              className="grid gap-2 border-t border-[#e4e7ec] pt-3"
+              className="grid gap-2 border-t border-line pt-3"
             >
               <div>
-                <h5 className="m-0 text-sm font-semibold text-[#202939]">
+                <h5 className="m-0 text-sm font-semibold text-ink">
                   Pré-chegada
                 </h5>
-                <p className="mb-0 mt-1 text-xs text-[#52606d]">
+                <p className="mb-0 mt-1 text-xs text-ink-muted">
                   {data.submission
                     ? `Recebida · chegada prevista ${data.submission.arrival_time || "não informada"}`
                     : "Ainda não enviada"}
@@ -358,7 +358,7 @@ export function ReservationArrivalPanel({
                 </p>
               </div>
               {data.guests.length ? (
-                <ul className="m-0 grid gap-1 pl-5 text-sm text-[#344054]">
+                <ul className="m-0 grid gap-1 pl-5 text-sm text-ink">
                   {data.guests.map((guest, index) => (
                     <li key={`${guest.role}-${index}`}>
                       {guest.role === "primary" ? "Titular" : "Acompanhante"}:{" "}
@@ -392,10 +392,8 @@ export function ReservationArrivalPanel({
                 </button>
               </div>
               {link ? (
-                <div className="grid gap-2 rounded-lg border border-[#cbdedb] bg-[#f4faf9] p-3">
-                  <span className="break-all text-xs text-[#344054]">
-                    {link}
-                  </span>
+                <div className="grid gap-2 rounded-lg border border-lobby/30 bg-lobby-soft p-3">
+                  <span className="break-all text-xs text-ink">{link}</span>
                   <div className="flex flex-wrap gap-2">
                     <a
                       href={link}
@@ -422,12 +420,12 @@ export function ReservationArrivalPanel({
                   </div>
                 </div>
               ) : null}
-              <p className="m-0 text-xs text-[#52606d]">
+              <p className="m-0 text-xs text-ink-muted">
                 O link vale 24 horas. Enviar os dados não confirma pedidos
                 especiais nem faz check-in.
               </p>
               {localSiteHost(publicSiteUrl) ? (
-                <p className="m-0 rounded-lg bg-[#fff9eb] p-3 text-xs text-[#7a4b00]">
+                <p className="m-0 rounded-lg bg-warn-soft p-3 text-xs text-warn">
                   Link local: mantenha o site público em execução com{" "}
                   <code>pnpm dev</code>. Endereços localhost abrem somente no
                   computador onde o site está rodando.
@@ -439,11 +437,7 @@ export function ReservationArrivalPanel({
       ) : (
         <p>Consultando preparação da chegada…</p>
       )}
-      <p
-        role="status"
-        aria-live="polite"
-        className="m-0 text-sm text-[#344054]"
-      >
+      <p role="status" aria-live="polite" className="m-0 text-sm text-ink">
         {message}
       </p>
     </PanelSection>

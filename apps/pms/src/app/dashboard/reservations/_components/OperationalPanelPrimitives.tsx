@@ -7,48 +7,50 @@ export type StatusMeta = {
   toneClassName: string;
 };
 
+// `color` pinta a barra do calendário com texto branco: todas passam de 4,5:1 de contraste.
+// Estados encerrados ficam neutros para o olho ir primeiro ao que ainda exige ação.
 export const DEFAULT_STATUS_META: StatusMeta = {
   label: "Pendente",
-  color: "#9a5b00",
-  toneClassName: "border-[#f5c56e] bg-[#fff8e8] text-[#8a5a00]",
+  color: "#8a5a00",
+  toneClassName: "border-warn/30 bg-warn-soft text-warn",
 };
 
 export const STATUS_META: Record<string, StatusMeta> = {
   pending: DEFAULT_STATUS_META,
   confirmed: {
     label: "Confirmada",
-    color: "#166534",
-    toneClassName: "border-[#93d6b5] bg-[#effaf4] text-[#176c43]",
+    color: "#1c6234",
+    toneClassName: "border-ok/30 bg-ok-soft text-ok",
   },
   checked_in: {
     label: "Checked-in",
-    color: "#1d4ed8",
-    toneClassName: "border-[#9cc9ff] bg-[#eef6ff] text-[#1b5fa7]",
+    color: "#1d4c75",
+    toneClassName: "border-info/30 bg-info-soft text-info",
   },
   checked_out: {
     label: "Checked-out",
-    color: "#0f766e",
-    toneClassName: "border-[#99d8d1] bg-[#edfafa] text-[#0a5f58]",
+    color: "#5e6e6a",
+    toneClassName: "border-line bg-surface-sunken text-ink-muted",
   },
   canceled: {
     label: "Cancelada",
-    color: "#9a3412",
-    toneClassName: "border-[#fdba74] bg-[#fff7ed] text-[#9a4b00]",
+    color: "#7a6f66",
+    toneClassName: "border-dashed border-line-strong bg-surface text-ink-muted",
   },
   no_show: {
     label: "No-show",
-    color: "#475569",
-    toneClassName: "border-[#d2d6db] bg-[#f4f6f8] text-[#52606d]",
+    color: "#a1261e",
+    toneClassName: "border-danger/30 bg-danger-soft text-danger",
   },
   blocked: {
     label: "Bloqueada",
-    color: "#b91c1c",
-    toneClassName: "border-[#f2a2a2] bg-[#fff2f2] text-[#a12b2b]",
+    color: "#3b4a47",
+    toneClassName: "border-ink/20 bg-ink/10 text-ink",
   },
   maintenance: {
     label: "Manutenção",
-    color: "#b91c1c",
-    toneClassName: "border-[#f2a2a2] bg-[#fff2f2] text-[#a12b2b]",
+    color: "#3b4a47",
+    toneClassName: "border-ink/20 bg-ink/10 text-ink",
   },
 };
 
@@ -115,7 +117,7 @@ export function StatusPill({
 
   return (
     <span
-      className={`rounded-full border px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold ${meta.toneClassName}`}
+      className={`inline-flex w-fit items-center whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-semibold ${meta.toneClassName}`}
     >
       {meta.label}
     </span>
@@ -125,10 +127,8 @@ export function StatusPill({
 export function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
-        {label}
-      </span>
-      <strong className="mt-[0.2rem] block truncate text-[0.92rem] font-semibold text-[#202939]">
+      <span className="block text-xs text-ink-muted">{label}</span>
+      <strong className="mt-0.5 block truncate text-[0.9375rem] font-semibold text-ink">
         {value}
       </strong>
     </div>
@@ -145,15 +145,11 @@ export function PanelSection({
   children: ReactNode;
 }) {
   return (
-    <section className="grid gap-3 rounded-lg border border-[#e4e7ec] bg-white p-3">
+    <section className="grid gap-3 border-t border-line-soft pt-4">
       <div>
-        <h4 className="m-0 text-[0.95rem] font-semibold text-[#121926]">
-          {title}
-        </h4>
+        <h4 className="m-0 text-[0.9375rem] font-semibold text-ink">{title}</h4>
         {description ? (
-          <p className="mb-0 mt-[0.25rem] text-[0.82rem] text-[#52606d]">
-            {description}
-          </p>
+          <p className="mb-0 mt-0.5 text-sm text-ink-muted">{description}</p>
         ) : null}
       </div>
       {children}
@@ -173,20 +169,20 @@ export function PaymentSummaryCard({
   tone?: "neutral" | "good" | "danger";
 }) {
   const toneClassName = {
-    neutral: "border-[#e4e7ec] bg-[#f8fafc] text-[#202939]",
-    good: "border-[#b6e4cb] bg-[#f1fbf5] text-[#176c43]",
-    danger: "border-[#f3b2b2] bg-[#fff5f5] text-[#b42318]",
+    neutral: "text-ink",
+    good: "text-ok",
+    danger: "text-danger",
   }[tone];
 
   return (
-    <article className={`rounded-lg border p-3 ${toneClassName}`}>
-      <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
-        {label}
-      </span>
-      <strong className="mt-1 block truncate text-[0.98rem] leading-tight">
+    <article className="rounded-control bg-surface-sunken px-3 py-2.5">
+      <span className="block text-xs text-ink-muted">{label}</span>
+      <strong
+        className={`mt-1 block truncate text-base leading-tight tabular-nums ${toneClassName}`}
+      >
         {value}
       </strong>
-      <span className="mt-1 block truncate text-[0.76rem] text-[#52606d]">
+      <span className="mt-0.5 block truncate text-xs text-ink-muted">
         {detail}
       </span>
     </article>

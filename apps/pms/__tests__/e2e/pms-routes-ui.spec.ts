@@ -1,4 +1,3 @@
-import { resolve } from "node:path";
 import type { BrowserContext, Page } from "@playwright/test";
 import { expect, test } from "./axe-test";
 import { closeMainNavigation, openMainNavigation } from "./navigation";
@@ -495,17 +494,6 @@ test.describe("PMS UI quality", () => {
     { tag: TEST_TAGS },
     async ({ page, context, baseURL, auditAccessibility }) => {
       test.setTimeout(90_000);
-      await page.route("**/_next/image?*", async (route) => {
-        if (
-          new URL(route.request().url()).searchParams.get("url") ===
-          "/img/logo.png"
-        ) {
-          await route.fulfill({
-            path: resolve("public/img/logo.png"),
-            contentType: "image/png",
-          });
-        } else await route.continue();
-      });
       await preparePage(page);
       await authenticate(
         context,
@@ -606,13 +594,6 @@ test.describe("PMS UI quality", () => {
       );
       await page.evaluate(() => window.scrollTo(0, 0));
       await stabilizeVisualState(page);
-      await expect
-        .poll(async () =>
-          page
-            .getByRole("img", { name: "PMS Hotelaria" })
-            .evaluate((image) => (image as HTMLImageElement).naturalWidth),
-        )
-        .toBeGreaterThan(0);
       await expect(page).toHaveScreenshot("reservations-calendar.png");
     },
   );

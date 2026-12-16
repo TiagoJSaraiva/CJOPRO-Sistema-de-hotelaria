@@ -91,12 +91,9 @@ const LEGEND_ITEMS: Array<{ key: string; label: string }> = [
   { key: "blocked", label: "Bloqueada" },
 ];
 
-const secondaryButtonClassName =
-  "cursor-pointer rounded-lg border border-[#d2d6db] bg-white px-[0.75rem] py-[0.5rem] font-semibold text-[#344054] disabled:cursor-not-allowed disabled:bg-[#eef2f6] disabled:text-[#98a2b3]";
-const primaryButtonClassName =
-  "cursor-pointer rounded-lg border border-[#14564c] bg-[#1b7a6c] px-[0.75rem] py-[0.5rem] font-semibold text-white disabled:cursor-not-allowed disabled:border-[#d2d6db] disabled:bg-[#eef2f6] disabled:text-[#98a2b3]";
-const panelActionButtonClassName =
-  "cursor-pointer rounded-lg border border-[#d2d6db] bg-white px-[0.65rem] py-[0.45rem] text-[0.82rem] font-semibold text-[#344054] disabled:cursor-not-allowed disabled:bg-[#eef2f6] disabled:text-[#98a2b3]";
+const secondaryButtonClassName = "pms-button-secondary";
+const primaryButtonClassName = "pms-button-primary";
+const panelActionButtonClassName = "pms-button-secondary pms-button-sm";
 
 type SelectionSide = "checkin" | "checkout" | "full";
 type CellOccupancy = {
@@ -131,42 +128,39 @@ function MetricCard({
   detail: string;
   tone?: "neutral" | "good" | "danger" | "warning";
 }) {
-  const toneClassName = {
-    neutral: "border-[#d9dfe7] bg-white text-[#202939]",
-    good: "border-[#b6e4cb] bg-[#f1fbf5] text-[#176c43]",
-    danger: "border-[#f3b2b2] bg-[#fff5f5] text-[#b42318]",
-    warning: "border-[#f5d08a] bg-[#fff9eb] text-[#8a5a00]",
+  // O tom marca só o número: o cartão continua neutro para não competir com o mapa.
+  const valueToneClassName = {
+    neutral: "text-ink",
+    good: "text-ok",
+    danger: "text-danger",
+    warning: "text-warn",
   }[tone];
 
   return (
-    <article
-      className={`rounded-lg border p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${toneClassName}`}
-    >
-      <span className="block text-[0.76rem] font-semibold uppercase tracking-[0.05em] text-[#52606d]">
-        {label}
-      </span>
-      <strong className="mt-2 block text-[1.45rem] leading-tight">
-        {value}
-      </strong>
-      <p className="mb-0 mt-2 text-[0.86rem] text-[#52606d]">{detail}</p>
+    <article className="pms-kpi">
+      <span className="pms-kpi-label">{label}</span>
+      <strong className={`pms-kpi-value ${valueToneClassName}`}>{value}</strong>
+      <p className="pms-kpi-detail">{detail}</p>
     </article>
   );
 }
 
 function getSegmentButtonClassName(active: boolean): string {
   return active
-    ? "rounded-md border border-[#0f766e] bg-[#ddf5f2] px-[0.65rem] py-[0.45rem] font-semibold text-[#0a5f58]"
-    : "rounded-md border border-transparent bg-transparent px-[0.65rem] py-[0.45rem] font-semibold text-[#52606d]";
+    ? "rounded-md border border-lobby bg-lobby-soft px-[0.65rem] py-[0.45rem] font-semibold text-lobby"
+    : "rounded-md border border-transparent bg-transparent px-[0.65rem] py-[0.45rem] font-semibold text-ink-muted";
 }
+
+const SELECTED_CELL = "rgb(var(--pms-lobby) / 0.2)";
 
 function getSelectedCellBackground(
   selectedSide: SelectionSide | undefined,
 ): string | undefined {
-  if (selectedSide === "full") return "#c7f8df";
+  if (selectedSide === "full") return SELECTED_CELL;
   if (selectedSide === "checkin")
-    return "linear-gradient(90deg, transparent 0%, transparent 50%, #c7f8df 50%, #c7f8df 100%)";
+    return `linear-gradient(90deg, transparent 0%, transparent 50%, ${SELECTED_CELL} 50%, ${SELECTED_CELL} 100%)`;
   if (selectedSide === "checkout")
-    return "linear-gradient(90deg, #c7f8df 0%, #c7f8df 50%, transparent 50%, transparent 100%)";
+    return `linear-gradient(90deg, ${SELECTED_CELL} 0%, ${SELECTED_CELL} 50%, transparent 50%, transparent 100%)`;
   return undefined;
 }
 
@@ -705,9 +699,9 @@ export function ReservationsCalendarBoard({
   }
 
   return (
-    <section className="grid gap-4" data-testid="reservations-calendar-board">
+    <section className="pms-stack" data-testid="reservations-calendar-board">
       <section
-        className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+        className="pms-auto-grid gap-3 [--pms-grid-min:14rem]"
         data-testid="reservation-summary-metrics"
       >
         <MetricCard
@@ -736,13 +730,13 @@ export function ReservationsCalendarBoard({
         />
       </section>
 
-      <section className="rounded-lg border border-[#d9dfe7] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+      <section className="pms-surface-card">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="m-0 text-[1rem] font-semibold text-[#121926]">
+            <h2 className="m-0 text-[1rem] font-semibold text-ink">
               Mapa de disponibilidade
             </h2>
-            <p className="mb-0 mt-[0.25rem] text-[0.88rem] text-[#52606d]">
+            <p className="mb-0 mt-[0.25rem] text-[0.88rem] text-ink-muted">
               Selecione células livres para montar uma reserva ou abra uma
               estadia existente.
             </p>
@@ -752,28 +746,28 @@ export function ReservationsCalendarBoard({
             <Link
               href={prevHref}
               aria-label="Período anterior"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d2d6db] bg-white text-[#344054] no-underline"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink no-underline"
             >
               <ChevronIcon direction="left" />
             </Link>
-            <span className="rounded-lg border border-[#d9dfe7] bg-[#f8fafc] px-3 py-[0.55rem] text-[0.9rem] font-semibold text-[#202939]">
+            <span className="rounded-lg border border-line bg-surface-sunken px-3 py-[0.55rem] text-[0.9rem] font-semibold text-ink">
               {rangeLabel}
             </span>
             <Link
               href={nextHref}
               aria-label="Próximo período"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d2d6db] bg-white text-[#344054] no-underline"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink no-underline"
             >
               <ChevronIcon direction="right" />
             </Link>
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-[0.84rem] text-[#52606d]">
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-[0.84rem] text-ink-muted">
           {LEGEND_ITEMS.map((item) => (
             <span
               key={item.key}
-              className="inline-flex items-center gap-2 rounded-full border border-[#eef2f6] bg-[#f8fafc] px-[0.6rem] py-[0.25rem]"
+              className="inline-flex items-center gap-2 rounded-full border border-line-soft bg-surface-sunken px-[0.6rem] py-[0.25rem]"
             >
               <span
                 className="inline-block h-2.5 w-2.5 rounded-full"
@@ -793,7 +787,7 @@ export function ReservationsCalendarBoard({
         <ul
           data-usage-guide="arrival-blocks"
           aria-label="Bloqueios no período"
-          className="m-0 grid gap-1 rounded-lg border border-red-200 bg-red-50 p-4 pl-8 text-sm text-red-900"
+          className="m-0 grid gap-1 rounded-lg border border-danger/30 bg-danger-soft p-4 pl-8 text-sm text-danger"
         >
           {data.blocks.map((block) => (
             <li key={block.id}>
@@ -821,9 +815,9 @@ export function ReservationsCalendarBoard({
         {data.blocks.length} bloqueio(s) no período.
       </p>
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <section className="pms-split [--pms-aside-width:22.5rem]">
         <div
-          className="overflow-hidden rounded-lg border border-[#d9dfe7] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+          className="overflow-hidden rounded-panel border border-line bg-surface"
           data-testid="reservation-calendar-grid"
         >
           <div className="overflow-auto">
@@ -834,20 +828,20 @@ export function ReservationsCalendarBoard({
               className="relative"
             >
               <div
-                className="sticky top-0 z-20 grid border-b border-[#d9dfe7] bg-[#f8fafc]"
+                className="sticky top-0 z-20 grid border-b border-line bg-surface-sunken"
                 style={{
                   gridTemplateColumns: `${LEFT_PANEL_WIDTH}px repeat(${data.days.length}, ${CELL_WIDTH}px)`,
                 }}
               >
-                <div className="sticky left-0 z-30 bg-[#f8fafc] px-3 py-2 text-[0.78rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
+                <div className="sticky left-0 z-30 bg-surface-sunken px-3 py-2 text-[0.78rem] font-semibold text-ink-muted">
                   Quarto
                 </div>
                 {data.days.map((day) => (
                   <div
                     key={day.date}
-                    className="border-l border-[#e4e7ec] px-1 py-1 text-center text-[0.72rem] font-semibold text-[#52606d]"
+                    className="border-l border-line px-1 py-1 text-center text-[0.72rem] font-semibold text-ink-muted"
                   >
-                    <div className="text-[#202939]">
+                    <div className="text-ink">
                       {String(day.day_number).padStart(2, "0")}
                     </div>
                     <div>{day.weekday_short}</div>
@@ -859,17 +853,17 @@ export function ReservationsCalendarBoard({
                 {data.rooms.map((room) => (
                   <div
                     key={room.room_id}
-                    className="relative grid border-b border-[#eef2f6] transition-colors hover:bg-[#fcfcfd]"
+                    className="relative grid border-b border-line-soft transition-colors hover:bg-surface-sunken"
                     style={{
                       gridTemplateColumns: `${LEFT_PANEL_WIDTH}px repeat(${data.days.length}, ${CELL_WIDTH}px)`,
                       height: ROW_HEIGHT,
                     }}
                   >
-                    <div className="sticky left-0 z-10 border-r border-[#e4e7ec] bg-white px-3 py-2">
-                      <p className="m-0 truncate text-[0.85rem] font-semibold text-[#202939]">
+                    <div className="sticky left-0 z-10 border-r border-line bg-white px-3 py-2">
+                      <p className="m-0 truncate text-[0.85rem] font-semibold text-ink">
                         {room.room_type.toUpperCase()}
                       </p>
-                      <p className="m-0 truncate text-[0.78rem] text-[#52606d]">
+                      <p className="m-0 truncate text-[0.78rem] text-ink-muted">
                         {room.room_number} | {room.max_occupancy} hospedes
                       </p>
                     </div>
@@ -900,7 +894,7 @@ export function ReservationsCalendarBoard({
                               ? `Abrir ou selecionar ${cellLabel}`
                               : `Selecionar ${cellLabel}`
                           }
-                          className="border-l border-[#eef2f6] bg-white transition-colors hover:bg-[#f0fdfa] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#0f766e]"
+                          className="border-l border-line-soft bg-white transition-colors hover:bg-lobby-soft focus:outline-none focus:ring-2 focus:ring-inset focus:ring-focus"
                           style={{
                             background: selectedBackground,
                             cursor: "pointer",
@@ -961,7 +955,7 @@ export function ReservationsCalendarBoard({
                             key={block.stay.id}
                             type="button"
                             aria-label={`Abrir reserva ${block.stay.reservation_code || "sem código"} no quarto ${room.room_number}`}
-                            className="pointer-events-auto absolute cursor-pointer rounded-md border border-white/70 text-left text-[11px] font-semibold text-white shadow-[0_6px_14px_rgba(15,23,42,0.12)] focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:ring-offset-1"
+                            className="pointer-events-auto absolute cursor-pointer rounded-[4px] border border-white/60 text-left text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-1"
                             style={{
                               left: block.left,
                               top: 0,
@@ -992,7 +986,7 @@ export function ReservationsCalendarBoard({
                       {(maintenanceBlocksByRoom.get(room.room_id) || []).map(
                         ({ block, left, width }) => {
                           const className =
-                            "pointer-events-auto absolute block truncate rounded-md border border-white/70 bg-[#b42318] px-2 py-1 text-left text-[11px] font-semibold text-white no-underline shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]";
+                            "pointer-events-auto absolute block truncate rounded-md border border-white/70 bg-danger px-2 py-1 text-left text-[11px] font-semibold text-white no-underline shadow-sm focus:outline-none focus:ring-2 focus:ring-focus";
                           const label = `${block.occurrence_code || block.label || "Bloqueio"} · ${formatDateDisplay(block.start_date)} a ${formatDateDisplay(block.end_date)}${block.is_overdue ? " · atrasado" : ""}`;
                           return block.maintenance_occurrence_id ? (
                             <Link
@@ -1025,21 +1019,21 @@ export function ReservationsCalendarBoard({
         </div>
 
         <aside
-          className="grid content-start gap-4 rounded-lg border border-[#d9dfe7] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+          className="pms-split-aside pms-surface-card grid content-start gap-4"
           data-testid="reservation-side-panel"
         >
           <header className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h3 className="m-0 text-[1rem] font-semibold text-[#121926]">
+              <h3 className="m-0 text-[1rem] font-semibold text-ink">
                 Painel operacional
               </h3>
-              <p className="mb-0 mt-[0.25rem] text-[0.84rem] text-[#52606d]">
+              <p className="mb-0 mt-[0.25rem] text-[0.84rem] text-ink-muted">
                 {selectedStay
                   ? "Acompanhe a estadia selecionada."
                   : "Monte uma nova reserva a partir do mapa."}
               </p>
             </div>
-            <span className="rounded-full border border-[#e4e7ec] bg-[#f8fafc] px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold text-[#52606d]">
+            <span className="rounded-full border border-line bg-surface-sunken px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold text-ink-muted">
               {selectedStay
                 ? "Selecionada"
                 : selectedCells.size
@@ -1049,7 +1043,7 @@ export function ReservationsCalendarBoard({
           </header>
 
           {error ? (
-            <p className="m-0 rounded-lg border border-[#f2a2a2] bg-[#fff2f2] p-3 text-[0.86rem] text-[#a12b2b]">
+            <p className="m-0 rounded-lg border border-danger/30 bg-danger-soft p-3 text-[0.86rem] text-danger">
               {error}
             </p>
           ) : null}
@@ -1067,13 +1061,13 @@ export function ReservationsCalendarBoard({
                     <button
                       key={stay.id}
                       type="button"
-                      className="cursor-pointer rounded-lg border border-[#d9dfe7] bg-white px-3 py-2 text-left hover:bg-[#f8fafc]"
+                      className="cursor-pointer rounded-lg border border-line bg-white px-3 py-2 text-left hover:bg-surface-sunken"
                       onClick={() => setSelectedStayId(stay.id)}
                     >
-                      <strong className="block text-[0.9rem] text-[#202939]">
+                      <strong className="block text-[0.9rem] text-ink">
                         {stay.reservation_code || "Sem código"}
                       </strong>
-                      <span className="mt-[0.15rem] block text-[0.78rem] text-[#52606d]">
+                      <span className="mt-[0.15rem] block text-[0.78rem] text-ink-muted">
                         {statusLabel(stay.stay_status)}
                       </span>
                     </button>
@@ -1094,7 +1088,7 @@ export function ReservationsCalendarBoard({
                 <>
                   <PanelSection title="Dados da estadia">
                     <div className="flex flex-wrap items-center gap-2">
-                      <strong className="text-[1rem] text-[#121926]">
+                      <strong className="text-[1rem] text-ink">
                         {panelData.stay.reservation_code || "Sem código"}
                       </strong>
                       <StatusPill status={panelData.stay.stay_status} />
@@ -1191,7 +1185,7 @@ export function ReservationsCalendarBoard({
                         />
                       </div>
                       {panelData.room_operational_state.blockers.length ? (
-                        <ul className="m-0 pl-5 text-[#8a3b12]">
+                        <ul className="m-0 pl-5 text-warn">
                           {panelData.room_operational_state.blockers.map(
                             (blocker) => (
                               <li key={blocker}>{blocker}</li>
@@ -1199,7 +1193,7 @@ export function ReservationsCalendarBoard({
                           )}
                         </ul>
                       ) : (
-                        <p className="m-0 text-[#176c43]">
+                        <p className="m-0 text-ok">
                           Quarto liberado para chegada.
                         </p>
                       )}
@@ -1290,7 +1284,7 @@ export function ReservationsCalendarBoard({
                             <li key={occurrence.id}>
                               <Link
                                 href={`/dashboard/maintenance/occurrences/${occurrence.id}`}
-                                className="font-semibold text-[#0f766e]"
+                                className="font-semibold text-lobby"
                               >
                                 {occurrence.code}
                               </Link>{" "}
@@ -1305,7 +1299,7 @@ export function ReservationsCalendarBoard({
                   <PanelSection title="Financeiro">
                     {(panelData.pending_consumption_count || 0) > 0 ? (
                       <div
-                        className="mb-3 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+                        className="mb-3 rounded-lg border border-warn/30 bg-warn-soft p-3 text-sm text-warn"
                         role="status"
                       >
                         <strong>
@@ -1578,7 +1572,7 @@ export function ReservationsCalendarBoard({
                           {relocation.items.map((candidate) => (
                             <article
                               key={candidate.room_id}
-                              className="rounded-lg border border-[#d9dfe7] p-3"
+                              className="rounded-lg border border-line p-3"
                             >
                               <strong>
                                 Quarto {candidate.room_number} ·{" "}
@@ -1612,21 +1606,21 @@ export function ReservationsCalendarBoard({
 
                   {panelData.payments.length ? (
                     <PanelSection title="Histórico de pagamentos">
-                      <div className="max-h-36 overflow-auto rounded-lg border border-[#eef2f6]">
+                      <div className="max-h-36 overflow-auto rounded-lg border border-line-soft">
                         {panelData.payments.map((payment) => (
                           <div
                             key={payment.id}
-                            className="flex items-center justify-between gap-3 border-b border-[#eef2f6] px-3 py-2 last:border-b-0"
+                            className="flex items-center justify-between gap-3 border-b border-line-soft px-3 py-2 last:border-b-0"
                           >
                             <div className="min-w-0">
-                              <strong className="block text-[0.82rem] text-[#202939]">
+                              <strong className="block text-[0.82rem] text-ink">
                                 {paymentMethodLabel(payment.method)}
                               </strong>
-                              <span className="block text-[0.75rem] text-[#52606d]">
+                              <span className="block text-[0.75rem] text-ink-muted">
                                 {formatDateDisplay(payment.paid_at)}
                               </span>
                             </div>
-                            <span className="whitespace-nowrap text-[0.82rem] font-semibold text-[#176c43]">
+                            <span className="whitespace-nowrap text-[0.82rem] font-semibold text-ok">
                               {formatMoney(payment.amount)}
                             </span>
                           </div>
@@ -1638,7 +1632,7 @@ export function ReservationsCalendarBoard({
               ) : (
                 <PanelSection title="Dados da reserva">
                   <div className="flex flex-wrap items-center gap-2">
-                    <strong className="text-[1rem] text-[#121926]">
+                    <strong className="text-[1rem] text-ink">
                       {selectedStay.reservation_code || "Sem código"}
                     </strong>
                     <StatusPill status={selectedStay.stay_status} />
@@ -1690,7 +1684,7 @@ export function ReservationsCalendarBoard({
                     detail="No recorte"
                   />
                 </div>
-                <p className="m-0 rounded-lg border border-[#b7d8ff] bg-[#eff6ff] p-3 text-[0.82rem] text-[#1e3a8a]">
+                <p className="m-0 rounded-lg border border-info/30 bg-info-soft p-3 text-[0.82rem] text-info">
                   Os hospedes serao vinculados no check-in desta estadia.
                 </p>
               </PanelSection>
@@ -1733,7 +1727,7 @@ export function ReservationsCalendarBoard({
               </PanelSection>
 
               <PanelSection title="Titular">
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#f8fafc] p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-lg bg-surface-sunken p-1">
                   <button
                     type="button"
                     className={getSegmentButtonClassName(

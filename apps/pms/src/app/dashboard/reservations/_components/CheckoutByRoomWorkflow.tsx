@@ -31,9 +31,9 @@ type PanelWithAccount = AdminStayOperationalPanelResponse & {
 };
 
 const primaryButtonClassName =
-  "cursor-pointer rounded-lg border border-[#14564c] bg-[#1b7a6c] px-[0.85rem] py-[0.58rem] font-semibold text-white disabled:cursor-not-allowed disabled:border-[#d2d6db] disabled:bg-[#eef2f6] disabled:text-[#98a2b3]";
+  "cursor-pointer rounded-lg border border-lobby bg-lobby px-[0.85rem] py-[0.58rem] font-semibold text-white disabled:cursor-not-allowed disabled:border-line disabled:bg-surface-sunken disabled:text-ink-muted/60";
 const secondaryButtonClassName =
-  "cursor-pointer rounded-lg border border-[#d2d6db] bg-white px-[0.85rem] py-[0.58rem] font-semibold text-[#344054] disabled:cursor-not-allowed disabled:bg-[#eef2f6] disabled:text-[#98a2b3]";
+  "cursor-pointer rounded-lg border border-line bg-white px-[0.85rem] py-[0.58rem] font-semibold text-ink disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted/60";
 
 async function parseApiError(
   response: Response,
@@ -447,19 +447,19 @@ export function CheckoutByRoomWorkflow({
   return (
     <section className="grid gap-4" data-testid="checkout-by-room-workflow">
       <section
-        className="rounded-lg border border-[#d9dfe7] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+        className="rounded-lg border border-line bg-white p-4"
         data-usage-guide="maintenance-checkout-search"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="m-0 text-[1.05rem] font-semibold text-[#121926]">
+            <h2 className="m-0 text-[1.05rem] font-semibold text-ink">
               Checkout
             </h2>
-            <p className="mb-0 mt-[0.25rem] text-[0.86rem] text-[#52606d]">
+            <p className="mb-0 mt-[0.25rem] text-[0.86rem] text-ink-muted">
               Localizar estadia em check-in por quarto.
             </p>
           </div>
-          <span className="rounded-full border border-[#e4e7ec] bg-[#f8fafc] px-[0.6rem] py-[0.25rem] text-[0.78rem] font-semibold text-[#52606d]">
+          <span className="rounded-full border border-line bg-surface-sunken px-[0.6rem] py-[0.25rem] text-[0.78rem] font-semibold text-ink-muted">
             {panelData ? panelData.stay.room_number : "Aguardando busca"}
           </span>
         </div>
@@ -509,12 +509,12 @@ export function CheckoutByRoomWorkflow({
       </section>
 
       {error ? (
-        <p className="m-0 rounded-lg border border-[#f2a2a2] bg-[#fff2f2] p-3 text-[0.88rem] text-[#a12b2b]">
+        <p className="m-0 rounded-lg border border-danger/30 bg-danger-soft p-3 text-[0.88rem] text-danger">
           {error}
         </p>
       ) : null}
       {success ? (
-        <p className="m-0 rounded-lg border border-[#b6e4cb] bg-[#f1fbf5] p-3 text-[0.88rem] font-semibold text-[#176c43]">
+        <p className="m-0 rounded-lg border border-ok/30 bg-ok-soft p-3 text-[0.88rem] font-semibold text-ok">
           {success}
         </p>
       ) : null}
@@ -527,7 +527,7 @@ export function CheckoutByRoomWorkflow({
           <div className="grid gap-4">
             <PanelSection title="Dados da estadia">
               <div className="flex flex-wrap items-center gap-2">
-                <strong className="text-[1rem] text-[#121926]">
+                <strong className="text-[1rem] text-ink">
                   {panelData.stay.reservation_code || "Sem codigo"}
                 </strong>
                 <StatusPill status={panelData.stay.stay_status} />
@@ -616,7 +616,7 @@ export function CheckoutByRoomWorkflow({
             {departureReview ? (
               <PanelSection title="Conferência pré-checkout">
                 <div data-usage-guide="consumption-departure-review">
-                  <p className="mt-0 text-sm text-slate-600">
+                  <p className="mt-0 text-sm text-ink-muted">
                     Pedidos, rateios, benefícios, créditos e divergências foram
                     revalidados para esta conta.
                   </p>
@@ -629,7 +629,7 @@ export function CheckoutByRoomWorkflow({
                       ))}
                     </ul>
                   ) : (
-                    <p className="m-0 font-semibold text-emerald-700">
+                    <p className="m-0 font-semibold text-ok">
                       Nenhum impedimento operacional de consumo.
                     </p>
                   )}
@@ -693,7 +693,7 @@ export function CheckoutByRoomWorkflow({
                     <tbody>
                       {accountData.folio.entries.map((entry) => (
                         <tr
-                          className="border-t border-slate-100"
+                          className="border-t border-line-soft"
                           key={entry.id}
                         >
                           <td className="py-2">{entry.kind}</td>
@@ -712,21 +712,21 @@ export function CheckoutByRoomWorkflow({
 
             {panelData.payments.length ? (
               <PanelSection title="Histórico de pagamentos">
-                <div className="max-h-52 overflow-auto rounded-lg border border-[#eef2f6]">
+                <div className="max-h-52 overflow-auto rounded-lg border border-line-soft">
                   {panelData.payments.map((payment) => (
                     <div
                       key={payment.id}
-                      className="flex items-center justify-between gap-3 border-b border-[#eef2f6] px-3 py-2 last:border-b-0"
+                      className="flex items-center justify-between gap-3 border-b border-line-soft px-3 py-2 last:border-b-0"
                     >
                       <div className="min-w-0">
-                        <strong className="block text-[0.82rem] text-[#202939]">
+                        <strong className="block text-[0.82rem] text-ink">
                           {paymentMethodLabel(payment.method)}
                         </strong>
-                        <span className="block text-[0.75rem] text-[#52606d]">
+                        <span className="block text-[0.75rem] text-ink-muted">
                           {formatDateDisplay(payment.paid_at)}
                         </span>
                       </div>
-                      <span className="whitespace-nowrap text-[0.82rem] font-semibold text-[#176c43]">
+                      <span className="whitespace-nowrap text-[0.82rem] font-semibold text-ok">
                         {formatMoney(payment.amount)}
                       </span>
                     </div>
@@ -797,7 +797,7 @@ export function CheckoutByRoomWorkflow({
               ) : null}
               {allocationPreview ? (
                 <div
-                  className="grid gap-1 rounded-lg border border-[#d9dfe7] bg-[#f8fafc] p-3 text-sm"
+                  className="grid gap-1 rounded-lg border border-line bg-surface-sunken p-3 text-sm"
                   aria-live="polite"
                 >
                   <strong>Alocação sugerida</strong>
@@ -848,7 +848,7 @@ export function CheckoutByRoomWorkflow({
                 >
                   <div>
                     <strong>Pagamento multimeios</strong>
-                    <p className="m-0 text-sm text-slate-600">
+                    <p className="m-0 text-sm text-ink-muted">
                       Divida o saldo em até dez parcelas. A soma deve ser exata.
                     </p>
                   </div>
@@ -979,7 +979,7 @@ export function CheckoutByRoomWorkflow({
                 panelData.maintenance_financial_acknowledgement_required,
               ) ? (
                 <div
-                  className="flex items-center gap-1 text-sm font-semibold text-[#8a5a00]"
+                  className="flex items-center gap-1 text-sm font-semibold text-warn"
                   data-usage-guide="maintenance-checkout-acknowledgement"
                 >
                   Ciência de manutenção
@@ -991,7 +991,7 @@ export function CheckoutByRoomWorkflow({
                 </div>
               ) : null}
               {(panelData.maintenance_occurrences || []).length ? (
-                <div className="grid gap-2 rounded-lg border border-[#f5d08a] bg-[#fff9eb] p-3 text-[0.86rem]">
+                <div className="grid gap-2 rounded-lg border border-warn/30 bg-warn-soft p-3 text-[0.86rem]">
                   <strong>Ocorrências e danos vinculados</strong>
                   <ul className="m-0 pl-5">
                     {panelData.maintenance_occurrences!.map((occurrence) => (
@@ -1017,7 +1017,7 @@ export function CheckoutByRoomWorkflow({
                 </div>
               ) : null}
               {panelData.maintenance_financial_acknowledgement_required ? (
-                <div className="grid gap-2 rounded-lg border border-[#f5d08a] bg-[#fff9eb] p-3 text-[0.86rem]">
+                <div className="grid gap-2 rounded-lg border border-warn/30 bg-warn-soft p-3 text-[0.86rem]">
                   <strong>Cobrança de dano pendente</strong>
                   {panelData.folio ? (
                     <p className="m-0">
@@ -1047,18 +1047,18 @@ export function CheckoutByRoomWorkflow({
                 </div>
               ) : null}
               {panelData.eligibility.can_checkout ? (
-                <p className="m-0 rounded-lg border border-[#b6e4cb] bg-[#f1fbf5] p-3 text-[0.86rem] text-[#176c43]">
+                <p className="m-0 rounded-lg border border-ok/30 bg-ok-soft p-3 text-[0.86rem] text-ok">
                   Checkout liberado para esta estadia.
                 </p>
               ) : (
-                <p className="m-0 rounded-lg border border-[#f5d08a] bg-[#fff9eb] p-3 text-[0.86rem] text-[#8a5a00]">
+                <p className="m-0 rounded-lg border border-warn/30 bg-warn-soft p-3 text-[0.86rem] text-warn">
                   {panelData.eligibility.checkout_block_reason ||
                     "Checkout não permitido para esta estadia."}
                 </p>
               )}
               {panelData.eligibility.can_checkout &&
               panelData.eligibility.checkout_window_notice ? (
-                <div className="grid gap-2 rounded-lg border border-[#f5d08a] bg-[#fff9eb] p-3 text-[0.86rem] text-[#8a5a00]">
+                <div className="grid gap-2 rounded-lg border border-warn/30 bg-warn-soft p-3 text-[0.86rem] text-warn">
                   <p className="m-0">
                     {panelData.eligibility.checkout_window_notice}
                   </p>
@@ -1076,7 +1076,7 @@ export function CheckoutByRoomWorkflow({
               ) : null}
               {hasPendingAccountAction ? (
                 <p
-                  className="m-0 rounded-lg border border-[#f5d08a] bg-[#fff9eb] p-3 text-[0.86rem] text-[#8a5a00]"
+                  className="m-0 rounded-lg border border-warn/30 bg-warn-soft p-3 text-[0.86rem] text-warn"
                   role="status"
                 >
                   Resolva os ajustes ou reembolsos pendentes antes do checkout.
@@ -1124,7 +1124,7 @@ export function CheckoutByRoomWorkflow({
           <div className="flex items-start justify-between gap-3 print:hidden">
             <div>
               <h2 className="m-0 text-xl">Extrato não fiscal</h2>
-              <p className="m-0 text-sm text-slate-600">
+              <p className="m-0 text-sm text-ink-muted">
                 Fechamento original imutável da estadia.
               </p>
             </div>
@@ -1159,7 +1159,7 @@ export function CheckoutByRoomWorkflow({
             </thead>
             <tbody>
               {accountData.folio.entries.map((entry) => (
-                <tr className="border-t border-slate-200" key={entry.id}>
+                <tr className="border-t border-line" key={entry.id}>
                   <td className="py-2">{entry.description}</td>
                   <td className="text-right">
                     {entry.direction === "credit" ? "− " : ""}
