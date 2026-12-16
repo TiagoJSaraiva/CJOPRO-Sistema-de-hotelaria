@@ -59,6 +59,9 @@ primitivas são variáveis CSS (`[--pms-grid-min:14rem]`), não classes.
 Envolva cada bloco protegido em seu próprio elemento dentro da primitiva. Se o componente retornar
 `null`, o elemento fica vazio e some.
 
+Use `pms-auto-grid` para um conjunto fixo de blocos, como indicadores e painéis. Numa lista de dados
+de tamanho variável, um único item esticaria até a largura toda: prefira colunas fixas por breakpoint.
+
 ## Componentes base
 
 `pms-page-header`, `pms-page-title`, `pms-page-lead`, `pms-tabs` e `pms-tab` montam o topo da
