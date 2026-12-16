@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import type { BrowserContext, Page } from "@playwright/test";
 import { expect, test } from "./axe-test";
+import { closeMainNavigation, openMainNavigation } from "./navigation";
 
 const REFERENCE_TIME = new Date("2026-05-12T15:00:00.000Z");
 const TEST_TAGS = ["@visual", "@a11y"];
@@ -475,7 +476,7 @@ test.describe("PMS UI quality", () => {
     await page.goto("/login");
 
     await expect(
-      page.getByRole("heading", { name: "Login do PMS" }),
+      page.getByRole("heading", { name: "Entrar no PMS" }),
     ).toBeVisible();
     await page.keyboard.press("Tab");
     await expect(page.getByLabel("Email")).toBeFocused();
@@ -813,8 +814,11 @@ test.describe("PMS UI quality", () => {
         page.getByRole("heading", { name: "Vendas e consumo" }),
       ).toBeVisible();
       await expect(
-        page.getByRole("link", { name: "Vendas e consumo" }),
+        (await openMainNavigation(page)).getByRole("link", {
+          name: "Vendas e consumo",
+        }),
       ).toBeVisible();
+      await closeMainNavigation(page);
       await expect(page.getByText("Recepção").first()).toBeVisible();
       await page.getByRole("button", { name: "Guia desta página" }).click();
       await expect(

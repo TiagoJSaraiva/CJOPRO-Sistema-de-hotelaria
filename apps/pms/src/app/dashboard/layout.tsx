@@ -1,11 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  ADMIN_NAV_ITEMS,
-  PERMISSIONS,
-  OPERATIONAL_PENDING_PERMISSIONS,
-} from "@hotel/shared";
+import { PERMISSIONS, OPERATIONAL_PENDING_PERMISSIONS } from "@hotel/shared";
 import type { ReactNode } from "react";
 import { getUserFromSession } from "../../lib/auth";
 import {
@@ -15,6 +11,12 @@ import {
 } from "../../lib/activeHotel";
 import { logoutAction, setActiveHotelAction } from "./actions";
 import { ActiveHotelContext } from "./_components/ActiveHotelSelector";
+import { DashboardShell } from "./_components/DashboardShell";
+import {
+  buildNavigation,
+  SIDEBAR_COLLAPSED,
+  SIDEBAR_COOKIE,
+} from "./_components/navigation";
 import { HotelTimeZoneProvider } from "./_components/HotelTimeZone";
 import { resolveHotelTimeZone } from "../../lib/hotelClock";
 import { getRoomsAccess } from "./rooms/access";
@@ -129,9 +131,13 @@ export default async function DashboardLayout({
       user.permissions.includes(PERMISSIONS.TRAINING_ENVIRONMENT_MANAGE),
   };
 
-  const navItems = ADMIN_NAV_ITEMS.filter(
-    (item) => moduleEntryAccess[item.href],
-  );
+  const navigation = buildNavigation({
+    ...moduleEntryAccess,
+    "/dashboard": true,
+    "/dashboard/pending": OPERATIONAL_PENDING_PERMISSIONS.some((permission) =>
+      user.permissions.includes(permission),
+    ),
+  });
   const userDisplayName = formatUserDisplayName(user.name);
   const activeHotelOptions = listActiveHotelOptions(user);
   const preferredHotelId = await getActiveHotelCookieValue();
@@ -141,77 +147,29 @@ export default async function DashboardLayout({
     maintenanceAccess.canEnter && activeHotelId
       ? await getMaintenanceNotificationSummary().catch(() => ({ unread: 0 }))
       : { unread: 0 };
-  const navLinkClassName =
-    "rounded-lg border border-[#d2d2d2] bg-white px-[0.7rem] py-[0.45rem] font-medium leading-none text-[#232323] no-underline";
+  const cookieStore = await cookies();
+  const sidebarCollapsed =
+    cookieStore.get(SIDEBAR_COOKIE)?.value === SIDEBAR_COLLAPSED;
+  const unreadAlerts = maintenanceNotifications.unread;
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] p-5">
-      <a
-        href="#pms-main-content"
-        className="fixed left-4 top-4 z-[2000] -translate-y-24 rounded-lg bg-[#102a43] px-4 py-3 font-semibold text-white transition-transform focus:translate-y-0"
-      >
-        Pular para o conteúdo
-      </a>
-      <header className="mb-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-wrap items-center gap-4">
-          <Link
-            href="/dashboard"
-            aria-label="Voltar para início"
-            className="inline-flex items-center"
-          >
-            <Image
-              src="/img/logo.png"
-              alt="PMS Hotelaria"
-              width={116}
-              height={34}
-              priority
-              className="h-10 w-[116px]"
-            />
-          </Link>
-
-          <nav
-            aria-label="Navegação principal do PMS"
-            className="flex flex-wrap gap-[0.55rem]"
-          >
-            <Link href="/dashboard" className={navLinkClassName}>
-              Início
-            </Link>
-
-            {OPERATIONAL_PENDING_PERMISSIONS.some((permission) =>
-              user.permissions.includes(permission),
-            ) && (
-              <Link href="/dashboard/pending" className={navLinkClassName}>
-                Pendências
-              </Link>
-            )}
-            {moduleEntryAccess["/dashboard/training"] ? (
-              <Link href="/dashboard/training" className={navLinkClassName}>
-                Treinamento
-              </Link>
-            ) : null}
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={navLinkClassName}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-end gap-3">
+    <DashboardShell
+      navigation={navigation}
+      initialCollapsed={sidebarCollapsed}
+      headerContent={
+        <>
           {maintenanceAccess.canEnter ? (
             <Link
               href="/dashboard/maintenance/notifications"
-              aria-label={`Notificações de manutenção: ${maintenanceNotifications.unread} não lidas`}
-              className={navLinkClassName}
+              aria-label={`Notificações de manutenção: ${unreadAlerts} não lidas`}
+              className="pms-button-quiet gap-1.5 px-2.5"
             >
               Alertas
-              {maintenanceNotifications.unread
-                ? ` (${maintenanceNotifications.unread})`
-                : ""}
+              {unreadAlerts ? (
+                <span className="inline-flex min-w-[1.375rem] justify-center rounded-full bg-danger px-1.5 text-xs font-bold leading-[1.375rem] text-white">
+                  {unreadAlerts}
+                </span>
+              ) : null}
             </Link>
           ) : null}
           <ActiveHotelContext
@@ -219,27 +177,22 @@ export default async function DashboardLayout({
             initialHotelId={activeHotelId}
             onChangeAction={setActiveHotelAction}
           />
-
-          <span className="whitespace-nowrap text-[0.95rem] text-[#3f3f3f]">
-            {userDisplayName}
-          </span>
-
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="cursor-pointer rounded-lg border border-[#d0d0d0] bg-white px-[0.8rem] py-[0.45rem]"
-            >
-              Sair
-            </button>
-          </form>
-        </div>
-      </header>
-
-      <main id="pms-main-content" tabIndex={-1}>
-        <HotelTimeZoneProvider timeZone={hotelTimeZone}>
-          {children}
-        </HotelTimeZoneProvider>
-      </main>
-    </div>
+          <div className="flex items-center gap-1 border-l border-line pl-3">
+            <span className="max-w-[11rem] truncate whitespace-nowrap px-1 font-medium">
+              {userDisplayName}
+            </span>
+            <form action={logoutAction}>
+              <button type="submit" className="pms-button-quiet px-2.5">
+                Sair
+              </button>
+            </form>
+          </div>
+        </>
+      }
+    >
+      <HotelTimeZoneProvider timeZone={hotelTimeZone}>
+        {children}
+      </HotelTimeZoneProvider>
+    </DashboardShell>
   );
 }

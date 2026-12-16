@@ -20,5 +20,9 @@ export function LoginErrorMessage() {
     return null;
   }
 
-  return <p className="mb-4 text-[#b00020]">{errorMessages[error]}</p>;
+  return (
+    <p role="alert" className="pms-alert-error mb-5">
+      {errorMessages[error]}
+    </p>
+  );
 }

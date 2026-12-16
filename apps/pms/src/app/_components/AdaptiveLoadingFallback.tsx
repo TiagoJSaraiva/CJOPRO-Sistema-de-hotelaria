@@ -30,10 +30,10 @@ export function AdaptiveLoadingFallback({
       <div className="grid justify-items-center gap-[0.6rem]">
         <span
           aria-hidden="true"
-          className="h-[1.15rem] w-[1.15rem] animate-[pms-spin_0.8s_linear_infinite] rounded-full border-2 border-[rgba(91,100,112,0.25)] border-t-[#5b6470]"
+          className="h-[1.15rem] w-[1.15rem] animate-[pms-spin_0.8s_linear_infinite] rounded-full border-2 border-ink-muted/25 border-t-ink-muted"
         />
         <p
-          className="m-0 text-[clamp(0.95rem,3.2cqi,1.5rem)] font-semibold tracking-[0.02em] text-[#5b6470]"
+          className="m-0 text-[clamp(0.95rem,3.2cqi,1.5rem)] font-medium text-ink-muted"
           style={{
             opacity: shouldDelayLabel ? 0 : 1,
             animation: shouldDelayLabel

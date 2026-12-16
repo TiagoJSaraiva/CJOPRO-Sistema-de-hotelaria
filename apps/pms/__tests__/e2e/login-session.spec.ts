@@ -1,4 +1,5 @@
 import { expect, test } from "./axe-test";
+import { openMainNavigation } from "./navigation";
 
 const password = "Synthetic-session-test-123!";
 const backend = `http://127.0.0.1:${process.env.PMS_E2E_BACKEND_PORT || "4334"}`;
@@ -72,7 +73,11 @@ test.describe("login com sessão compacta", () => {
     expect(Buffer.byteLength(cookie.value)).toBeLessThan(3800);
     expect(cookie.httpOnly).toBe(true);
     expect(cookie.sameSite).toBe("Lax");
-    await page.getByRole("link", { name: "Manutenção", exact: true }).click();
+    await (
+      await openMainNavigation(page)
+    )
+      .getByRole("link", { name: "Manutenção", exact: true })
+      .click();
     await expect(
       page.getByRole("heading", { name: "Manutenção", exact: true }),
     ).toBeVisible();
@@ -135,7 +140,10 @@ test.describe("login com sessão compacta", () => {
       page.getByText("Gerente A. Teste", { exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Manutenção", exact: true }),
+      (await openMainNavigation(page)).getByRole("link", {
+        name: "Manutenção",
+        exact: true,
+      }),
     ).toBeVisible();
   });
 });

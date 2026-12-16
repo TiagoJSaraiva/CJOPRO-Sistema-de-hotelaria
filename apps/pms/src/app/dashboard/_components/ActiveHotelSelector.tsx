@@ -19,9 +19,10 @@ export function ActiveHotelContext(props: ActiveHotelSelectorProps) {
       ?.label || "Hotel não definido";
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-2 text-[0.88rem] text-[#3f3f3f]">
+    <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-sm text-ink-muted">
       <span className="whitespace-nowrap">
-        Hotel ativo: <strong>{activeLabel}</strong>
+        Hotel ativo:{" "}
+        <strong className="font-semibold text-ink">{activeLabel}</strong>
       </span>
       {props.options.length > 1 ? <ActiveHotelSelector {...props} /> : null}
     </div>
@@ -66,14 +67,14 @@ export function ActiveHotelSelector({
   };
 
   return (
-    <label className="inline-flex items-center gap-[0.35rem] text-[0.88rem] text-[#3f3f3f]">
+    <label className="inline-flex items-center gap-2 text-sm text-ink-muted">
       Trocar hotel
       <select
         name="hotelId"
         value={value}
         disabled={isPending}
         onChange={(event) => handleChange(event.target.value)}
-        className={`min-w-[200px] rounded-lg border border-[#d0d0d0] bg-white px-[0.55rem] py-[0.4rem] text-[#222] ${
+        className={`min-h-[2.25rem] min-w-[11rem] max-w-[16rem] rounded-control border border-line-strong bg-surface px-2.5 py-1.5 text-sm text-ink ${
           isPending ? "cursor-wait" : "cursor-pointer"
         }`}
       >

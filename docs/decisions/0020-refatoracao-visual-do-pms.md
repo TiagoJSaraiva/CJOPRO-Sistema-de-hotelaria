@@ -44,5 +44,6 @@ em todas as superfícies. As jornadas e os testes que localizam a navegação po
 
 ## Prova
 
+- [Agrupamento do menu por permissão](../../apps/pms/__tests__/unit/dashboard/navigation.test.ts)
 - [Classes do design system definidas](../../apps/pms/__tests__/unit/pmsCssClasses.test.ts)
 - [Qualidade visual e acessibilidade](../ui-quality.md)

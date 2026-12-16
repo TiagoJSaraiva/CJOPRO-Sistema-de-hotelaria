@@ -90,7 +90,7 @@ export function PendingSubmitButton({
       type="submit"
       disabled={pending || isVisualPending}
       aria-busy={isVisualPending}
-      className={`inline-flex min-h-[2.35rem] min-w-36 items-center justify-center rounded-lg border-0 bg-[#0f6d5f] px-[0.8rem] py-[0.6rem] font-semibold text-white ${
+      className={`inline-flex min-h-[2.5rem] min-w-36 items-center justify-center rounded-control border-0 bg-lobby px-4 py-2 font-semibold text-white transition-colors hover:bg-lobby-strong ${
         pending || isVisualPending
           ? "cursor-not-allowed opacity-[0.88]"
           : "cursor-pointer"
@@ -100,7 +100,7 @@ export function PendingSubmitButton({
       {isVisualPending && showSpinner ? (
         <span
           aria-hidden="true"
-          className="h-4 w-4 animate-[pms-spin_0.8s_linear_infinite] rounded-full border-2 border-[rgba(255,255,255,0.35)] border-t-white"
+          className="h-4 w-4 animate-[pms-spin_0.8s_linear_infinite] rounded-full border-2 border-white/35 border-t-white"
         />
       ) : isVisualPending ? (
         pendingLabel
