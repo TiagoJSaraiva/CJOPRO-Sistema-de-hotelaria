@@ -49,7 +49,7 @@ export function SelfManagementDisabledActions({
 
       {isHovering ? (
         <div
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-20 max-w-[360px] rounded-[10px] border border-line bg-surface px-[0.7rem] py-[0.55rem] text-[0.9rem] leading-[1.35] text-ink shadow-[0_8px_20px_rgba(15,23,42,0.12)]"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-20 max-w-[360px] rounded-panel border border-line bg-surface px-[0.7rem] py-[0.55rem] text-[0.9rem] leading-[1.35] text-ink shadow-overlay"
           role="tooltip"
         >
           {tooltipMessage} <strong>Início</strong> para mais opções de
