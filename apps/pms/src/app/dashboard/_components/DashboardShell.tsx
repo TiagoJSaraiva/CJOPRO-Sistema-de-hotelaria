@@ -173,7 +173,7 @@ export function DashboardShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-[3.5rem] flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-paper px-3 py-2 sm:px-5 lg:px-8">
+        <header className="flex min-h-[3.5rem] items-center gap-x-3 border-b border-line bg-paper px-3 py-2 sm:px-5 lg:px-8">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -194,7 +194,7 @@ export function DashboardShell({
           >
             <MenuIcon />
           </button>
-          <div className="ml-auto flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-x-4 gap-y-1">
             {headerContent}
           </div>
         </header>
