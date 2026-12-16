@@ -22,9 +22,11 @@ export default async function CustomersPage({
 
   if (!targetRoute) {
     return (
-      <section className="pms-surface-card">
+      <section className="pms-page-stack">
         <h1 className="pms-page-title">Clientes</h1>
-        <p>Sem permissão para visualizar este módulo.</p>
+        <p className="pms-empty-state m-0 max-w-[40rem]">
+          Sem permissão para visualizar este módulo.
+        </p>
       </section>
     );
   }

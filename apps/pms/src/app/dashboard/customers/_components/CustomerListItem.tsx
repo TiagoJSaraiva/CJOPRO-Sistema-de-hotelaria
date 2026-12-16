@@ -166,10 +166,7 @@ function CustomerEditForm({ customer }: { customer: AdminCustomer }) {
         />
       </div>
 
-      <button
-        type="submit"
-        className="justify-self-start rounded-lg border-0 bg-[#1c6d4e] px-[0.75rem] py-[0.55rem] text-white"
-      >
+      <button type="submit" className="pms-button-primary justify-self-start">
         Salvar alterações
       </button>
     </form>

@@ -126,7 +126,7 @@ export default async function CustomerRelationshipPage({
             {relationship.reservations?.length || 0} reserva(s) ·{" "}
             {relationship.stays?.length || 0} estadia(s)
           </p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-muted">
             Preferências são informações declaradas pelo hóspede ou registradas
             pela equipe com consentimento. Elas ajudam no atendimento, mas não
             alteram a reserva nem garantem disponibilidade.
@@ -144,7 +144,7 @@ export default async function CustomerRelationshipPage({
               action={createGuestPreferenceAction}
               className="grid gap-3 md:grid-cols-2"
             >
-              <p className="m-0 text-sm text-slate-600 md:col-span-2">
+              <p className="m-0 text-sm text-ink-muted md:col-span-2">
                 Escolha a categoria e a origem, descreva o pedido e informe a
                 versão do consentimento obtido. Use a vigência se a preferência
                 tiver prazo.
