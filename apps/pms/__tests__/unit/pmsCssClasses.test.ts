@@ -26,7 +26,8 @@ function usedClasses(): Set<string> {
   const used = new Set<string>();
   for (const file of sourceFiles(SRC)) {
     for (const [name] of readFileSync(file, "utf8").matchAll(
-      /\bpms-[a-z][a-z-]*[a-z]\b/g,
+      // `--pms-*` é variável CSS (token ou parâmetro de primitiva), não classe.
+      /(?<!--)\bpms-[a-z][a-z-]*[a-z]\b/g,
     )) {
       if (!NOT_CSS_CLASSES.has(name)) used.add(name);
     }
@@ -37,6 +38,11 @@ function usedClasses(): Set<string> {
 describe("classes pms-* do PMS", () => {
   it("encontra as classes usadas nas telas", () => {
     expect(usedClasses()).toContain("pms-button-primary");
+  });
+
+  it("não confunde variável CSS com classe", () => {
+    expect(usedClasses()).not.toContain("pms-grid-min");
+    expect(usedClasses()).toContain("pms-auto-grid");
   });
 
   it("toda classe usada tem estilo definido em globals.css", () => {

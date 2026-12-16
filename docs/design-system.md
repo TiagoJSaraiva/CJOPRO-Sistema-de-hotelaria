@@ -52,6 +52,10 @@ e os demais ocupam o espaço sem deixar buraco.
 | `pms-split` + `pms-split-aside` | conteúdo principal e painel lateral; o painel desce quando falta largura e o principal ocupa tudo sem ele |
 | `pms-stack`                     | pilha vertical com espaçamento uniforme                                                                   |
 
+As pilhas usam coluna `minmax(0, 1fr)` e os contêineres têm `min-width: 0`: conteúdo largo, como o
+calendário, rola dentro do próprio bloco em vez de alargar a página no celular. Parâmetros das
+primitivas são variáveis CSS (`[--pms-grid-min:14rem]`), não classes.
+
 Envolva cada bloco protegido em seu próprio elemento dentro da primitiva. Se o componente retornar
 `null`, o elemento fica vazio e some.
 

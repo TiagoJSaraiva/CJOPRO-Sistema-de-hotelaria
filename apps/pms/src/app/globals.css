@@ -98,6 +98,11 @@ body {
     accent-color: rgb(var(--pms-lobby));
   }
 
+  /* WCAG 2.5.8: alvo mínimo de 24px também para botões sem classe, com o texto base em 15px. */
+  button {
+    min-height: 1.5rem;
+  }
+
   ::selection {
     background: rgb(var(--pms-brass-light) / 0.55);
   }
@@ -114,8 +119,9 @@ body {
   }
 
   /* Página */
+  /* Coluna minmax(0, 1fr): conteúdo largo rola dentro do próprio bloco em vez de alargar a página. */
   .pms-page-stack {
-    @apply grid content-start gap-5;
+    @apply grid grid-cols-[minmax(0,1fr)] content-start gap-5;
   }
 
   .pms-page-header {
@@ -164,7 +170,7 @@ body {
    * contêiner vazio sai do fluxo: os demais ocupam o espaço sem deixar buraco.
    */
   .pms-auto-grid {
-    @apply grid gap-4;
+    @apply grid min-w-0 gap-4;
     grid-template-columns: repeat(
       auto-fit,
       minmax(min(100%, var(--pms-grid-min, 16rem)), 1fr)
@@ -178,12 +184,13 @@ body {
   }
 
   .pms-stack {
-    @apply grid content-start gap-4;
+    @apply grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-4;
   }
 
   /* Conteúdo principal e painel lateral; o painel desce quando falta largura. */
+  /* min-w-0: dentro de grid ou flex, o conteúdo largo (calendário) não pode alargar a página. */
   .pms-split {
-    @apply flex flex-wrap items-start gap-4;
+    @apply flex min-w-0 flex-wrap items-start gap-4;
   }
 
   .pms-split > :not(.pms-split-aside) {
