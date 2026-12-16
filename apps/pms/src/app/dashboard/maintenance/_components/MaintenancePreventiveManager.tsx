@@ -178,13 +178,10 @@ export function MaintenancePreventiveManager({
         </h2>
         {plans.length ? (
           plans.map((plan) => (
-            <article
-              key={plan.id}
-              className="rounded-xl border border-slate-200 bg-white p-4"
-            >
+            <article key={plan.id} className="pms-surface-card">
               <div className="flex flex-wrap justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase text-slate-500">
+                  <span className="text-xs font-semibold text-ink-muted">
                     {PLAN_STATUS_LABELS[plan.status] ||
                       "Situação não informada"}{" "}
                     ·{" "}
@@ -192,7 +189,7 @@ export function MaintenancePreventiveManager({
                       "Prioridade não informada"}
                   </span>
                   <h3 className="my-1 font-semibold">{plan.name}</h3>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     {plan.target_name} · próxima em{" "}
                     {displayDate(plan.next_due_date)} · {plan.assignee_name}
                   </p>
@@ -202,7 +199,7 @@ export function MaintenancePreventiveManager({
                     <button
                       type="button"
                       onClick={() => beginEdit(plan)}
-                      className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Editar
                     </button>
@@ -216,14 +213,14 @@ export function MaintenancePreventiveManager({
                               plan.status === "paused" ? "resume" : "pause",
                             )
                           }
-                          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                          className="pms-button-secondary pms-button-sm"
                         >
                           {plan.status === "paused" ? "Retomar" : "Pausar"}
                         </button>
                         <button
                           type="button"
                           onClick={() => void status(plan.id, "deactivate")}
-                          className="rounded-lg border border-red-300 px-3 py-2 text-sm text-red-700"
+                          className="pms-button-danger pms-button-sm"
                         >
                           Desativar
                         </button>
@@ -233,7 +230,7 @@ export function MaintenancePreventiveManager({
                 ) : null}
               </div>
               {plan.tasks.length ? (
-                <ul className="mb-0 mt-3 text-sm text-slate-700">
+                <ul className="mb-0 mt-3 text-sm text-ink">
                   {plan.tasks.map((task) => (
                     <li key={`${plan.id}-${task.position}`}>
                       {task.description}
@@ -244,7 +241,7 @@ export function MaintenancePreventiveManager({
             </article>
           ))
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
+          <p className="rounded-panel border border-dashed border-line bg-surface p-6">
             Nenhum plano cadastrado.
           </p>
         )}
@@ -263,13 +260,13 @@ export function MaintenancePreventiveManager({
             deferred.map((run) => (
               <article
                 key={run.id}
-                className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-4"
+                className="mb-3 rounded-panel border border-warn/30 bg-warn-soft p-4"
               >
                 <p className="m-0 font-semibold">
                   {plans.find((plan) => plan.id === run.plan_id)?.name ||
                     "Plano preventivo"}
                 </p>
-                <p className="my-2 text-sm text-slate-700">
+                <p className="my-2 text-sm text-ink">
                   Prevista para {displayDate(run.scheduled_local_date)}. A
                   execução anterior ainda estava aberta.
                 </p>
@@ -278,21 +275,21 @@ export function MaintenancePreventiveManager({
                     <button
                       type="button"
                       onClick={() => void decide(run, "generate")}
-                      className="rounded-lg bg-slate-900 px-3 py-2 text-sm text-white"
+                      className="pms-button-primary pms-button-sm"
                     >
                       Gerar agora
                     </button>
                     <button
                       type="button"
                       onClick={() => void decide(run, "reschedule")}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm text-sm"
                     >
                       Reagendar
                     </button>
                     <button
                       type="button"
                       onClick={() => void decide(run, "skip")}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm text-sm"
                     >
                       Ignorar
                     </button>
@@ -301,7 +298,7 @@ export function MaintenancePreventiveManager({
               </article>
             ))
           ) : (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-muted">
               Nenhuma competência requer decisão.
             </p>
           )}
@@ -312,14 +309,14 @@ export function MaintenancePreventiveManager({
           id="preventive-plan-form"
           data-usage-guide="maintenance-preventive-form"
           key={editing?.id || "new"}
-          className="h-fit rounded-xl border border-slate-200 bg-white p-5"
+          className="h-fit pms-surface-card"
           onSubmit={(event) => {
             event.preventDefault();
             void submit(event.currentTarget);
           }}
         >
           <div className="flex items-start justify-between gap-3">
-            <h2 className="mt-0 text-lg font-semibold">
+            <h2 className="pms-panel-title">
               {editing ? "Editar plano" : "Novo plano"}
             </h2>
             {editing ? (
@@ -335,7 +332,7 @@ export function MaintenancePreventiveManager({
           {error ? (
             <p
               role="alert"
-              className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+              className="rounded-control bg-danger-soft p-3 text-sm text-danger"
             >
               {error}
             </p>
@@ -578,10 +575,10 @@ export function MaintenancePreventiveManager({
               />
             </label>
           </div>
-          <div className="my-4 rounded-lg bg-slate-50 p-3 text-sm">
+          <div className="my-4 rounded-control bg-surface-sunken p-3 text-sm">
             <strong>Próximas datas:</strong> {preview.join(" · ")}
           </div>
-          <button className="rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white">
+          <button className="pms-button-primary">
             {editing ? "Salvar alterações" : "Criar plano"}
           </button>
         </form>

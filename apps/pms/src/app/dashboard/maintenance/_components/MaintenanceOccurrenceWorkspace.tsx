@@ -272,11 +272,11 @@ export function MaintenanceOccurrenceWorkspace({
         />
       )}
       <section
-        className="grid gap-3 rounded-xl border border-[#d7dce2] bg-white p-5 lg:grid-cols-[2fr_1fr]"
+        className="grid gap-3 pms-surface-card lg:grid-cols-[2fr_1fr]"
         data-usage-guide="maintenance-occurrence-summary"
       >
         <div>
-          <p className="m-0 text-sm text-[#52606d]">
+          <p className="m-0 text-sm text-ink-muted">
             {item.code} · {item.category_name}
           </p>
           <h2 className="my-2 text-xl">
@@ -331,7 +331,9 @@ export function MaintenanceOccurrenceWorkspace({
           role={messageFailed ? "alert" : "status"}
           aria-live="polite"
           className={
-            messageFailed ? "pms-alert-error" : "rounded-lg bg-[#eef6ff] p-3"
+            messageFailed
+              ? "pms-alert-error"
+              : "rounded-control bg-info-soft p-3"
           }
         >
           {message}
@@ -339,10 +341,10 @@ export function MaintenanceOccurrenceWorkspace({
       ) : null}
 
       <section
-        className="rounded-xl border border-[#d7dce2] bg-white p-5"
+        className="pms-surface-card"
         data-usage-guide="maintenance-occurrence-orders"
       >
-        <h2 className="mt-0">
+        <h2 className="pms-panel-title">
           Ordens de trabalho
           <ContextHelp label="Inspeção de ordem">
             Quando uma ordem exige inspeção, sua conclusão fica pendente até a
@@ -353,20 +355,20 @@ export function MaintenanceOccurrenceWorkspace({
           {item.work_orders.map((order) => (
             <article
               key={order.id}
-              className="rounded-lg border border-[#d7dce2] p-4"
+              className="rounded-panel border border-line p-4"
             >
               <div className="flex flex-wrap justify-between gap-2">
                 <strong>{order.title}</strong>
                 <span>{statusLabels[order.status] || order.status}</span>
               </div>
               <p>{order.instructions}</p>
-              <p className="text-sm text-[#52606d]">
+              <p className="text-sm text-ink-muted">
                 Responsável: {order.assignee_name || "Não atribuído"} ·
                 Inspeção:{" "}
                 {order.requires_inspection ? "obrigatória" : "não obrigatória"}
               </p>
               {order.supplier_id ? (
-                <p className="text-sm text-[#52606d]">
+                <p className="text-sm text-ink-muted">
                   Fornecedor: {order.supplier_name || "Vinculado"} · situação
                   externa:{" "}
                   {SUPPLIER_WORK_LABELS[order.supplier_status || ""] ||
@@ -396,7 +398,7 @@ export function MaintenanceOccurrenceWorkspace({
                           },
                         )
                       }
-                      className="rounded border px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Registrar aceite
                     </button>
@@ -417,7 +419,7 @@ export function MaintenanceOccurrenceWorkspace({
                           },
                         )
                       }
-                      className="rounded border px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Registrar início externo
                     </button>
@@ -436,7 +438,7 @@ export function MaintenanceOccurrenceWorkspace({
                           },
                         )
                       }
-                      className="rounded border px-3 py-2 text-sm"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Registrar conclusão externa
                     </button>
@@ -499,13 +501,13 @@ export function MaintenanceOccurrenceWorkspace({
                       className="pms-field-input"
                     />
                   </label>
-                  <button className="rounded border px-3 py-2 text-sm">
+                  <button className="pms-button-secondary pms-button-sm">
                     Enviar ao fornecedor
                   </button>
                 </form>
               ) : null}
               {order.checklist?.length ? (
-                <fieldset className="my-3 rounded-lg border border-slate-200 p-3">
+                <fieldset className="my-3 rounded-control border border-line p-3">
                   <legend className="px-1 text-sm font-semibold">
                     Checklist
                   </legend>
@@ -549,7 +551,7 @@ export function MaintenanceOccurrenceWorkspace({
                   <button
                     key={action}
                     disabled={pending}
-                    className="rounded border px-3 py-2"
+                    className="pms-button-secondary pms-button-sm"
                     onClick={() => {
                       if (action === "start" || action === "resume") {
                         void mutate(`work-orders/${order.id}/transition`, {
@@ -583,7 +585,7 @@ export function MaintenanceOccurrenceWorkspace({
                     <button
                       key={result}
                       disabled={pending}
-                      className="rounded border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm"
                       onClick={() =>
                         setDecision({
                           title:
@@ -612,7 +614,7 @@ export function MaintenanceOccurrenceWorkspace({
               ) : null}
               {order.waiting_episode ? (
                 <form
-                  className="my-3 grid gap-2 rounded-lg bg-amber-50 p-3 sm:grid-cols-3"
+                  className="my-3 grid gap-2 rounded-control bg-warn-soft p-3 sm:grid-cols-3"
                   onSubmit={(event) => {
                     event.preventDefault();
                     const data = new FormData(event.currentTarget);
@@ -649,7 +651,7 @@ export function MaintenanceOccurrenceWorkspace({
                   />
                   <button
                     disabled={pending}
-                    className="rounded border px-3 py-2"
+                    className="pms-button-secondary pms-button-sm"
                   >
                     Registrar cobrança
                   </button>
@@ -657,7 +659,7 @@ export function MaintenanceOccurrenceWorkspace({
               ) : null}
               {access.canManageSchedule ? (
                 <form
-                  className="my-3 grid gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-4"
+                  className="my-3 grid gap-2 rounded-control bg-surface-sunken p-3 sm:grid-cols-4"
                   onSubmit={(event) => {
                     event.preventDefault();
                     const data = new FormData(event.currentTarget);
@@ -699,7 +701,7 @@ export function MaintenanceOccurrenceWorkspace({
                   />
                   <button
                     disabled={pending}
-                    className="rounded border px-3 py-2 sm:col-span-4"
+                    className="pms-button-secondary pms-button-sm sm:col-span-4"
                   >
                     Registrar previsão
                   </button>
@@ -732,7 +734,7 @@ export function MaintenanceOccurrenceWorkspace({
                   />
                   <button
                     disabled={pending}
-                    className="rounded border px-3 py-2"
+                    className="pms-button-secondary pms-button-sm"
                   >
                     Confirmar atendimento
                   </button>
@@ -747,7 +749,7 @@ export function MaintenanceOccurrenceWorkspace({
         </div>
         {access.canTriage ? (
           <form
-            className="mt-4 grid gap-3 rounded-lg bg-[#f5f7fa] p-4 sm:grid-cols-2"
+            className="mt-4 grid gap-3 rounded-control bg-surface-sunken p-4 sm:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
               const data = new FormData(event.currentTarget);
@@ -804,7 +806,7 @@ export function MaintenanceOccurrenceWorkspace({
             </label>
             <button
               disabled={pending}
-              className="rounded bg-[#102a43] px-3 py-2 text-white"
+              className="pms-button-primary pms-button-sm"
             >
               Criar ordem
             </button>
@@ -813,10 +815,12 @@ export function MaintenanceOccurrenceWorkspace({
       </section>
 
       <section
-        className="rounded-xl border border-[#d7dce2] bg-white p-5"
+        className="pms-surface-card"
         data-usage-guide="maintenance-occurrence-quality"
       >
-        <h2 className="mt-0">Impacto, reincidência e ciclo de vida</h2>
+        <h2 className="pms-panel-title">
+          Impacto, reincidência e ciclo de vida
+        </h2>
         <p>
           Score operacional: <strong>{item.impact_score ?? 0}/100</strong> ·
           recomendação {item.recommended_priority || item.priority}. A
@@ -858,14 +862,17 @@ export function MaintenanceOccurrenceWorkspace({
               name="reason"
               placeholder="Motivo da correção da associação"
             />
-            <button disabled={pending} className="rounded border px-3 py-2">
+            <button
+              disabled={pending}
+              className="pms-button-secondary pms-button-sm"
+            >
               Marcar falso positivo
             </button>
           </form>
         ) : null}
         {access.canManageSchedule ? (
           <form
-            className="grid gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-2"
+            className="grid gap-2 rounded-control bg-surface-sunken p-3 sm:grid-cols-2"
             onSubmit={(event) => {
               event.preventDefault();
               const data = new FormData(event.currentTarget);
@@ -906,7 +913,7 @@ export function MaintenanceOccurrenceWorkspace({
             </label>
             <button
               disabled={pending}
-              className="rounded border px-3 py-2 sm:col-span-2"
+              className="pms-button-secondary pms-button-sm sm:col-span-2"
             >
               Confirmar quartos e impacto
             </button>
@@ -921,7 +928,7 @@ export function MaintenanceOccurrenceWorkspace({
               return (
                 <article
                   key={String(entry.id || index)}
-                  className="rounded border p-3"
+                  className="rounded-control border border-line p-3"
                 >
                   <strong>
                     Avaliação:{" "}
@@ -945,7 +952,7 @@ export function MaintenanceOccurrenceWorkspace({
                   {access.canProposeLifecycle && entry.status === "draft" ? (
                     <button
                       disabled={pending}
-                      className="rounded border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm"
                       onClick={() =>
                         void mutate(
                           `lifecycle-decisions/${String(entry.id)}/actions`,
@@ -1004,7 +1011,7 @@ export function MaintenanceOccurrenceWorkspace({
                       />
                       <button
                         disabled={pending}
-                        className="rounded border px-3 py-2"
+                        className="pms-button-secondary pms-button-sm"
                       >
                         Aprovar decisão operacional
                       </button>
@@ -1017,7 +1024,7 @@ export function MaintenanceOccurrenceWorkspace({
         ) : null}
         {access.canProposeLifecycle ? (
           <form
-            className="grid gap-2 rounded-lg bg-blue-50 p-3"
+            className="grid gap-2 rounded-control bg-info-soft p-3"
             onSubmit={(event) => {
               event.preventDefault();
               const data = new FormData(event.currentTarget);
@@ -1047,7 +1054,7 @@ export function MaintenanceOccurrenceWorkspace({
             {(["repair", "replace"] as const).map((kind) => (
               <fieldset
                 key={kind}
-                className="grid gap-2 rounded border p-3 sm:grid-cols-2"
+                className="grid gap-2 rounded-control border border-line p-3 sm:grid-cols-2"
               >
                 <legend>{kind === "repair" ? "Reparo" : "Substituição"}</legend>
                 <input
@@ -1090,7 +1097,10 @@ export function MaintenanceOccurrenceWorkspace({
                 />
               </fieldset>
             ))}
-            <button disabled={pending} className="rounded border px-3 py-2">
+            <button
+              disabled={pending}
+              className="pms-button-secondary pms-button-sm"
+            >
               Criar avaliação
             </button>
           </form>
@@ -1099,10 +1109,10 @@ export function MaintenanceOccurrenceWorkspace({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <section
-          className="rounded-xl border border-[#d7dce2] bg-white p-5"
+          className="pms-surface-card"
           data-usage-guide="maintenance-occurrence-block"
         >
-          <h2 className="mt-0">
+          <h2 className="pms-panel-title">
             Bloqueio do quarto
             <ContextHelp label="Bloqueio do quarto">
               O bloqueio efetivo impede novas reservas e só termina com uma
@@ -1111,7 +1121,10 @@ export function MaintenanceOccurrenceWorkspace({
             </ContextHelp>
           </h2>
           {item.room_blocks.map((block) => (
-            <div key={block.id} className="mb-3 rounded-lg border p-3">
+            <div
+              key={block.id}
+              className="mb-3 rounded-control border border-line p-3"
+            >
               {block.start_date} a {block.planned_end_date}
               {block.is_overdue ? " · atrasado" : ""}
               {!block.released_at && access.canManageBlocks ? (
@@ -1138,7 +1151,7 @@ export function MaintenanceOccurrenceWorkspace({
                       className="pms-field-input"
                     />
                   </label>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-ink-muted">
                     A liberação técnica cria a inspeção final da governança; o
                     quarto ainda não fica pronto para hóspedes.
                   </p>
@@ -1192,7 +1205,7 @@ export function MaintenanceOccurrenceWorkspace({
               />
               <button
                 disabled={pending}
-                className="rounded bg-[#102a43] px-3 py-2 text-white"
+                className="pms-button-primary pms-button-sm"
               >
                 Bloquear quarto
               </button>
@@ -1200,10 +1213,10 @@ export function MaintenanceOccurrenceWorkspace({
           ) : null}
         </section>
         <section
-          className="rounded-xl border border-[#d7dce2] bg-white p-5"
+          className="pms-surface-card"
           data-usage-guide="maintenance-occurrence-liability"
         >
-          <h2 className="mt-0">
+          <h2 className="pms-panel-title">
             Responsabilidade
             <ContextHelp label="Apuração de responsabilidade">
               Uma suspeita não é uma cobrança. A responsabilidade deve ser
@@ -1223,7 +1236,7 @@ export function MaintenanceOccurrenceWorkspace({
                   notes: "Responsabilidade requer apuração",
                 })
               }
-              className="rounded border px-3 py-2"
+              className="pms-button-secondary pms-button-sm"
             >
               Marcar suspeita
             </button>
@@ -1240,7 +1253,7 @@ export function MaintenanceOccurrenceWorkspace({
                     notes: "Responsabilidade confirmada após apuração",
                   })
                 }
-                className="rounded border px-3 py-2"
+                className="pms-button-secondary pms-button-sm"
               >
                 Confirmar
               </button>
@@ -1252,7 +1265,7 @@ export function MaintenanceOccurrenceWorkspace({
                     notes: "Responsabilidade descartada após apuração",
                   })
                 }
-                className="rounded border px-3 py-2"
+                className="pms-button-secondary pms-button-sm"
               >
                 Descartar
               </button>
@@ -1262,17 +1275,17 @@ export function MaintenanceOccurrenceWorkspace({
       </div>
 
       <section
-        className="rounded-xl border border-[#d7dce2] bg-white p-5"
+        className="pms-surface-card"
         data-usage-guide="maintenance-occurrence-evidence"
       >
-        <h2 className="mt-0">Fotos</h2>
+        <h2 className="pms-panel-title">Fotos</h2>
         <div className="flex flex-wrap gap-2">
           {item.attachments.length ? (
             item.attachments.map((attachment) => (
               <span key={attachment.id} className="inline-flex gap-1">
                 <button
                   onClick={() => openAttachment(attachment.id)}
-                  className="rounded border px-3 py-2"
+                  className="pms-button-secondary pms-button-sm"
                 >
                   Abrir {attachment.original_filename}
                 </button>
@@ -1287,7 +1300,7 @@ export function MaintenanceOccurrenceWorkspace({
                           reason,
                         });
                     }}
-                    className="rounded border border-[#9f1239] px-2 py-1 text-[#9f1239]"
+                    className="pms-button-danger pms-button-sm"
                   >
                     Remover
                   </button>
@@ -1316,10 +1329,10 @@ export function MaintenanceOccurrenceWorkspace({
         ) : null}
       </section>
       <section
-        className="rounded-xl border border-[#d7dce2] bg-white p-5"
+        className="pms-surface-card"
         data-usage-guide="maintenance-occurrence-history"
       >
-        <h2 className="mt-0">Comentários e histórico</h2>
+        <h2 className="pms-panel-title">Comentários e histórico</h2>
         <form
           className="mb-4 flex gap-2"
           onSubmit={(event) => {
@@ -1338,7 +1351,10 @@ export function MaintenanceOccurrenceWorkspace({
             className="pms-field-input flex-1"
             placeholder="Adicionar comentário"
           />
-          <button disabled={pending} className="rounded border px-3 py-2">
+          <button
+            disabled={pending}
+            className="pms-button-secondary pms-button-sm"
+          >
             Comentar
           </button>
         </form>
@@ -1365,7 +1381,7 @@ export function MaintenanceOccurrenceWorkspace({
                   field: "reason",
                 })
               }
-              className="rounded border px-3 py-2"
+              className="pms-button-secondary pms-button-sm"
             >
               Reabrir
             </button>
@@ -1381,7 +1397,7 @@ export function MaintenanceOccurrenceWorkspace({
                     field: "reason",
                   })
                 }
-                className="rounded border border-[#9f1239] px-3 py-2 text-[#9f1239]"
+                className="pms-button-danger pms-button-sm"
               >
                 Cancelar ocorrência
               </button>
@@ -1396,7 +1412,7 @@ export function MaintenanceOccurrenceWorkspace({
                     duplicate: true,
                   })
                 }
-                className="rounded border px-3 py-2"
+                className="pms-button-secondary pms-button-sm"
               >
                 Marcar como duplicada
               </button>

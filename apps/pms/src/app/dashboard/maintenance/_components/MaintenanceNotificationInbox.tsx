@@ -75,7 +75,7 @@ export function MaintenanceNotificationInbox({
         <button
           type="button"
           onClick={() => void readAll()}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium"
+          className="pms-button-secondary pms-button-sm"
         >
           Marcar todas como lidas
         </button>
@@ -88,21 +88,21 @@ export function MaintenanceNotificationInbox({
           visible.map((item) => (
             <article
               key={item.id}
-              className={`rounded-xl border bg-white p-4 ${item.status === "unread" ? "border-amber-400" : "border-slate-200"}`}
+              className={`rounded-panel border bg-surface p-4 ${item.status === "unread" ? "border-warn" : "border-line"}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase text-slate-500">
+                  <span className="text-xs font-semibold text-ink-muted">
                     {item.severity} · <HotelInstant value={item.created_at} />
                   </span>
                   <h2 className="my-1 text-base font-semibold">{item.title}</h2>
-                  <p className="m-0 text-sm text-slate-700">{item.message}</p>
+                  <p className="m-0 text-sm text-ink">{item.message}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
                     href={item.href}
                     onClick={() => void update(item.id, "read")}
-                    className="rounded-lg bg-slate-900 px-3 py-2 text-sm text-white no-underline"
+                    className="pms-button-primary pms-button-sm"
                   >
                     Abrir
                   </Link>
@@ -114,7 +114,7 @@ export function MaintenanceNotificationInbox({
                         item.status === "unread" ? "read" : "unread",
                       )
                     }
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="pms-button-secondary pms-button-sm"
                   >
                     {item.status === "unread"
                       ? "Marcar lida"
@@ -123,7 +123,7 @@ export function MaintenanceNotificationInbox({
                   <button
                     type="button"
                     onClick={() => void update(item.id, "dismissed")}
-                    className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="pms-button-secondary pms-button-sm"
                   >
                     Dispensar
                   </button>
@@ -132,7 +132,7 @@ export function MaintenanceNotificationInbox({
             </article>
           ))
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
+          <p className="rounded-panel border border-dashed border-line bg-surface p-6">
             Nenhuma notificação neste filtro.
           </p>
         )}

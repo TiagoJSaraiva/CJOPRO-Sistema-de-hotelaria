@@ -174,7 +174,7 @@ export function MaintenanceOccurrenceFinancePanel({
   const items = [...finance.cost_items, ...finance.recoveries];
   return (
     <section
-      className="rounded-xl border border-[#d7dce2] bg-white p-5"
+      className="pms-surface-card"
       aria-labelledby="maintenance-finance-title"
       data-usage-guide="maintenance-occurrence-finance"
     >
@@ -195,8 +195,11 @@ export function MaintenanceOccurrenceFinancePanel({
           ["Recebido", finance.received_recovery],
           ["Resultado líquido", finance.net_result],
         ].map(([label, value]) => (
-          <div key={String(label)} className="rounded-lg bg-slate-50 p-3">
-            <p className="m-0 text-xs text-slate-500">{label}</p>
+          <div
+            key={String(label)}
+            className="rounded-control bg-surface-sunken p-3"
+          >
+            <p className="m-0 text-xs text-ink-muted">{label}</p>
             <strong>{format(Number(value), finance.currency)}</strong>
           </div>
         ))}
@@ -205,7 +208,7 @@ export function MaintenanceOccurrenceFinancePanel({
         <p
           role="status"
           aria-live="polite"
-          className="mt-3 rounded-lg bg-blue-50 p-3 text-sm"
+          className="mt-3 rounded-control bg-info-soft p-3 text-sm"
         >
           {message}
         </p>
@@ -216,7 +219,7 @@ export function MaintenanceOccurrenceFinancePanel({
           return (
             <article
               key={item.id}
-              className="rounded-lg border border-slate-200 p-4"
+              className="rounded-panel border border-line p-4"
             >
               <div className="flex flex-wrap justify-between gap-2">
                 <strong>{cost ? item.description : item.justification}</strong>
@@ -224,7 +227,7 @@ export function MaintenanceOccurrenceFinancePanel({
                   {item.approval_status} · {item.settlement_status}
                 </span>
               </div>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-muted">
                 {cost
                   ? `Estimado ${format(item.estimated_amount || 0, item.currency)} · Real ${format(item.actual_amount || 0, item.currency)}`
                   : `Cobrança ${format(item.charge_amount, item.currency)} · Dispensa ${format(item.waived_amount, item.currency)}`}
@@ -239,13 +242,13 @@ export function MaintenanceOccurrenceFinancePanel({
                       { action: "submit" },
                     )
                   }
-                  className="rounded border px-3 py-2 text-sm"
+                  className="pms-button-secondary pms-button-sm"
                 >
                   Submeter para aprovação
                 </button>
               ) : null}
               {canPropose ? (
-                <label className="ml-3 inline-flex cursor-pointer rounded border px-3 py-2 text-sm">
+                <label className="ml-3 inline-flex cursor-pointer rounded-control border border-line px-3 py-2 text-sm">
                   Anexar documento
                   <input
                     type="file"
@@ -267,7 +270,7 @@ export function MaintenanceOccurrenceFinancePanel({
                   {item.attachments.map((attachment) => (
                     <li
                       key={attachment.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded border border-slate-200 p-2 text-sm"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-control border border-line p-2 text-sm"
                     >
                       <span>
                         {attachment.original_filename}
@@ -279,7 +282,7 @@ export function MaintenanceOccurrenceFinancePanel({
                             type="button"
                             disabled={busy}
                             onClick={() => void openDocument(attachment.id)}
-                            className="rounded border px-2 py-1"
+                            className="rounded-control border border-line px-2 py-1"
                           >
                             Abrir
                           </button>
@@ -288,7 +291,7 @@ export function MaintenanceOccurrenceFinancePanel({
                               type="button"
                               disabled={busy}
                               onClick={() => void removeDocument(attachment.id)}
-                              className="rounded border border-red-300 px-2 py-1 text-red-700"
+                              className="pms-button-danger pms-button-sm"
                             >
                               Remover
                             </button>
@@ -306,7 +309,7 @@ export function MaintenanceOccurrenceFinancePanel({
       {canPropose ? (
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           <form
-            className="grid gap-2 rounded-lg bg-slate-50 p-4"
+            className="grid gap-2 rounded-control bg-surface-sunken p-4"
             onSubmit={(event) => {
               event.preventDefault();
               const data = new FormData(event.currentTarget);
@@ -415,13 +418,13 @@ export function MaintenanceOccurrenceFinancePanel({
             />
             <button
               disabled={busy}
-              className="rounded bg-slate-900 px-3 py-2 text-white"
+              className="pms-button-primary pms-button-sm"
             >
               Salvar rascunho
             </button>
           </form>
           <form
-            className="grid gap-2 rounded-lg bg-slate-50 p-4"
+            className="grid gap-2 rounded-control bg-surface-sunken p-4"
             onSubmit={(event) => {
               event.preventDefault();
               const data = new FormData(event.currentTarget);
@@ -519,7 +522,7 @@ export function MaintenanceOccurrenceFinancePanel({
             />
             <button
               disabled={busy}
-              className="rounded bg-slate-900 px-3 py-2 text-white"
+              className="pms-button-primary pms-button-sm"
             >
               Salvar rascunho
             </button>

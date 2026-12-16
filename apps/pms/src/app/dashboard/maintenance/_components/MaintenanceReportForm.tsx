@@ -123,10 +123,7 @@ export function MaintenanceReportForm({ referenceData }: Props) {
   }
 
   return (
-    <form
-      action={submit}
-      className="grid gap-4 rounded-xl border border-[#d7dce2] bg-white p-4 sm:p-6"
-    >
+    <form action={submit} className="grid gap-4 pms-surface-card sm:p-6">
       <fieldset
         className="grid gap-2"
         data-usage-guide="maintenance-report-target"
@@ -283,14 +280,17 @@ export function MaintenanceReportForm({ referenceData }: Props) {
         />
       </label>
       {error ? (
-        <p role="alert" className="rounded-lg bg-[#fff1f0] p-3 text-[#9f1239]">
+        <p
+          role="alert"
+          className="rounded-control bg-danger-soft p-3 text-danger"
+        >
           {error}
         </p>
       ) : null}
       <button
         disabled={pending}
         data-usage-guide="maintenance-report-submit"
-        className="rounded-lg bg-[#102a43] px-4 py-3 font-semibold text-white disabled:opacity-60"
+        className="pms-button-primary"
       >
         {pending ? "Registrando…" : "Registrar ocorrência"}
       </button>

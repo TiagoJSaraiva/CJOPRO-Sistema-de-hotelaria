@@ -145,7 +145,7 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
       usageGuide={maintenanceOverviewGuide}
     >
       <div
-        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6"
+        className="pms-auto-grid gap-3 [--pms-grid-min:9.5rem]"
         aria-label="Resumo de manutenção"
         data-usage-guide="maintenance-overview-summary"
       >
@@ -157,17 +157,14 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
           ["Inspeção", summary.awaiting_inspection],
           ["Quartos bloqueados", summary.blocked_rooms],
         ].map(([label, value]) => (
-          <div
-            key={String(label)}
-            className="rounded-xl border border-[#d7dce2] bg-white p-4"
-          >
-            <span className="block text-sm text-[#52606d]">{label}</span>
-            <strong className="text-2xl">{value}</strong>
+          <div key={String(label)} className="pms-kpi">
+            <span className="pms-kpi-label">{label}</span>
+            <strong className="pms-kpi-value">{value}</strong>
           </div>
         ))}
       </div>
       <form
-        className="mt-4 flex flex-wrap gap-3 rounded-xl border border-[#d7dce2] bg-white p-4"
+        className="mt-4 flex flex-wrap gap-3 pms-surface-card"
         role="search"
         data-usage-guide="maintenance-overview-filters"
       >
@@ -217,9 +214,7 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
             ))}
           </select>
         </label>
-        <button className="self-end rounded-lg bg-[#102a43] px-4 py-2 font-semibold text-white">
-          Filtrar
-        </button>
+        <button className="pms-button-primary self-end">Filtrar</button>
       </form>
       <div
         className="mt-4 grid gap-3"
@@ -230,7 +225,7 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
             <Link
               key={item.id}
               href={`/dashboard/maintenance/occurrences/${item.id}`}
-              className="grid gap-2 rounded-xl border border-[#d7dce2] bg-white p-4 text-inherit no-underline sm:grid-cols-[1fr_auto]"
+              className="grid gap-2 pms-surface-card text-inherit no-underline sm:grid-cols-[1fr_auto]"
             >
               <div>
                 <strong>
@@ -239,14 +234,14 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
                     ? `Quarto ${item.room_number}`
                     : item.location_name}
                 </strong>
-                <p className="my-1 text-sm text-[#52606d]">
+                <p className="my-1 text-sm text-ink-muted">
                   {item.category_name} · {item.description}
                 </p>
                 <span className="text-sm">
                   {labels[item.status]} · Prioridade {labels[item.priority]}
                 </span>
               </div>
-              <div className="text-sm text-[#52606d]">
+              <div className="text-sm text-ink-muted">
                 {item.active_block ? "Quarto bloqueado" : ""}
                 {item.open_work_orders
                   ? `${item.active_block ? " · " : ""}${item.open_work_orders} ordem(ns) aberta(s)`
@@ -255,7 +250,7 @@ export default async function MaintenanceViewPage({ searchParams }: PageProps) {
             </Link>
           ))
         ) : (
-          <p className="rounded-xl border border-dashed border-[#aeb7c2] bg-white p-6 text-center">
+          <p className="rounded-panel border border-dashed border-line-strong bg-surface p-6 text-center">
             Nenhuma ocorrência encontrada.
           </p>
         )}

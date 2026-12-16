@@ -11,11 +11,11 @@ export function MaintenanceRecurrencePolicyForm({
   const [message, setMessage] = useState("");
   return (
     <section
-      className="mb-5 rounded-xl border bg-white p-5"
+      className="mb-5 rounded-panel border border-line bg-surface p-5"
       data-usage-guide="maintenance-settings-recurrence"
     >
-      <h2 className="mt-0">Política de reincidência</h2>
-      <p className="text-sm text-slate-600">
+      <h2 className="pms-panel-title">Política de reincidência</h2>
+      <p className="text-sm text-ink-muted">
         A regra padrão é três ocorrências em 90 dias. Uma categoria selecionada
         cria ou atualiza sua especialização.
       </p>
@@ -82,7 +82,7 @@ export function MaintenanceRecurrencePolicyForm({
             required
           />
         </label>
-        <button className="self-end rounded border px-3 py-2">
+        <button className="pms-button-secondary pms-button-sm self-end">
           Salvar política
         </button>
       </form>

@@ -225,13 +225,10 @@ export function MaintenanceSupplierManager({
       >
         {suppliers.length ? (
           suppliers.map((supplier) => (
-            <article
-              key={supplier.id}
-              className="rounded-xl border border-slate-200 bg-white p-5"
-            >
+            <article key={supplier.id} className="pms-surface-card">
               <div className="flex flex-wrap justify-between gap-3">
                 <div>
-                  <span className="text-xs font-semibold uppercase text-slate-500">
+                  <span className="text-xs font-semibold text-ink-muted">
                     {supplier.status}
                   </span>
                   <h2 className="my-1 text-lg font-semibold">
@@ -242,7 +239,7 @@ export function MaintenanceSupplierManager({
                       automaticamente.
                     </ContextHelp>
                   </h2>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     {supplier.specialties.join(" · ") || "Sem especialidades"} ·{" "}
                     {supplier.email || supplier.phone || "Sem contato geral"}
                   </p>
@@ -250,7 +247,7 @@ export function MaintenanceSupplierManager({
                 <button
                   type="button"
                   onClick={() => void deactivate(supplier)}
-                  className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="pms-button-secondary pms-button-sm"
                 >
                   {supplier.status === "active" ? "Desativar" : "Reativar"}
                 </button>
@@ -274,7 +271,7 @@ export function MaintenanceSupplierManager({
                     {supplier.contracts.map((contract) => (
                       <div
                         key={contract.id}
-                        className="rounded-lg bg-slate-50 p-3 text-sm"
+                        className="rounded-control bg-surface-sunken p-3 text-sm"
                       >
                         <strong>{contract.contract_number}</strong>
                         <br />
@@ -295,7 +292,7 @@ export function MaintenanceSupplierManager({
                               <button
                                 type="button"
                                 onClick={() => void openDocument(document.id)}
-                                className="rounded-l border border-slate-300 bg-white px-2 py-1"
+                                className="rounded-l border border-line bg-surface px-2 py-1"
                               >
                                 {document.original_filename}
                               </button>
@@ -303,7 +300,7 @@ export function MaintenanceSupplierManager({
                                 type="button"
                                 aria-label={`Remover ${document.original_filename} do contrato ${contract.contract_number}`}
                                 onClick={() => void removeDocument(document.id)}
-                                className="rounded-r border border-l-0 border-red-300 bg-white px-2 py-1 text-red-700"
+                                className="rounded-r border border-l-0 border-danger/30 bg-surface px-2 py-1 text-danger"
                               >
                                 ×
                               </button>
@@ -332,7 +329,7 @@ export function MaintenanceSupplierManager({
                 </div>
               ) : null}
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <details className="rounded-lg border border-slate-200 p-3">
+                <details className="rounded-control border border-line p-3">
                   <summary className="cursor-pointer text-sm font-semibold">
                     Adicionar contato
                   </summary>
@@ -378,12 +375,12 @@ export function MaintenanceSupplierManager({
                       <input name="is_primary" type="checkbox" /> Contato
                       principal
                     </label>
-                    <button className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    <button className="pms-button-secondary pms-button-sm">
                       Salvar contato
                     </button>
                   </form>
                 </details>
-                <details className="rounded-lg border border-slate-200 p-3">
+                <details className="rounded-control border border-line p-3">
                   <summary className="cursor-pointer text-sm font-semibold">
                     Adicionar contrato
                   </summary>
@@ -485,7 +482,7 @@ export function MaintenanceSupplierManager({
                         />
                       </>
                     ) : null}
-                    <button className="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                    <button className="pms-button-secondary pms-button-sm">
                       Salvar contrato
                     </button>
                   </form>
@@ -501,7 +498,7 @@ export function MaintenanceSupplierManager({
                       <button
                         type="button"
                         onClick={() => void openDocument(document.id)}
-                        className="rounded-l-lg border border-slate-300 px-3 py-2 text-sm"
+                        className="rounded-l-lg border border-line px-3 py-2 text-sm"
                       >
                         Abrir {document.original_filename}
                       </button>
@@ -509,7 +506,7 @@ export function MaintenanceSupplierManager({
                         type="button"
                         aria-label={`Remover ${document.original_filename}`}
                         onClick={() => void removeDocument(document.id)}
-                        className="rounded-r-lg border border-l-0 border-red-300 px-2 py-2 text-sm text-red-700"
+                        className="rounded-r-lg border border-l-0 border-danger/30 px-2 py-2 text-sm text-danger"
                       >
                         Remover
                       </button>
@@ -535,24 +532,24 @@ export function MaintenanceSupplierManager({
             </article>
           ))
         ) : (
-          <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
+          <p className="rounded-panel border border-dashed border-line bg-surface p-6">
             Nenhum fornecedor cadastrado.
           </p>
         )}
       </section>
       <form
-        className="h-fit rounded-xl border border-slate-200 bg-white p-5"
+        className="h-fit pms-surface-card"
         data-usage-guide="maintenance-suppliers-form"
         onSubmit={(event) => {
           event.preventDefault();
           void create(event.currentTarget);
         }}
       >
-        <h2 className="mt-0 text-lg font-semibold">Novo fornecedor</h2>
+        <h2 className="pms-panel-title">Novo fornecedor</h2>
         {error ? (
           <p
             role="alert"
-            className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+            className="rounded-control bg-danger-soft p-3 text-sm text-danger"
           >
             {error}
           </p>
@@ -592,9 +589,7 @@ export function MaintenanceSupplierManager({
             <textarea name="notes" className="pms-field-input" />
           </label>
         </div>
-        <button className="mt-4 rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white">
-          Cadastrar
-        </button>
+        <button className="pms-button-primary mt-4">Cadastrar</button>
       </form>
     </div>
   );

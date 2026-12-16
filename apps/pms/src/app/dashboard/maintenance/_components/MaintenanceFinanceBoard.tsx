@@ -96,7 +96,7 @@ export function MaintenanceFinanceBoard({
 
   if (!data.items.length)
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+      <div className="rounded-panel border border-line bg-surface p-8 text-center text-sm text-ink-muted">
         Nenhum item financeiro nesta fila.
       </div>
     );
@@ -106,7 +106,7 @@ export function MaintenanceFinanceBoard({
       {error ? (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+          className="rounded-control bg-danger-soft p-3 text-sm text-danger"
         >
           {error}
         </p>
@@ -117,28 +117,25 @@ export function MaintenanceFinanceBoard({
           ? item.actual_amount || item.estimated_amount || 0
           : item.charge_amount;
         return (
-          <article
-            key={item.id}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-          >
+          <article key={item.id} className="pms-surface-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <p className="text-xs font-semibold text-ink-muted">
                   {cost ? "Custo" : "Recuperação"} ·{" "}
                   {item.occurrence_code || "Ocorrência"}
                 </p>
-                <h2 className="mt-1 font-semibold text-slate-900">
+                <h2 className="mt-1 font-semibold text-ink">
                   {cost ? item.description : item.justification}
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-ink-muted">
                   Proposto por {item.proposer_name || "usuário interno"}
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-semibold text-slate-900">
+                <p className="font-semibold text-ink">
                   {formatMoney(principal, item.currency)}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-ink-muted">
                   {APPROVAL_LABELS[item.approval_status] ||
                     "Situação não informada"}{" "}
                   ·{" "}
@@ -174,7 +171,7 @@ export function MaintenanceFinanceBoard({
                   <input
                     name="reason"
                     minLength={3}
-                    className="rounded-lg border border-slate-300 px-3 py-2"
+                    className="pms-field-input"
                   />
                 </label>
                 <button
@@ -183,13 +180,13 @@ export function MaintenanceFinanceBoard({
                     busyId === item.id || item.created_by === currentUserId
                   }
                   onClick={() => void action(item, "approve")}
-                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                  className="rounded-control bg-ok px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
                 >
                   Aprovar
                 </button>
                 <button
                   disabled={busyId === item.id}
-                  className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 disabled:opacity-50"
+                  className="pms-button-danger pms-button-sm"
                 >
                   Rejeitar
                 </button>
@@ -213,7 +210,7 @@ export function MaintenanceFinanceBoard({
                     max={item.outstanding_amount}
                     step="0.01"
                     required
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                    className="pms-field-input mt-1 w-full"
                   />
                 </label>
                 <label className="text-sm">
@@ -222,19 +219,16 @@ export function MaintenanceFinanceBoard({
                     name="method"
                     required
                     defaultValue="manual"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
+                    className="pms-field-input mt-1 w-full"
                   />
                 </label>
                 <label className="text-sm">
                   Observação
-                  <input
-                    name="note"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"
-                  />
+                  <input name="note" className="pms-field-input mt-1 w-full" />
                 </label>
                 <button
                   disabled={busyId === item.id}
-                  className="self-end rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                  className="pms-button-primary pms-button-sm self-end"
                 >
                   {cost ? "Pagar" : "Receber"}
                 </button>
@@ -255,7 +249,7 @@ export function MaintenanceFinanceBoard({
                   Liquidação
                   <select
                     name="settlement_id"
-                    className="ml-2 rounded-lg border border-slate-300 px-2 py-2"
+                    className="ml-2 rounded-control border border-line px-2 py-2"
                   >
                     {item.settlements
                       .filter(
@@ -278,11 +272,11 @@ export function MaintenanceFinanceBoard({
                   required
                   minLength={3}
                   placeholder="Motivo do estorno"
-                  className="min-w-56 flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  className="pms-field-input min-w-56 flex-1"
                 />
                 <button
                   disabled={busyId === item.id}
-                  className="rounded-lg border border-amber-400 px-4 py-2 text-sm font-medium text-amber-800 disabled:opacity-50"
+                  className="rounded-control border border-warn px-4 py-2 text-sm font-medium text-warn disabled:opacity-50"
                 >
                   Estornar
                 </button>

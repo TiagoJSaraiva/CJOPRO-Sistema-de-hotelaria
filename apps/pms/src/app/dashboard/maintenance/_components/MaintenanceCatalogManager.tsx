@@ -30,7 +30,7 @@ function EquipmentFields({
   location?: AdminMaintenanceLocation;
 }) {
   return (
-    <fieldset className="grid gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-2">
+    <fieldset className="grid gap-2 rounded-control border border-line p-3 sm:grid-cols-2">
       <legend className="px-1 text-sm font-semibold">
         Identificação e garantia do equipamento
       </legend>
@@ -199,11 +199,11 @@ export function MaintenanceCatalogManager({
       ) : null}
       {canManageCatalogs ? (
         <section
-          className="rounded-xl border border-[#d7dce2] bg-white p-5"
+          className="pms-surface-card"
           data-usage-guide="maintenance-settings-categories"
         >
-          <h2 className="mt-0">Categorias de ocorrência</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="pms-panel-title">Categorias de ocorrência</h2>
+          <p className="text-sm text-ink-muted">
             Categorias classificam problemas; dados patrimoniais pertencem aos
             equipamentos.
           </p>
@@ -251,7 +251,7 @@ export function MaintenanceCatalogManager({
             {categories.map((category) => (
               <li
                 key={category.id}
-                className="flex items-center justify-between rounded border p-3"
+                className="flex items-center justify-between rounded-control border border-line p-3"
               >
                 <span>
                   {category.name} · ordem {category.display_order}
@@ -278,11 +278,11 @@ export function MaintenanceCatalogManager({
       ) : null}
       {canManageCatalogs ? (
         <section
-          className="rounded-xl border border-[#d7dce2] bg-white p-5"
+          className="pms-surface-card"
           data-usage-guide="maintenance-settings-locations"
         >
-          <h2 className="mt-0">Nova área ou equipamento</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="pms-panel-title">Nova área ou equipamento</h2>
+          <p className="text-sm text-ink-muted">
             Área é um lugar físico. Equipamento é um bem instalado em uma área e
             pode ter patrimônio e garantia.
           </p>
@@ -358,7 +358,7 @@ export function MaintenanceCatalogManager({
         </section>
       ) : null}
       <section className="pms-surface-card lg:col-span-2">
-        <h2 className="mt-0">Áreas</h2>
+        <h2 className="pms-panel-title">Áreas</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {areas.map((location) => (
             <LocationCard
@@ -395,7 +395,7 @@ export function MaintenanceCatalogManager({
                 key={location.id}
                 tabIndex={-1}
                 data-location-id={location.id}
-                className={`rounded-lg border p-4 outline-none focus:ring-2 focus:ring-[#1d4ed8] ${focusLocationId === location.id ? "border-[#1d4ed8] bg-blue-50" : ""}`}
+                className={`rounded-panel border p-4 outline-none focus:ring-2 focus:ring-info ${focusLocationId === location.id ? "border-info bg-info-soft" : "border-line"}`}
               >
                 <LocationCard
                   location={location}
@@ -460,7 +460,7 @@ function LocationCard({
   return (
     <div>
       <strong>{location.name}</strong>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-ink-muted">
         {location.kind === "area" ? "Área" : "Equipamento"}
         {location.parent_name ? ` · ${location.parent_name}` : ""}
         {location.asset_tag ? ` · patrimônio ${location.asset_tag}` : ""}
@@ -653,7 +653,7 @@ function WarrantyPanel({
           </select>
         </label>
         {context.current_decision_id ? (
-          <div className="rounded-lg bg-amber-50 p-3 text-sm">
+          <div className="rounded-control bg-warn-soft p-3 text-sm">
             <p className="mt-0">
               {correcting
                 ? "Esta decisão corrigirá a decisão vigente e preservará todo o histórico."
@@ -741,7 +741,10 @@ function WarrantyPanel({
         {context.decisions.length ? (
           <ol className="mt-2 grid gap-2">
             {context.decisions.map((decision) => (
-              <li key={decision.id} className="rounded border p-2">
+              <li
+                key={decision.id}
+                className="rounded-control border border-line p-2"
+              >
                 <strong>{WARRANTY_RESULT_LABELS[decision.result]}</strong> ·{" "}
                 {decision.decided_by_name || "Usuário"}
                 <p>{decision.reason}</p>

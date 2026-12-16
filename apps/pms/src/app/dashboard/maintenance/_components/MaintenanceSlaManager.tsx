@@ -53,14 +53,14 @@ export function MaintenanceSlaManager({
             prioridade geral e, por último, o padrão do hotel.
           </ContextHelp>
         </h2>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-ink-muted">
           Categoria + prioridade prevalece sobre a política padrão da
           prioridade. Ocorrências existentes preservam o snapshot original.
         </p>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+        <div className="overflow-x-auto rounded-panel border border-line bg-surface">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200">
+              <tr className="border-b border-line">
                 <th className="p-3">Política</th>
                 <th className="p-3">Escopo</th>
                 <th className="p-3">Resposta</th>
@@ -70,7 +70,7 @@ export function MaintenanceSlaManager({
             </thead>
             <tbody>
               {policies.map((policy) => (
-                <tr key={policy.id} className="border-b border-slate-100">
+                <tr key={policy.id} className="border-b border-line-soft">
                   <td className="p-3 font-medium">{policy.name}</td>
                   <td className="p-3">
                     {policy.category_name
@@ -91,18 +91,18 @@ export function MaintenanceSlaManager({
       </section>
       {canManage ? (
         <form
-          className="h-fit rounded-xl border border-slate-200 bg-white p-5"
+          className="h-fit pms-surface-card"
           data-usage-guide="maintenance-sla-form"
           onSubmit={(event) => {
             event.preventDefault();
             void create(event.currentTarget);
           }}
         >
-          <h2 className="mt-0 text-lg font-semibold">Nova especialização</h2>
+          <h2 className="pms-panel-title">Nova especialização</h2>
           {error ? (
             <p
               role="alert"
-              className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+              className="rounded-control bg-danger-soft p-3 text-sm text-danger"
             >
               {error}
             </p>
@@ -160,9 +160,7 @@ export function MaintenanceSlaManager({
               />
             </label>
           </div>
-          <button className="mt-4 rounded-lg bg-slate-900 px-4 py-2 font-semibold text-white">
-            Criar política
-          </button>
+          <button className="pms-button-primary mt-4">Criar política</button>
         </form>
       ) : null}
     </div>

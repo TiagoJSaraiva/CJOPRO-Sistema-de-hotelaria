@@ -18,7 +18,7 @@ type Access = {
   canManageSchedule: boolean;
   canOverrideSchedule: boolean;
 };
-const inputClass = "rounded border border-slate-300 px-3 py-2";
+const inputClass = "pms-field-input";
 
 async function send(path: string, body: unknown) {
   const response = await fetch(`/api/maintenance/${path}`, {
@@ -81,7 +81,7 @@ export function MaintenancePlanningWorkspace({
   return (
     <div className="grid gap-5">
       <section
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5"
+        className="pms-auto-grid gap-3 [--pms-grid-min:10rem]"
         data-usage-guide="maintenance-planning-summary"
       >
         {[
@@ -91,9 +91,9 @@ export function MaintenancePlanningWorkspace({
           ["Alocada", `${board.summary.allocated_minutes} min`],
           ["Conflitos", board.summary.conflicts],
         ].map(([label, value]) => (
-          <article key={label} className="rounded-xl border bg-white p-4">
-            <span className="text-sm text-slate-600">{label}</span>
-            <strong className="block text-2xl">{value}</strong>
+          <article key={label} className="pms-kpi">
+            <span className="pms-kpi-label">{label}</span>
+            <strong className="pms-kpi-value">{value}</strong>
           </article>
         ))}
       </section>
@@ -101,17 +101,17 @@ export function MaintenancePlanningWorkspace({
         <p
           role="status"
           aria-live="polite"
-          className="rounded-lg bg-blue-50 p-3"
+          className="rounded-control bg-info-soft p-3"
         >
           {message}
         </p>
       ) : null}
       <section
-        className="rounded-xl border bg-white p-5"
+        className="rounded-panel border border-line bg-surface p-5"
         data-usage-guide="maintenance-planning-calendar"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="m-0">Agenda</h2>
+          <h2 className="pms-panel-title m-0">Agenda</h2>
           <div role="group" aria-label="Período">
             <button
               type="button"
@@ -133,11 +133,14 @@ export function MaintenancePlanningWorkspace({
         </div>
         <div className="mt-4 grid gap-3 lg:grid-cols-2">
           {schedules.map((item) => (
-            <article key={item.id} className="rounded-lg border p-4">
+            <article
+              key={item.id}
+              className="rounded-panel border border-line p-4"
+            >
               <strong>
                 {item.occurrence_code} · {item.title}
               </strong>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-ink-muted">
                 {item.room_number ? `Quarto ${item.room_number} · ` : ""}
                 <HotelInstant value={item.planned_start} />–
                 <HotelInstant
@@ -188,7 +191,10 @@ export function MaintenancePlanningWorkspace({
                       name="reason"
                     />
                   </label>
-                  <button disabled={pending} className={inputClass}>
+                  <button
+                    disabled={pending}
+                    className="pms-button-secondary pms-button-sm"
+                  >
                     Solicitar reagendamento
                   </button>
                 </form>
@@ -200,10 +206,10 @@ export function MaintenancePlanningWorkspace({
       </section>
       {access.canManageSchedule ? (
         <section
-          className="rounded-xl border bg-white p-5"
+          className="rounded-panel border border-line bg-surface p-5"
           data-usage-guide="maintenance-planning-backlog"
         >
-          <h2 className="mt-0">Backlog não agendado</h2>
+          <h2 className="pms-panel-title">Backlog não agendado</h2>
           <div className="grid gap-4">
             {board.backlog.map((item) => (
               <ScheduleForm
@@ -223,7 +229,10 @@ export function MaintenancePlanningWorkspace({
             ) : null}
           </div>
           {simulation ? (
-            <div role="status" className="mt-4 rounded-lg bg-amber-50 p-3">
+            <div
+              role="status"
+              className="mt-4 rounded-control bg-warn-soft p-3"
+            >
               <strong>
                 {simulation.valid
                   ? "Horário disponível"
@@ -242,7 +251,10 @@ export function MaintenancePlanningWorkspace({
             <div className="mt-5 grid gap-3 border-t pt-4">
               <h3 className="m-0">Pedidos de reagendamento</h3>
               {board.reschedule_requests.map((request) => (
-                <article key={request.id} className="rounded-lg border p-3">
+                <article
+                  key={request.id}
+                  className="rounded-control border border-line p-3"
+                >
                   <strong>
                     {request.occurrence_code} · {request.title}
                   </strong>
@@ -288,7 +300,10 @@ export function MaintenancePlanningWorkspace({
                         name="reason"
                       />
                     </label>
-                    <button disabled={pending} className={inputClass}>
+                    <button
+                      disabled={pending}
+                      className="pms-button-secondary pms-button-sm"
+                    >
                       Registrar decisão
                     </button>
                   </form>
@@ -344,7 +359,7 @@ function ScheduleForm({
   const readInstant = useHotelInputInstant();
   return (
     <form
-      className="rounded-lg border p-4"
+      className="rounded-panel border border-line p-4"
       onSubmit={(event) => {
         event.preventDefault();
         void run(
@@ -360,7 +375,7 @@ function ScheduleForm({
       <strong>
         {item.occurrence_code} · {item.title}
       </strong>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-ink-muted">
         Prioridade técnica {item.priority}; recomendação{" "}
         {item.recommended_priority} ({item.impact_score} pontos).
       </p>
@@ -461,7 +476,10 @@ function ScheduleForm({
         >
           Simular
         </button>
-        <button disabled={pending} className={inputClass}>
+        <button
+          disabled={pending}
+          className="pms-button-secondary pms-button-sm"
+        >
           Confirmar
         </button>
       </div>
@@ -481,13 +499,16 @@ function TeamForm({
   const readInstant = useHotelInputInstant();
   return (
     <section
-      className="rounded-xl border bg-white p-5"
+      className="rounded-panel border border-line bg-surface p-5"
       data-usage-guide="maintenance-planning-teams"
     >
-      <h2 className="mt-0">Equipes e capacidade</h2>
+      <h2 className="pms-panel-title">Equipes e capacidade</h2>
       <div className="grid gap-3 md:grid-cols-2">
         {board.teams.map((team) => (
-          <article key={team.id} className="rounded-lg border p-3">
+          <article
+            key={team.id}
+            className="rounded-control border border-line p-3"
+          >
             <strong>{team.name}</strong>
             <p className="m-0 text-sm">
               {team.members.length} membro(s) · {team.availability.length}{" "}
@@ -608,7 +629,10 @@ function TeamForm({
             defaultValue="1"
           />
         </label>
-        <button disabled={pending} className={inputClass}>
+        <button
+          disabled={pending}
+          className="pms-button-secondary pms-button-sm"
+        >
           Criar equipe
         </button>
       </form>
@@ -681,7 +705,10 @@ function TeamForm({
           <span>Motivo da exceção</span>
           <input className={inputClass} required minLength={3} name="reason" />
         </label>
-        <button disabled={pending} className={inputClass}>
+        <button
+          disabled={pending}
+          className="pms-button-secondary pms-button-sm"
+        >
           Registrar exceção
         </button>
       </form>

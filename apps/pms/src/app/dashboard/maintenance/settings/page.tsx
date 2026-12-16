@@ -43,7 +43,7 @@ export default async function MaintenanceSettingsPage({
         <div className="mb-4" data-usage-guide="maintenance-settings-sla-link">
           <Link
             href="/dashboard/maintenance/sla"
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium no-underline"
+            className="pms-button-secondary pms-button-sm"
           >
             Configurar SLA e precedência
           </Link>

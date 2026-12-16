@@ -119,22 +119,18 @@ export default async function MaintenanceFinancePage({ searchParams }: Props) {
       usageGuide={maintenanceFinanceGuide}
     >
       <div
-        className="mb-5 grid gap-3 sm:grid-cols-2"
+        className="pms-auto-grid mb-5 gap-3 [--pms-grid-min:14rem]"
         data-usage-guide="maintenance-finance-summary"
       >
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs uppercase tracking-wide text-slate-500">
-            Contas a pagar
-          </p>
-          <p className="mt-1 text-xl font-semibold text-slate-900">
+        <div className="pms-kpi">
+          <p className="pms-kpi-label">Contas a pagar</p>
+          <p className="pms-kpi-value text-[1.5rem]">
             {money(summary.payable_amount, summary.currency)}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs uppercase tracking-wide text-slate-500">
-            Contas a receber
-          </p>
-          <p className="mt-1 text-xl font-semibold text-slate-900">
+        <div className="pms-kpi">
+          <p className="pms-kpi-label">Contas a receber</p>
+          <p className="pms-kpi-value text-[1.5rem]">
             {money(summary.receivable_amount, summary.currency)}
           </p>
         </div>

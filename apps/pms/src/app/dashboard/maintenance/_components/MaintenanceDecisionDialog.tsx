@@ -88,7 +88,7 @@ export function MaintenanceDecisionDialog({
         aria-modal="true"
         aria-labelledby="maintenance-decision-title"
         tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-2xl overflow-auto rounded-xl bg-white p-5"
+        className="pms-dialog max-w-2xl"
       >
         <h2 id="maintenance-decision-title">{decision.title}</h2>
         {(decision.body.action === "cancel" ||
@@ -185,14 +185,17 @@ export function MaintenanceDecisionDialog({
               </label>
               <button
                 disabled={pending}
-                className="rounded-lg border border-slate-800 bg-slate-800 px-3 py-2 text-white disabled:opacity-50"
+                className="pms-button-primary pms-button-sm"
               >
                 Buscar ocorrências
               </button>
             </form>
             <div className="my-3 grid gap-2">
               {items.map((item) => (
-                <label key={item.id} className="rounded border p-3">
+                <label
+                  key={item.id}
+                  className="rounded-control border border-line p-3"
+                >
                   <input
                     type="radio"
                     name="destination"
@@ -381,7 +384,7 @@ export function MaintenanceDecisionDialog({
             <button
               disabled={pending}
               type="submit"
-              className="rounded-lg border border-slate-800 bg-slate-800 px-3 py-2 text-white disabled:opacity-50"
+              className="pms-button-primary pms-button-sm"
             >
               Confirmar decisão
             </button>
