@@ -49,8 +49,8 @@ export default async function ConsumptionPointsPage({
             data-usage-guide="consumption-point-form"
           >
             <div>
-              <h2 className="m-0 text-xl font-semibold">Novo ponto</h2>
-              <p className="mb-0 text-sm text-slate-600">
+              <h2 className="pms-panel-title m-0">Novo ponto</h2>
+              <p className="mb-0 text-sm text-ink-muted">
                 Cadastre um canal do hotel, não um equipamento ou quarto
                 individual.
               </p>
@@ -108,7 +108,7 @@ export default async function ConsumptionPointsPage({
           className="grid gap-3"
           data-usage-guide="consumption-point-list"
         >
-          <h2 className="m-0 text-xl font-semibold">Pontos configurados</h2>
+          <h2 className="pms-panel-title m-0">Pontos configurados</h2>
           {points.map((point) => (
             <ConsumptionPointCard
               key={point.id}

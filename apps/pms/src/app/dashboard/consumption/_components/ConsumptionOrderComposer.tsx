@@ -59,20 +59,18 @@ export function Receipt({ order }: { order: AdminConsumptionOrder }) {
       data-usage-guide="consumption-receipt"
     >
       <div>
-        <p className="m-0 text-sm font-semibold uppercase tracking-wide text-emerald-700">
-          Comanda lançada
-        </p>
-        <h2 className="m-0 text-xl">Recibo {order.id.slice(0, 8)}</h2>
+        <p className="m-0 text-sm font-semibold text-ok">Comanda lançada</p>
+        <h2 className="pms-panel-title m-0">Recibo {order.id.slice(0, 8)}</h2>
       </div>
       <dl className="grid gap-2 sm:grid-cols-3">
         <div>
-          <dt className="text-sm text-slate-600">Estadia</dt>
+          <dt className="text-sm text-ink-muted">Estadia</dt>
           <dd className="m-0 font-semibold">
             Quarto {order.room_number} · {order.reservation_code}
           </dd>
         </div>
         <div>
-          <dt className="text-sm text-slate-600">Cobrança</dt>
+          <dt className="text-sm text-ink-muted">Cobrança</dt>
           <dd className="m-0 font-semibold">
             {order.disposition === "courtesy"
               ? "Cortesia"
@@ -82,7 +80,7 @@ export function Receipt({ order }: { order: AdminConsumptionOrder }) {
           </dd>
         </div>
         <div>
-          <dt className="text-sm text-slate-600">Total líquido</dt>
+          <dt className="text-sm text-ink-muted">Total líquido</dt>
           <dd className="m-0 font-semibold">
             {currency(order.net_amount, order.currency)}
           </dd>
@@ -92,7 +90,7 @@ export function Receipt({ order }: { order: AdminConsumptionOrder }) {
         {order.items.map((item) => (
           <li
             key={item.id}
-            className="flex justify-between gap-3 border-t border-slate-200 pt-2"
+            className="flex justify-between gap-3 border-t border-line pt-2"
           >
             <span>
               {item.quantity} × {item.product_name}
@@ -375,7 +373,7 @@ export function ConsumptionOrderComposer({
             {pointOffers.map((offer) => (
               <article
                 key={offer.id}
-                className={`rounded-xl border p-3 ${offer.available ? "border-slate-200" : "border-slate-200 bg-slate-100 text-slate-500"}`}
+                className={`rounded-panel border p-3 ${offer.available ? "border-line" : "border-line bg-surface-sunken text-ink-muted"}`}
               >
                 <div className="flex justify-between gap-3">
                   <strong>{offer.product_name}</strong>
@@ -428,8 +426,8 @@ export function ConsumptionOrderComposer({
           data-usage-guide="consumption-billing"
         >
           <div>
-            <h2 className="m-0 text-xl">Cobrança</h2>
-            <p className="mb-0 text-sm text-slate-600">
+            <h2 className="pms-panel-title m-0">Cobrança</h2>
+            <p className="mb-0 text-sm text-ink-muted">
               Só aparecem opções aceitas por todos os itens do carrinho.
             </p>
           </div>
@@ -528,7 +526,7 @@ export function ConsumptionOrderComposer({
           aria-live="polite"
         >
           <div>
-            <span className="block text-sm text-slate-600">
+            <span className="block text-sm text-ink-muted">
               {selected.length} item(ns)
             </span>
             <strong className="text-2xl">
@@ -588,7 +586,7 @@ export function ConsumptionOrderComposer({
         <div
           role="alert"
           tabIndex={-1}
-          className={`rounded-lg border p-3 ${state.conflict ? "border-amber-400 bg-amber-50" : "border-red-300 bg-red-50"}`}
+          className={`rounded-control border p-3 ${state.conflict ? "border-warn bg-warn-soft" : "border-danger/30 bg-danger-soft"}`}
         >
           {state.error}
           {state.conflict ? (
@@ -623,19 +621,16 @@ export function ConsumptionOrderComposer({
         </div>
       ) : null}
       {reviewData ? (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-slate-950/40 p-4"
-          role="presentation"
-        >
+        <div className="pms-dialog-overlay" role="presentation">
           <section
             ref={reviewDialogRef}
-            className="pms-surface-card w-full max-w-xl"
+            className="pms-dialog max-w-xl"
             role="dialog"
             tabIndex={-1}
             aria-modal="true"
             aria-labelledby="consumption-review-title"
           >
-            <h2 id="consumption-review-title" className="mt-0">
+            <h2 id="consumption-review-title" className="pms-panel-title">
               Confirmar comanda
             </h2>
             <p>
@@ -648,14 +643,14 @@ export function ConsumptionOrderComposer({
               </strong>
               .
             </p>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-muted">
               {mode === "courtesy"
                 ? "A cortesia registra desconto integral e não movimenta o caixa."
                 : mode
                   ? billingModeLabel(mode)
                   : ""}
             </p>
-            <div className="flex justify-end gap-2">
+            <div className="pms-dialog-footer">
               <button
                 className="pms-button-secondary"
                 type="button"

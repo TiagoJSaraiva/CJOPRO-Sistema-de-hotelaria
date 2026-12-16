@@ -89,9 +89,9 @@ export default async function ConsumptionAnalyticsPage({
       tabs={consumptionTabs(access)}
       usageGuide={consumptionAnalyticsGuide}
     >
-      <div className="grid gap-5">
+      <div className="pms-stack gap-5">
         <form
-          className="pms-surface-card grid gap-3 md:grid-cols-4"
+          className="pms-surface-card pms-auto-grid items-end gap-3 [--pms-grid-min:12rem]"
           data-usage-guide="consumption-analytics-filters"
         >
           <label className="pms-field">
@@ -186,14 +186,16 @@ export default async function ConsumptionAnalyticsPage({
         </form>
 
         <section
-          className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          className="pms-auto-grid gap-3 [--pms-grid-min:12rem]"
           aria-label="Indicadores"
           data-usage-guide="consumption-analytics-summary"
         >
           {cards.map(([label, value]) => (
-            <article className="pms-surface-card" key={label}>
-              <p className="m-0 text-sm text-slate-600">{label}</p>
-              <strong className="mt-2 block text-2xl">{money(value)}</strong>
+            <article className="pms-kpi" key={label}>
+              <p className="pms-kpi-label">{label}</p>
+              <strong className="pms-kpi-value text-[1.5rem]">
+                {money(value)}
+              </strong>
             </article>
           ))}
         </section>
@@ -202,7 +204,7 @@ export default async function ConsumptionAnalyticsPage({
           className="pms-surface-card"
           data-usage-guide="consumption-analytics-series"
         >
-          <h2 className="mt-0 text-xl">Evolução diária</h2>
+          <h2 className="pms-panel-title">Evolução diária</h2>
           <div
             className="grid gap-2"
             role="img"
@@ -219,9 +221,9 @@ export default async function ConsumptionAnalyticsPage({
                       "pt-BR",
                     )}
                   </span>
-                  <span className="h-3 overflow-hidden rounded bg-slate-100">
+                  <span className="h-3 overflow-hidden rounded-control bg-surface-sunken">
                     <span
-                      className="block h-full rounded bg-sky-700"
+                      className="block h-full rounded-control bg-info"
                       style={{
                         width: `${Math.max(2, (point.operational_net / maximum) * 100)}%`,
                       }}
@@ -231,7 +233,7 @@ export default async function ConsumptionAnalyticsPage({
                 </div>
               ))
             ) : (
-              <p className="mb-0 text-slate-600">Nenhum consumo no período.</p>
+              <p className="mb-0 text-ink-muted">Nenhum consumo no período.</p>
             )}
           </div>
         </section>
@@ -241,8 +243,8 @@ export default async function ConsumptionAnalyticsPage({
           data-usage-guide="consumption-analytics-breakdown"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="m-0 text-xl">Detalhamento</h2>
-            <span className="text-sm text-slate-600">
+            <h2 className="pms-panel-title m-0">Detalhamento</h2>
+            <span className="text-sm text-ink-muted">
               {analytics.total} agrupamentos
             </span>
           </div>
@@ -258,7 +260,7 @@ export default async function ConsumptionAnalyticsPage({
             </thead>
             <tbody>
               {analytics.rows.map((row) => (
-                <tr className="border-t border-slate-200" key={row.key}>
+                <tr className="border-t border-line" key={row.key}>
                   <th className="p-2">{row.label}</th>
                   <td className="p-2">{row.order_count}</td>
                   <td className="p-2">{money(row.gross_sales)}</td>
@@ -281,7 +283,7 @@ export default async function ConsumptionAnalyticsPage({
           className="pms-surface-card"
           data-usage-guide="consumption-management-alerts"
         >
-          <h2 className="mt-0 text-xl">Alertas gerenciais</h2>
+          <h2 className="pms-panel-title">Alertas gerenciais</h2>
           <PendingCards data={alerts} />
           <Link
             className="pms-link inline-flex min-h-8 items-center"

@@ -53,7 +53,9 @@ export default async function CorporateAccountsPage({
             className="pms-surface-card grid gap-3 md:grid-cols-2"
             data-usage-guide="corporate-account-policy"
           >
-            <h2 className="m-0 md:col-span-2">Cadastrar empresa e política</h2>
+            <h2 className="pms-panel-title m-0 md:col-span-2">
+              Cadastrar empresa e política
+            </h2>
             <label className="pms-field-label">
               Razão social
               <input
@@ -120,7 +122,7 @@ export default async function CorporateAccountsPage({
           <div className="grid gap-3 md:grid-cols-2">
             {companies.map((company) => (
               <article
-                className="rounded-xl border border-slate-200 p-3"
+                className="rounded-panel border border-line p-3"
                 key={String(company.id)}
               >
                 <strong>{String(company.legal_name)}</strong>
@@ -185,7 +187,7 @@ export default async function CorporateAccountsPage({
                   >
                 ).map((authorization) => (
                   <div
-                    className="mt-3 rounded-lg border border-slate-200 p-2 text-sm"
+                    className="mt-3 rounded-control border border-line p-2 text-sm"
                     key={String(authorization.id)}
                   >
                     <p className="m-0">
@@ -268,7 +270,7 @@ export default async function CorporateAccountsPage({
                         return (
                           <form
                             action={payCorporateReceivableAction}
-                            className="mt-3 grid gap-2 rounded-lg border border-amber-200 bg-amber-50 p-2"
+                            className="mt-3 grid gap-2 rounded-control border border-warn/30 bg-warn-soft p-2"
                             key={String(receivable.id)}
                           >
                             <strong className="text-sm">

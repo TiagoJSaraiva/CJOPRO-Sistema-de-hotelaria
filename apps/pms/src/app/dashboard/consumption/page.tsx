@@ -7,9 +7,11 @@ export default async function ConsumptionPage() {
   const route = getConsumptionDefaultRoute(access);
   if (route) redirect(route);
   return (
-    <section className="pms-surface-card">
+    <section className="pms-page-stack">
       <h1 className="pms-page-title">Vendas e consumo</h1>
-      <p>Sem permissão para visualizar este módulo.</p>
+      <p className="pms-empty-state m-0 max-w-[40rem]">
+        Sem permissão para visualizar este módulo.
+      </p>
     </section>
   );
 }

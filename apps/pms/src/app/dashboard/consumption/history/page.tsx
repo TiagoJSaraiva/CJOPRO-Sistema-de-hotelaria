@@ -55,7 +55,7 @@ export default async function ConsumptionHistoryPage({
   if (!clock)
     return (
       <section className="pms-surface-card" role="alert">
-        <h2 className="mt-0">Histórico de consumo</h2>
+        <h2 className="pms-panel-title">Histórico de consumo</h2>
         <p>Não foi possível carregar o histórico. Tente novamente.</p>
         <a
           className="pms-button-secondary inline-flex"
@@ -230,10 +230,10 @@ export default async function ConsumptionHistoryPage({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="m-0 text-sm uppercase text-slate-500">
+                <p className="m-0 text-sm text-ink-muted">
                   Comanda {selected.id.slice(0, 8)}
                 </p>
-                <h2 className="m-0 text-xl">
+                <h2 className="pms-panel-title m-0">
                   Quarto {selected.room_number || "—"} ·{" "}
                   {selected.reservation_code || "Histórico legado"}
                 </h2>
@@ -246,20 +246,20 @@ export default async function ConsumptionHistoryPage({
               </a>
             </div>
             {selected.is_legacy ? (
-              <p className="rounded-lg bg-amber-50 p-3 font-medium text-amber-900">
+              <p className="rounded-control bg-warn-soft p-3 font-medium text-warn">
                 Migrado sem forma de cobrança — este registro não representa
                 dívida.
               </p>
             ) : null}
             <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <dt className="text-sm text-slate-600">Ponto</dt>
+                <dt className="text-sm text-ink-muted">Ponto</dt>
                 <dd className="m-0 font-semibold">
                   {selected.point_name || "Não informado"}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-slate-600">Cobrança</dt>
+                <dt className="text-sm text-ink-muted">Cobrança</dt>
                 <dd className="m-0 font-semibold">
                   {selected.disposition === "courtesy"
                     ? "Cortesia"
@@ -269,13 +269,13 @@ export default async function ConsumptionHistoryPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-slate-600">Operador</dt>
+                <dt className="text-sm text-ink-muted">Operador</dt>
                 <dd className="m-0 font-semibold">
                   {selected.operator_name || "Sistema"}
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-slate-600">Horários</dt>
+                <dt className="text-sm text-ink-muted">Horários</dt>
                 <dd className="m-0 text-sm">
                   Consumido {formatHotelInstant(selected.occurred_at, timeZone)}
                   <br />
@@ -283,7 +283,7 @@ export default async function ConsumptionHistoryPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-slate-600">Situação efetiva</dt>
+                <dt className="text-sm text-ink-muted">Situação efetiva</dt>
                 <dd className="m-0 font-semibold">
                   {effectiveStatusLabel(selected.effective_status)}
                 </dd>
@@ -292,7 +292,7 @@ export default async function ConsumptionHistoryPage({
             <ul className="m-0 grid gap-2 p-0">
               {selected.items.map((item) => (
                 <li
-                  className="rounded-lg border border-slate-200 p-3"
+                  className="rounded-control border border-line p-3"
                   key={item.id}
                 >
                   <div className="flex justify-between gap-3">
@@ -307,7 +307,7 @@ export default async function ConsumptionHistoryPage({
                       )}
                     </strong>
                   </div>
-                  <p className="mb-0 text-sm text-slate-600">
+                  <p className="mb-0 text-sm text-ink-muted">
                     {item.category_name} ·{" "}
                     {item.partner_name || "Fornecido pelo hotel"} · unitário{" "}
                     {money(item.charged_unit_price, selected.currency)}
@@ -316,7 +316,7 @@ export default async function ConsumptionHistoryPage({
               ))}
             </ul>
             <div className="text-right">
-              <span className="mr-3 text-sm text-slate-600">
+              <span className="mr-3 text-sm text-ink-muted">
                 Bruto {money(selected.gross_amount, selected.currency)} ·
                 Desconto {money(selected.discount_amount, selected.currency)}
               </span>
@@ -339,11 +339,11 @@ export default async function ConsumptionHistoryPage({
             selected.stay_id &&
             access.canTransferConsumption ? (
               <section
-                className="grid gap-3 rounded-lg border border-slate-200 p-4"
+                className="grid gap-3 rounded-panel border border-line p-4"
                 data-usage-guide="consumption-transfer"
               >
                 <h3 className="m-0 text-base">Corrigir quarto da comanda</h3>
-                <p className="m-0 text-sm text-slate-600">
+                <p className="m-0 text-sm text-ink-muted">
                   A correção cria crédito na origem e débito no destino. Venda,
                   estoque, parceiro, acordo e horário permanecem os mesmos.
                 </p>
@@ -465,7 +465,7 @@ export default async function ConsumptionHistoryPage({
             {!selected.is_legacy && selected.stay_id && access.canPost ? (
               <form
                 action={requestConsumptionCorrectionAction}
-                className="grid gap-3 rounded-lg border border-slate-200 p-4"
+                className="grid gap-3 rounded-panel border border-line p-4"
                 data-usage-guide="consumption-correction-form"
               >
                 <input type="hidden" name="order_id" value={selected.id} />
@@ -581,7 +581,7 @@ export default async function ConsumptionHistoryPage({
             {!selected.is_legacy && selected.stay_id && access.canVoid ? (
               <form
                 action={requestConsumptionCorrectionAction}
-                className="flex flex-wrap items-end gap-2 rounded-lg border border-red-200 p-4"
+                className="flex flex-wrap items-end gap-2 rounded-panel border border-danger/30 p-4"
               >
                 <input type="hidden" name="order_id" value={selected.id} />
                 <input type="hidden" name="stay_id" value={selected.stay_id} />
@@ -631,7 +631,7 @@ export default async function ConsumptionHistoryPage({
           >
             <table className="w-full min-w-[760px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-slate-200">
+                <tr className="border-b border-line">
                   <th className="p-2">Quando</th>
                   <th className="p-2">Estadia</th>
                   <th className="p-2">Ponto</th>
@@ -645,7 +645,7 @@ export default async function ConsumptionHistoryPage({
               </thead>
               <tbody>
                 {history.items.map((order) => (
-                  <tr className="border-b border-slate-100" key={order.id}>
+                  <tr className="border-b border-line-soft" key={order.id}>
                     <td className="p-2">
                       {formatHotelInstant(order.occurred_at, timeZone)}
                     </td>
@@ -654,7 +654,7 @@ export default async function ConsumptionHistoryPage({
                         ? `Quarto ${order.room_number}`
                         : "Legado"}
                       <br />
-                      <span className="text-sm text-slate-500">
+                      <span className="text-sm text-ink-muted">
                         {order.reservation_code}
                       </span>
                     </td>

@@ -76,8 +76,8 @@ export default async function CommercialPartnersPage({
             data-usage-guide="commercial-partner-form"
           >
             <div>
-              <h2 className="m-0 text-xl font-semibold">Novo parceiro</h2>
-              <p className="mb-0 text-sm text-slate-600">
+              <h2 className="pms-panel-title m-0">Novo parceiro</h2>
+              <p className="mb-0 text-sm text-ink-muted">
                 Cadastre a empresa que opera comercialmente dentro do hotel.
               </p>
             </div>
@@ -138,7 +138,7 @@ export default async function CommercialPartnersPage({
           className="grid gap-3"
           data-usage-guide="commercial-partner-list"
         >
-          <h2 className="m-0 text-xl font-semibold">Parceiros cadastrados</h2>
+          <h2 className="pms-panel-title m-0">Parceiros cadastrados</h2>
           <form
             method="get"
             className="pms-surface-card grid gap-3 md:grid-cols-3"
@@ -176,7 +176,7 @@ export default async function CommercialPartnersPage({
                   <h3 className="m-0 text-lg font-semibold">
                     {partner.trade_name}
                   </h3>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     {partner.legal_name} ·{" "}
                     {partner.is_active ? "Ativo" : "Inativo"}
                     {partner.archived_at ? " · Arquivado" : ""}
@@ -234,14 +234,14 @@ export default async function CommercialPartnersPage({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-ink-muted">
                     Nenhum contato cadastrado.
                   </p>
                 )}
                 {access.canManagePartners && !partner.archived_at ? (
                   <form
                     action={createCommercialPartnerContactAction}
-                    className="grid gap-2 rounded-lg border border-slate-200 p-3 md:grid-cols-2"
+                    className="grid gap-2 rounded-control border border-line p-3 md:grid-cols-2"
                   >
                     <input type="hidden" name="partner_id" value={partner.id} />
                     <label className="pms-field">

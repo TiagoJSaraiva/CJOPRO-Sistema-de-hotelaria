@@ -90,8 +90,8 @@ export function PayerAccountsPanel({
       data-usage-guide="stay-payer-accounts"
     >
       <div>
-        <h2 className="m-0">Subcontas por pagador</h2>
-        <p className="mb-0 text-sm text-slate-600">
+        <h2 className="pms-panel-title m-0">Subcontas por pagador</h2>
+        <p className="mb-0 text-sm text-ink-muted">
           Cada lançamento deve pertencer integralmente a um pagador; pagamentos
           reduzem somente a subconta escolhida.
         </p>
@@ -99,7 +99,7 @@ export function PayerAccountsPanel({
       <div className="grid gap-3 md:grid-cols-3">
         {payers.map((payer) => (
           <article
-            className="rounded-xl border border-slate-200 p-3"
+            className="rounded-panel border border-line p-3"
             key={payer.id}
           >
             <strong>{payer.display_name}</strong>
@@ -203,7 +203,7 @@ export function PayerAccountsPanel({
           <h3 className="m-0">Responsabilidade dos lançamentos</h3>
           {debitEntries.map((entry) => (
             <fieldset
-              className="grid gap-2 rounded-lg border border-slate-200 p-3"
+              className="grid gap-2 rounded-control border border-line p-3"
               key={entry.id}
             >
               <legend className="px-1 font-semibold">

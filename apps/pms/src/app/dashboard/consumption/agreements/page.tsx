@@ -153,7 +153,7 @@ function AgreementFields({
           </select>
         </label>
       </div>
-      <fieldset className="grid gap-2 rounded-lg border border-slate-200 p-3">
+      <fieldset className="grid gap-2 rounded-control border border-line p-3">
         <legend className="px-1 font-semibold">Pontos abrangidos</legend>
         {points
           .filter((point) => !point.archived_at)
@@ -178,7 +178,7 @@ function AgreementFields({
           className="pms-field-input"
         />
       </label>
-      <details className="text-sm text-slate-600">
+      <details className="text-sm text-ink-muted">
         <summary className="cursor-pointer font-semibold">
           Como funcionam os termos?
         </summary>
@@ -251,8 +251,8 @@ export default async function CommercialAgreementsPage({
             data-usage-guide="commercial-agreement-form"
           >
             <div>
-              <h2 className="m-0 text-xl font-semibold">Novo acordo</h2>
-              <p className="mb-0 text-sm text-slate-600">
+              <h2 className="pms-panel-title m-0">Novo acordo</h2>
+              <p className="mb-0 text-sm text-ink-muted">
                 O acordo nasce como rascunho para revisão antes da ativação.
               </p>
             </div>
@@ -292,7 +292,7 @@ export default async function CommercialAgreementsPage({
           className="grid gap-3"
           data-usage-guide="commercial-agreement-list"
         >
-          <h2 className="m-0 text-xl font-semibold">Acordos e revisões</h2>
+          <h2 className="pms-panel-title m-0">Acordos e revisões</h2>
           <form
             method="get"
             className="pms-surface-card grid gap-3 md:grid-cols-4"
@@ -345,7 +345,7 @@ export default async function CommercialAgreementsPage({
                   <h3 className="m-0 text-lg font-semibold">
                     {agreement.internal_number} · {agreement.partner.trade_name}
                   </h3>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     {agreement.current_revision
                       ? `${modelLabel[agreement.current_revision.commercial_model]} · ${statusLabel[agreement.current_revision.effective_status]}`
                       : "Sem revisão vigente"}
@@ -370,7 +370,7 @@ export default async function CommercialAgreementsPage({
                 {agreement.revisions.map((revision) => (
                   <section
                     key={revision.id}
-                    className="rounded-lg border border-slate-200 p-3"
+                    className="rounded-control border border-line p-3"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
@@ -382,7 +382,7 @@ export default async function CommercialAgreementsPage({
                           {revision.starts_on} a{" "}
                           {revision.ends_on || "sem término"}
                         </p>
-                        <p className="m-0 text-sm text-slate-600">
+                        <p className="m-0 text-sm text-ink-muted">
                           {revision.point_ids.length} ponto(s) · moeda{" "}
                           {revision.currency}
                         </p>
@@ -390,7 +390,7 @@ export default async function CommercialAgreementsPage({
                       {access.canManageAgreements &&
                       revision.status === "draft" ? (
                         <details>
-                          <summary className="cursor-pointer rounded-lg border border-slate-300 px-3 py-2 font-semibold">
+                          <summary className="cursor-pointer rounded-control border border-line px-3 py-2 font-semibold">
                             Ativar
                           </summary>
                           <form
@@ -418,7 +418,7 @@ export default async function CommercialAgreementsPage({
                       {access.canManageAgreements &&
                       revision.status === "activated" ? (
                         <details>
-                          <summary className="cursor-pointer rounded-lg border border-slate-300 px-3 py-2 font-semibold">
+                          <summary className="cursor-pointer rounded-control border border-line px-3 py-2 font-semibold">
                             Encerrar
                           </summary>
                           <form

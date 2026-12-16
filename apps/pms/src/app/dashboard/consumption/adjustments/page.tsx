@@ -79,12 +79,12 @@ export default async function ConsumptionAdjustmentsPage({
             >
               <div className="flex flex-wrap justify-between gap-2">
                 <div>
-                  <h2 className="m-0 text-base">
+                  <h2 className="pms-panel-title m-0">
                     {correction.kind === "full_void"
                       ? "Anulação integral"
                       : "Ajuste parcial"}
                   </h2>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     Comanda {correction.order_id.slice(0, 8)} ·{" "}
                     {correction.reason}
                   </p>
@@ -152,7 +152,7 @@ export default async function ConsumptionAdjustmentsPage({
                 </form>
               ) : null}
               {correction.status === "awaiting_refund" ? (
-                <p className="m-0 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+                <p className="m-0 rounded-control bg-warn-soft p-3 text-sm text-warn">
                   O reembolso do hotel deve ser concluído na conta da estadia.
                 </p>
               ) : null}

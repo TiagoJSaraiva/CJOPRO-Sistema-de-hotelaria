@@ -69,8 +69,8 @@ export function ConsumptionServiceWorkspace({
           data-usage-guide="consumption-service-receive"
         >
           <div>
-            <h2 className="m-0 text-xl">Receber pedido</h2>
-            <p className="mb-0 text-sm text-slate-600">
+            <h2 className="pms-panel-title m-0">Receber pedido</h2>
+            <p className="mb-0 text-sm text-ink-muted">
               A reserva nasce no recebimento; a cobrança e a baixa definitiva
               acontecem na entrega.
             </p>
@@ -192,8 +192,8 @@ export function ConsumptionServiceWorkspace({
         data-usage-guide="consumption-service-board"
       >
         <div>
-          <h2 className="m-0 text-xl">Fila operacional</h2>
-          <p className="mb-0 text-sm text-slate-600">
+          <h2 className="pms-panel-title m-0">Fila operacional</h2>
+          <p className="mb-0 text-sm text-ink-muted">
             Pedidos ativos primeiro, ordenados pela previsão.
           </p>
         </div>
@@ -203,7 +203,7 @@ export function ConsumptionServiceWorkspace({
             return (
               <article
                 key={order.id}
-                className="rounded-xl border border-slate-200 p-4"
+                className="rounded-panel border border-line p-4"
                 data-usage-guide={
                   order.status === "ready"
                     ? "consumption-service-delivery"

@@ -65,7 +65,9 @@ export default async function PostCheckoutConsumptionPage({
             className="pms-surface-card grid gap-3 md:grid-cols-2"
             data-usage-guide="post-checkout-create"
           >
-            <h2 className="m-0 md:col-span-2">Registrar achado</h2>
+            <h2 className="pms-panel-title m-0 md:col-span-2">
+              Registrar achado
+            </h2>
             <label className="pms-field-label">
               Estadia encerrada
               <input
@@ -121,7 +123,7 @@ export default async function PostCheckoutConsumptionPage({
         ) : null}
 
         <section className="grid gap-3" data-usage-guide="post-checkout-review">
-          <h2 className="m-0">Casos e contas complementares</h2>
+          <h2 className="pms-panel-title m-0">Casos e contas complementares</h2>
           {response.items.map((item) => {
             const id = String(item.id);
             const status = String(item.status);
@@ -139,7 +141,7 @@ export default async function PostCheckoutConsumptionPage({
               <article className="pms-surface-card grid gap-3" key={id}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <strong>{String(item.stay_code || item.stay_id)}</strong>
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-sm font-semibold">
+                  <span className="rounded-full bg-surface-sunken px-3 py-1 text-sm font-semibold">
                     {labels[status] || status}
                   </span>
                 </div>

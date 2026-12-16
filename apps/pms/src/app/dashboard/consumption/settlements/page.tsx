@@ -230,10 +230,10 @@ export default async function PartnerSettlementsPage({
           className="pms-surface-card"
           data-usage-guide="settlement-candidates"
         >
-          <h2 className="mt-0 text-xl">
+          <h2 className="pms-panel-title">
             Candidatos de {month.split("-").reverse().join("/")}
           </h2>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-ink-muted">
             Inclui acordos com aluguel ou mínimo garantido mesmo quando não
             houve vendas.
           </p>
@@ -241,12 +241,12 @@ export default async function PartnerSettlementsPage({
             {candidates.length ? (
               candidates.map((candidate) => (
                 <div
-                  className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 p-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-control border border-line p-3"
                   key={candidate.partner.id}
                 >
                   <div>
                     <strong>{candidate.partner.trade_name}</strong>
-                    <span className="ml-2 text-sm text-slate-600">
+                    <span className="ml-2 text-sm text-ink-muted">
                       {candidate.status === "missing"
                         ? "Ainda não gerada"
                         : statusLabel[candidate.status]}
@@ -293,7 +293,7 @@ export default async function PartnerSettlementsPage({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="m-0 text-sm uppercase tracking-wide text-slate-500">
+                <p className="m-0 text-sm text-ink-muted">
                   Demonstrativo gerencial — não fiscal
                 </p>
                 <h2 className="my-1 text-2xl">{selected.partner.trade_name}</h2>
@@ -320,7 +320,7 @@ export default async function PartnerSettlementsPage({
                 </strong>
               </div>
             </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="pms-auto-grid mt-5 gap-3 [--pms-grid-min:11rem]">
               <Metric
                 label="Recebido pelo hotel"
                 value={selected.hotel_collected}
@@ -367,10 +367,7 @@ export default async function PartnerSettlementsPage({
                 </thead>
                 <tbody>
                   {selected.components.map((component) => (
-                    <tr
-                      className="border-t border-slate-200"
-                      key={component.id}
-                    >
+                    <tr className="border-t border-line" key={component.id}>
                       <td className="p-2">
                         {component.agreement_number} · v
                         {component.revision_version}
@@ -420,7 +417,7 @@ export default async function PartnerSettlementsPage({
                   </thead>
                   <tbody>
                     {selected.sources.map((source) => (
-                      <tr key={source.id} className="border-t border-slate-200">
+                      <tr key={source.id} className="border-t border-line">
                         <td>
                           <HotelInstant value={source.occurred_at} />
                         </td>
@@ -480,7 +477,7 @@ export default async function PartnerSettlementsPage({
             {access.canApproveSettlements && selected.status === "in_review" ? (
               <form
                 action={decideSettlementAction}
-                className="mt-5 grid gap-3 rounded border border-slate-200 p-4"
+                className="mt-5 grid gap-3 rounded-panel border border-line p-4"
                 data-usage-guide="settlement-decision"
               >
                 <input type="hidden" name="record_id" value={selected.id} />
@@ -518,7 +515,7 @@ export default async function PartnerSettlementsPage({
             selected.direction !== "balanced" ? (
               <form
                 action={paySettlementPartialAction}
-                className="mt-5 grid gap-3 rounded border border-slate-200 p-4 md:grid-cols-3"
+                className="mt-5 grid gap-3 rounded-panel border border-line p-4 md:grid-cols-3"
                 data-usage-guide="settlement-payment"
               >
                 <input type="hidden" name="id" value={selected.id} />
@@ -618,7 +615,7 @@ export default async function PartnerSettlementsPage({
 
             {selected.components.length ? (
               <section
-                className="mt-5 rounded border border-slate-200 p-4"
+                className="mt-5 rounded-panel border border-line p-4"
                 data-usage-guide="settlement-disputes"
               >
                 <h3 className="mt-0">Contestações por componente</h3>
@@ -671,7 +668,7 @@ export default async function PartnerSettlementsPage({
                   {selected.disputes?.map((dispute) => (
                     <article
                       key={dispute.id}
-                      className="rounded bg-slate-50 p-3"
+                      className="rounded-control bg-surface-sunken p-3"
                     >
                       <strong>
                         {money(dispute.disputed_amount)} ·{" "}
@@ -734,7 +731,7 @@ export default async function PartnerSettlementsPage({
                   .map((payment) => (
                     <form
                       action={reverseSettlementPaymentAction}
-                      className="mt-5 grid gap-3 rounded border border-amber-300 bg-amber-50 p-4 md:grid-cols-3"
+                      className="mt-5 grid gap-3 rounded-panel border border-warn/30 bg-warn-soft p-4 md:grid-cols-3"
                       key={payment.id}
                     >
                       <input
@@ -798,12 +795,12 @@ export default async function PartnerSettlementsPage({
           className="pms-surface-card"
           data-usage-guide="settlement-list"
         >
-          <h2 className="mt-0 text-xl">Apurações</h2>
+          <h2 className="pms-panel-title">Apurações</h2>
           <div className="grid gap-2">
             {list.items.length ? (
               list.items.map((item) => (
                 <Link
-                  className="grid gap-1 rounded border border-slate-200 p-3 no-underline text-inherit sm:grid-cols-[1fr_auto_auto]"
+                  className="grid gap-1 rounded-control border border-line p-3 no-underline text-inherit sm:grid-cols-[1fr_auto_auto]"
                   href={`?month=${month}&id=${item.id}`}
                   key={item.id}
                 >
@@ -829,9 +826,9 @@ export default async function PartnerSettlementsPage({
 
 function Metric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded bg-slate-50 p-3">
-      <span className="block text-sm text-slate-600">{label}</span>
-      <strong>{money(value)}</strong>
+    <div className="rounded-control bg-surface-sunken p-3">
+      <span className="block text-sm text-ink-muted">{label}</span>
+      <strong className="tabular-nums">{money(value)}</strong>
     </div>
   );
 }

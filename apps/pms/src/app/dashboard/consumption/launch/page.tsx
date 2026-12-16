@@ -68,8 +68,8 @@ export default async function ConsumptionLaunchPage({
           data-usage-guide="consumption-stay-search"
         >
           <div>
-            <h2 className="m-0 text-xl">1. Localize a estadia</h2>
-            <p className="mb-0 text-sm text-slate-600">
+            <h2 className="pms-panel-title m-0">1. Localize a estadia</h2>
+            <p className="mb-0 text-sm text-ink-muted">
               Somente estadias com check-in podem receber consumo.
             </p>
           </div>

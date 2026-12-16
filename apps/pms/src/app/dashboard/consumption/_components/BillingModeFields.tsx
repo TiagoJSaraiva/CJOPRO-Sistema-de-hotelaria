@@ -21,7 +21,7 @@ export function BillingModeFields({
     (mode) => mode !== "partner_direct" || allowPartnerDirect,
   );
   return (
-    <fieldset className="grid gap-2 rounded-lg border border-slate-200 p-3">
+    <fieldset className="grid gap-2 rounded-control border border-line p-3">
       <legend className="px-1 font-semibold">Formas permitidas</legend>
       {supported.map((mode) => (
         <label key={mode} className="flex items-center gap-2">
@@ -49,7 +49,7 @@ export function BillingModeFields({
           ))}
         </select>
       </label>
-      <details id={`${prefix}-billing-help`} className="text-sm text-slate-600">
+      <details id={`${prefix}-billing-help`} className="text-sm text-ink-muted">
         <summary className="cursor-pointer font-semibold">
           Ajuda sobre cobrança
         </summary>

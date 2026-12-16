@@ -35,23 +35,21 @@ export function ConsumptionPointCard({
   };
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <article className="pms-surface-card">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="m-0 text-lg font-semibold text-slate-900">
-            {point.name}
-          </h2>
-          <p className="m-0 text-sm text-slate-600">
+          <h2 className="pms-panel-title m-0">{point.name}</h2>
+          <p className="m-0 text-sm text-ink-muted">
             {point.internal_code || "Sem código"} · {point.offers_count}{" "}
             oferta(s) · {point.is_active ? "Ativo" : "Inativo"}
             {point.archived_at ? " · Arquivado" : ""}
           </p>
         </div>
-        <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
+        <span className="rounded-full bg-lobby-soft px-3 py-1 text-xs font-semibold text-lobby">
           Padrão: {billingModeLabel(point.default_policy.default_mode)}
         </span>
       </header>
-      <p className="text-sm text-slate-700">
+      <p className="text-sm text-ink">
         {point.description || "Sem descrição."}
       </p>
       {canManage ? (

@@ -199,7 +199,7 @@ export function ConsumptionSplitQueue({
         <button
           disabled={pending}
           onClick={() => void send(request)}
-          className="rounded-lg border border-slate-800 bg-slate-800 px-3 py-2 text-white disabled:opacity-50"
+          className="pms-button-primary pms-button-sm"
         >
           Repetir a mesma solicitação
         </button>
@@ -208,7 +208,7 @@ export function ConsumptionSplitQueue({
         <button
           disabled={pending}
           onClick={() => void refresh()}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 disabled:opacity-50"
+          className="pms-button-secondary pms-button-sm"
         >
           Atualizar preços e políticas
         </button>
@@ -378,7 +378,7 @@ export function ConsumptionSplitQueue({
                 Confirmo que este parceiro recebeu diretamente.
               </label>
             )}
-            <button className="rounded-lg border border-slate-800 bg-slate-800 px-3 py-2 text-white disabled:opacity-50">
+            <button className="pms-button-primary pms-button-sm">
               Confirmar este grupo
             </button>
           </fieldset>
@@ -401,7 +401,7 @@ export function ConsumptionSplitQueue({
           )
             close();
         }}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-2 disabled:opacity-50"
+        className="pms-button-secondary pms-button-sm"
       >
         Encerrar atendimento
       </button>

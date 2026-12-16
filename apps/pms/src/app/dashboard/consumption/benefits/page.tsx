@@ -38,7 +38,7 @@ export default async function ConsumptionBenefitsPage({
               className="pms-surface-card grid gap-3 md:grid-cols-2"
               data-usage-guide="benefit-plan-form"
             >
-              <h2 className="m-0 md:col-span-2">Novo plano</h2>
+              <h2 className="pms-panel-title m-0 md:col-span-2">Novo plano</h2>
               <label className="pms-field-label">
                 Nome
                 <input
@@ -61,7 +61,9 @@ export default async function ConsumptionBenefitsPage({
                 action={createBenefitVersionAction}
                 className="pms-surface-card grid gap-3 md:grid-cols-2"
               >
-                <h2 className="m-0 md:col-span-2">Criar e ativar versão</h2>
+                <h2 className="pms-panel-title m-0 md:col-span-2">
+                  Criar e ativar versão
+                </h2>
                 <label className="pms-field-label">
                   Plano
                   <select className="pms-field-input" name="plan_id">

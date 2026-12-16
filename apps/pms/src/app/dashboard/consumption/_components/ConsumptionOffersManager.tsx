@@ -153,8 +153,8 @@ export function ConsumptionOffersManager({
           data-usage-guide="consumption-offer-form"
         >
           <div>
-            <h2 className="m-0 text-xl font-semibold">Adicionar ofertas</h2>
-            <p className="mb-0 text-sm text-slate-600">
+            <h2 className="pms-panel-title m-0">Adicionar ofertas</h2>
+            <p className="mb-0 text-sm text-ink-muted">
               O preço exibido vem do catálogo e não pode ser alterado por ponto
               nesta etapa.
             </p>
@@ -177,13 +177,13 @@ export function ConsumptionOffersManager({
                 ))}
             </select>
           </label>
-          <fieldset className="grid max-h-64 gap-2 overflow-auto rounded-lg border border-slate-200 p-3">
+          <fieldset className="grid max-h-64 gap-2 overflow-auto rounded-control border border-line p-3">
             <legend className="px-1 font-semibold">Produtos do catálogo</legend>
             {selectableProducts.length ? (
               selectableProducts.map((product) => (
                 <label
                   key={product.id}
-                  className="flex items-start gap-2 rounded-md p-2 hover:bg-slate-50"
+                  className="flex items-start gap-2 rounded-control p-2 hover:bg-surface-sunken"
                 >
                   <input
                     type="checkbox"
@@ -200,7 +200,7 @@ export function ConsumptionOffersManager({
                   />
                   <span>
                     <strong>{product.name}</strong>
-                    <small className="block text-slate-600">
+                    <small className="block text-ink-muted">
                       {product.category.name} · R${" "}
                       {product.unit_price.toFixed(2)} ·{" "}
                       {product.provider.type === "hotel"
@@ -211,7 +211,7 @@ export function ConsumptionOffersManager({
                 </label>
               ))
             ) : (
-              <p className="m-0 text-sm text-slate-600">
+              <p className="m-0 text-sm text-ink-muted">
                 Todos os produtos disponíveis já estão vinculados a este ponto.
               </p>
             )}
@@ -250,19 +250,19 @@ export function ConsumptionOffersManager({
             </select>
           </label>
           {creationProductIds.length > 0 && !creationOriginOptions.length ? (
-            <p className="m-0 rounded-lg bg-amber-50 p-3 text-sm">
+            <p className="m-0 rounded-control bg-warn-soft p-3 text-sm">
               Os produtos selecionados não compartilham uma posição ativa.
               Mantenha a origem herdada ou{" "}
               <Link
                 href="/dashboard/inventory/settings"
-                className="font-semibold text-teal-700"
+                className="font-semibold text-lobby"
               >
                 configure posições em Estoque
               </Link>
               .
             </p>
           ) : null}
-          <fieldset className="grid gap-2 rounded-lg border border-slate-200 p-3">
+          <fieldset className="grid gap-2 rounded-control border border-line p-3">
             <legend className="px-1 font-semibold">Política da oferta</legend>
             <label className="flex items-center gap-2">
               <input
@@ -284,7 +284,7 @@ export function ConsumptionOffersManager({
               />{" "}
               Sobrescrever para estas ofertas
             </label>
-            <details className="text-sm text-slate-600">
+            <details className="text-sm text-ink-muted">
               <summary className="cursor-pointer font-semibold">
                 Ajuda sobre herança
               </summary>
@@ -368,7 +368,7 @@ export function ConsumptionOffersManager({
             </select>
           </label>
         </div>
-        <p role="status" className="m-0 text-sm text-slate-600">
+        <p role="status" className="m-0 text-sm text-ink-muted">
           {visibleOffers.length} oferta(s) encontrada(s).
         </p>
         <div className="grid gap-3">
@@ -384,14 +384,14 @@ export function ConsumptionOffersManager({
             return (
               <article
                 key={offer.id}
-                className="rounded-xl border border-slate-200 p-4"
+                className="rounded-panel border border-line p-4"
               >
                 <header className="flex flex-wrap justify-between gap-3">
                   <div>
                     <h3 className="m-0 text-lg font-semibold">
                       {offer.product.name}
                     </h3>
-                    <p className="m-0 text-sm text-slate-600">
+                    <p className="m-0 text-sm text-ink-muted">
                       {offer.point.name} · {offer.product.category.name} · R${" "}
                       {offer.product.unit_price.toFixed(2)} ·{" "}
                       {offer.product.provider.type === "hotel"
@@ -400,7 +400,7 @@ export function ConsumptionOffersManager({
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${offer.effective_available ? "bg-emerald-50 text-emerald-800" : "bg-amber-50 text-amber-900"}`}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${offer.effective_available ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn"}`}
                   >
                     {offer.effective_available ? "Disponível" : "Indisponível"}
                   </span>
@@ -428,7 +428,7 @@ export function ConsumptionOffersManager({
                   </p>
                 ) : null}
                 {!offer.effective_available ? (
-                  <ul className="text-sm text-amber-900">
+                  <ul className="text-sm text-warn">
                     {offer.unavailable_reasons.map((reason) => (
                       <li key={reason}>{reasonLabels[reason] || reason}</li>
                     ))}
@@ -436,7 +436,7 @@ export function ConsumptionOffersManager({
                 ) : null}
                 <Link
                   href={`/dashboard/products/view?productId=${offer.product.id}&mode=view`}
-                  className="text-sm font-semibold text-teal-700"
+                  className="text-sm font-semibold text-lobby"
                 >
                   Ver preço no catálogo
                 </Link>
@@ -481,12 +481,12 @@ export function ConsumptionOffersManager({
                           </select>
                         </label>
                         {!offerOriginOptions.length ? (
-                          <p className="m-0 text-sm text-amber-900">
+                          <p className="m-0 text-sm text-warn">
                             Nenhuma posição ativa para este produto; a origem
                             deve permanecer herdada até a{" "}
                             <Link
                               href="/dashboard/inventory/settings"
-                              className="font-semibold text-teal-700"
+                              className="font-semibold text-lobby"
                             >
                               configuração do estoque
                             </Link>
@@ -589,7 +589,7 @@ export function ConsumptionOffersManager({
             );
           })}
           {!visibleOffers.length ? (
-            <p className="m-0 text-sm text-slate-600">
+            <p className="m-0 text-sm text-ink-muted">
               Nenhuma oferta corresponde aos filtros.
             </p>
           ) : null}
