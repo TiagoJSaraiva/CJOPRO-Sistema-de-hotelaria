@@ -226,46 +226,44 @@ export async function InventoryWorkspace({
     >
       {tab === "overview" ? (
         <section className="grid gap-4" data-usage-guide="inventory-overview">
-          <div className="grid gap-3 md:grid-cols-3">
-            <article className="pms-surface-card">
-              <strong>{overview.items.length}</strong>
-              <p className="mb-0">posições controladas</p>
+          <div className="pms-auto-grid gap-3 [--pms-grid-min:11rem]">
+            <article className="pms-kpi">
+              <strong className="pms-kpi-value">{overview.items.length}</strong>
+              <p className="pms-kpi-detail">posições controladas</p>
             </article>
-            <article className="pms-surface-card">
-              <strong>
+            <article className="pms-kpi">
+              <strong className="pms-kpi-value">
                 {
                   overview.items.filter(
                     (item) => item.quantity < item.minimum_quantity,
                   ).length
                 }
               </strong>
-              <p className="mb-0">abaixo do mínimo</p>
+              <p className="pms-kpi-detail">abaixo do mínimo</p>
             </article>
-            <article className="pms-surface-card">
-              <strong>
+            <article className="pms-kpi">
+              <strong className="pms-kpi-value">
                 {overview.items.filter((item) => item.quantity < 0).length}
               </strong>
-              <p className="mb-0">saldos negativos</p>
+              <p className="pms-kpi-detail">saldos negativos</p>
             </article>
           </div>
           {overview.items.map((item) => (
             <article key={item.id} className="pms-surface-card grid gap-3">
               <div className="flex flex-wrap justify-between gap-2">
                 <div>
-                  <h2 className="m-0 text-lg font-semibold">
-                    {item.product.name}
-                  </h2>
-                  <p className="mb-0 text-sm text-slate-600">
+                  <h2 className="pms-panel-title m-0">{item.product.name}</h2>
+                  <p className="mb-0 text-sm text-ink-muted">
                     {item.location.name}
                   </p>
                 </div>
                 <strong
                   className={
                     item.quantity < 0
-                      ? "text-red-700"
+                      ? "text-danger"
                       : item.quantity < item.minimum_quantity
-                        ? "text-amber-700"
-                        : "text-emerald-700"
+                        ? "text-warn"
+                        : "text-ok"
                   }
                 >
                   {item.quantity} em saldo
@@ -281,7 +279,7 @@ export async function InventoryWorkspace({
               {access.canManage ? (
                 <form
                   action={updateInventoryPositionAction}
-                  className="grid gap-2 md:grid-cols-4"
+                  className="grid items-end gap-3 md:grid-cols-4"
                 >
                   <input type="hidden" name="id" value={item.id} />
                   <label className="pms-field">
@@ -306,7 +304,7 @@ export async function InventoryWorkspace({
                       defaultValue={item.ideal_quantity}
                     />
                   </label>
-                  <label className="flex items-center gap-2">
+                  <label className="flex min-h-[2.5rem] items-center gap-2">
                     <input
                       name="is_active"
                       type="checkbox"
@@ -314,7 +312,10 @@ export async function InventoryWorkspace({
                     />{" "}
                     Ativa
                   </label>
-                  <button className="pms-button-secondary" type="submit">
+                  <button
+                    className="pms-button-secondary justify-self-start"
+                    type="submit"
+                  >
                     Salvar limites
                   </button>
                 </form>
@@ -391,7 +392,7 @@ async function InventoryMovements({
         className="pms-surface-card grid gap-3"
         data-usage-guide="inventory-movement-form"
       >
-        <h2 className="m-0 text-xl font-semibold">Registrar movimento</h2>
+        <h2 className="pms-panel-title m-0">Registrar movimento</h2>
         {!positions.length ? (
           <EmptyPositionNotice canManage={access.canManage} />
         ) : null}
@@ -490,14 +491,14 @@ async function InventoryMovements({
         {access.canPost ? (
           <form
             action={transferInventoryAction}
-            className="grid gap-3 border-t pt-4 md:grid-cols-3"
+            className="grid gap-3 border-t border-line-soft pt-4 md:grid-cols-3"
           >
             <input
               type="hidden"
               name="occurred_at"
               value={managementSettings.operational_now}
             />
-            <h3 className="md:col-span-3 m-0 text-lg font-semibold">
+            <h3 className="pms-panel-title m-0 md:col-span-3">
               Transferir entre locais
             </h3>
             <label className="pms-field">
@@ -568,7 +569,7 @@ async function InventoryMovements({
         ) : null}
       </section>
       <section className="grid gap-2">
-        <h2 className="m-0 text-xl font-semibold">Razão de movimentos</h2>
+        <h2 className="pms-panel-title m-0">Razão de movimentos</h2>
         {history.items.map((item) => (
           <article className="pms-surface-card" key={item.id}>
             <strong>{item.product_name}</strong> · {item.location_name}
@@ -587,7 +588,7 @@ async function InventoryMovements({
         ))}
       </section>
       <section className="grid gap-2" data-usage-guide="inventory-audit">
-        <h2 className="m-0 text-xl font-semibold">Auditoria do estoque</h2>
+        <h2 className="pms-panel-title m-0">Auditoria do estoque</h2>
         {audit.items.map((item) => (
           <article className="pms-surface-card" key={item.id}>
             <strong>
@@ -652,7 +653,7 @@ async function InventoryCounts({
         <p>Sem permissão para realizar contagens.</p>
       ) : (
         <div className="pms-surface-card" role="status">
-          <h2 className="mt-0">Nenhuma posição configurada</h2>
+          <h2 className="pms-panel-title">Nenhuma posição configurada</h2>
           <p>
             Uma contagem precisa de ao menos um produto ativo no local para
             criar os itens esperados.
@@ -672,7 +673,7 @@ async function InventoryCounts({
       {counts.map((count) => (
         <article key={count.id} className="pms-surface-card grid gap-3">
           <div>
-            <h2 className="m-0 text-lg font-semibold">{count.location.name}</h2>
+            <h2 className="pms-panel-title m-0">{count.location.name}</h2>
             <p className="m-0">
               {count.status === "draft"
                 ? "Rascunho"
@@ -755,7 +756,7 @@ function InventorySettings({
             action={updateInventoryPolicyAction}
             className="pms-surface-card grid gap-3"
           >
-            <h2 className="m-0 text-xl font-semibold">Saldo insuficiente</h2>
+            <h2 className="pms-panel-title m-0">Saldo insuficiente</h2>
             <label className="pms-field">
               Política
               <select
@@ -775,9 +776,7 @@ function InventorySettings({
             action={createInventoryLocationAction}
             className="pms-surface-card grid gap-3 md:grid-cols-2"
           >
-            <h2 className="md:col-span-2 m-0 text-xl font-semibold">
-              Novo local
-            </h2>
+            <h2 className="pms-panel-title m-0 md:col-span-2">Novo local</h2>
             <label className="pms-field">
               Nome
               <input name="name" required className="pms-field-input" />
@@ -798,7 +797,7 @@ function InventorySettings({
             action={createInventoryPositionAction}
             className="pms-surface-card grid gap-3 md:grid-cols-3"
           >
-            <h2 className="md:col-span-3 m-0 text-xl font-semibold">
+            <h2 className="pms-panel-title m-0 md:col-span-3">
               Ativar produto em local
             </h2>
             <label className="pms-field">
@@ -877,7 +876,7 @@ function InventorySettings({
         <p>Sem permissão para alterar configurações.</p>
       )}
       <section className="grid gap-2">
-        <h2 className="m-0 text-xl font-semibold">Locais</h2>
+        <h2 className="pms-panel-title m-0">Locais</h2>
         {locations.map((item) => {
           const index = orderedLocations.findIndex(
             (ordered) => ordered.id === item.id,
@@ -975,7 +974,7 @@ function InventoryLots({
   return (
     <section className="grid gap-4" data-usage-guide="inventory-lots">
       <article className="pms-surface-card">
-        <h2 className="mt-0">Rastreabilidade por produto</h2>
+        <h2 className="pms-panel-title">Rastreabilidade por produto</h2>
         <p>
           Ao ativar lotes, distribua todo o saldo atual da posição. Saídas
           futuras seguem FEFO.
@@ -1064,11 +1063,14 @@ function InventoryLots({
         ) : null}
       </article>
       <article className="pms-surface-card">
-        <h2 className="mt-0">Lotes e validade</h2>
+        <h2 className="pms-panel-title">Lotes e validade</h2>
         <div className="grid gap-2">
           {data.length ? (
             data.map((l) => (
-              <div className="rounded border p-3" key={String(l.id)}>
+              <div
+                className="rounded-control border border-line p-3"
+                key={String(l.id)}
+              >
                 <strong>
                   {String(l.product_name)} · {String(l.lot_code)}
                 </strong>
@@ -1143,7 +1145,7 @@ function InventoryLots({
 function EmptyPositionNotice({ canManage }: { canManage: boolean }) {
   return (
     <div
-      className="rounded-lg border border-amber-300 bg-amber-50 p-3"
+      className="rounded-control border border-warn/30 bg-warn-soft p-3"
       role="note"
     >
       <p className="m-0">
@@ -1192,7 +1194,10 @@ function MinibarRouteCard({
 }) {
   const mine = route.responsible_id === viewerId;
   return (
-    <article className="rounded border p-3" data-testid="minibar-route">
+    <article
+      className="rounded-control border border-line p-3"
+      data-testid="minibar-route"
+    >
       <strong>
         {route.status === "draft"
           ? "Aguardando responsável"
@@ -1271,7 +1276,7 @@ function MinibarInventory({
   return (
     <section className="grid gap-4" data-usage-guide="inventory-minibar">
       <article className="pms-surface-card">
-        <h2 className="mt-0">Composição por tipo de quarto</h2>
+        <h2 className="pms-panel-title">Composição por tipo de quarto</h2>
         {access.canManageMinibar ? (
           <form
             action={createMinibarCompositionAction}
@@ -1290,7 +1295,10 @@ function MinibarInventory({
         ) : null}
         <div className="mt-4 grid gap-3">
           {compositions.map((c) => (
-            <article className="rounded border p-3" key={String(c.id)}>
+            <article
+              className="rounded-control border border-line p-3"
+              key={String(c.id)}
+            >
               <strong>
                 {String(c.room_type)} · {String(c.name)}
               </strong>
@@ -1332,7 +1340,7 @@ function MinibarInventory({
         </div>
       </article>
       <article className="pms-surface-card">
-        <h2 className="mt-0">Rota de reposição</h2>
+        <h2 className="pms-panel-title">Rota de reposição</h2>
         <p>
           {board.items.length} necessidades encontradas. A separação respeita
           lotes e saldo do abastecedor.
