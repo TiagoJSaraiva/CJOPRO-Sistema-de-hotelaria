@@ -55,7 +55,7 @@ function RoleDataPreview({ roleItem }: { roleItem: AdminRole }) {
             ))}
           </ul>
         ) : (
-          <p className="m-0 mt-[0.35rem] text-[#626c79]">
+          <p className="m-0 mt-[0.35rem] text-ink-muted">
             Sem permissões vinculadas.
           </p>
         )}
@@ -115,10 +115,7 @@ function RoleEditForm({
         defaultPermissions={roleItem.permissions}
       />
 
-      <button
-        type="submit"
-        className="justify-self-start rounded-lg border-0 bg-[#1c6d4e] px-[0.75rem] py-[0.55rem] text-white"
-      >
+      <button type="submit" className="pms-button-primary justify-self-start">
         Salvar alterações
       </button>
     </form>

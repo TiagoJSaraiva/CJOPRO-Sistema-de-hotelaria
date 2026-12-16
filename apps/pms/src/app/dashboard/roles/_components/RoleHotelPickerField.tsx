@@ -62,7 +62,7 @@ export function RoleHotelPickerField({
       <div className="flex flex-wrap items-center gap-[0.55rem]">
         <span
           id="create-role-hotel-select"
-          className="rounded-lg border border-[#d5dbe5] bg-[#fbfdff] px-[0.65rem] py-[0.45rem]"
+          className="rounded-control border border-line bg-surface-sunken px-[0.65rem] py-[0.45rem]"
         >
           {selectedHotelName}
         </span>
@@ -71,10 +71,8 @@ export function RoleHotelPickerField({
           type="button"
           disabled={!canSelectHotel}
           onClick={() => setIsModalOpen(true)}
-          className={`rounded-lg border border-[#2b6ad6] bg-white px-[0.6rem] py-[0.4rem] ${
-            canSelectHotel
-              ? "text-[#1c4eb0]"
-              : "cursor-not-allowed text-[#7b8ba6]"
+          className={`rounded-control border border-info bg-surface px-[0.6rem] py-[0.4rem] ${
+            canSelectHotel ? "text-info" : "cursor-not-allowed text-ink-muted"
           }`}
         >
           Selecionar hotel
