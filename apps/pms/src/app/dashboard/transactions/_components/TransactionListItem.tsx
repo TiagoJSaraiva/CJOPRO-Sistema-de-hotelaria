@@ -22,17 +22,17 @@ type TransactionListItemProps = {
 };
 
 const statusClassNames: Record<AdminFinancialTransaction["status"], string> = {
-  PENDING: "border-[#f5c56e] bg-[#fff8e8] text-[#8a5a00]",
-  COMPLETED: "border-[#93d6b5] bg-[#effaf4] text-[#176c43]",
-  FAILED: "border-[#f2a2a2] bg-[#fff2f2] text-[#a12b2b]",
-  CANCELLED: "border-[#d2d6db] bg-[#f4f6f8] text-[#52606d]",
-  REFUNDED: "border-[#9cc9ff] bg-[#eef6ff] text-[#1b5fa7]",
+  PENDING: "border-warn/30 bg-warn-soft text-warn",
+  COMPLETED: "border-ok/30 bg-ok-soft text-ok",
+  FAILED: "border-danger/30 bg-danger-soft text-danger",
+  CANCELLED: "border-line bg-surface-sunken text-ink-muted",
+  REFUNDED: "border-info/30 bg-info-soft text-info",
 };
 
 const typeClassNames: Record<AdminFinancialTransaction["type"], string> = {
-  INCOME: "border-[#93d6b5] bg-[#f0fbf5] text-[#166534]",
-  EXPENSE: "border-[#f3b2b2] bg-[#fff4f4] text-[#b42318]",
-  REFUND: "border-[#9cc9ff] bg-[#eff7ff] text-[#155b9f]",
+  INCOME: "border-ok/30 bg-ok-soft text-ok",
+  EXPENSE: "border-danger/30 bg-danger-soft text-danger",
+  REFUND: "border-info/30 bg-info-soft text-info",
 };
 
 function formatMoney(amount: number, currency: string): string {
@@ -82,10 +82,8 @@ function getSignedAmountLabel(transaction: AdminFinancialTransaction): string {
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
-        {label}
-      </span>
-      <strong className="mt-[0.2rem] block truncate text-[0.92rem] font-semibold text-[#202939]">
+      <span className="block text-xs font-medium text-ink-muted">{label}</span>
+      <strong className="mt-[0.2rem] block truncate text-[0.92rem] font-semibold text-ink">
         {value}
       </strong>
     </div>
@@ -100,7 +98,7 @@ function TransactionDataPreview({
   timeZone: string;
 }) {
   return (
-    <div className="mt-4 grid gap-3 border-t border-[#e5e7eb] pt-4">
+    <div className="mt-4 grid gap-3 border-t border-line-soft pt-4">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
         <DetailItem
           label="Fornecedor/favorecido"
@@ -118,11 +116,11 @@ function TransactionDataPreview({
         <DetailItem label="Reserva" value={transaction.reservation_id || "-"} />
         {transaction.stay_id ? (
           <div className="min-w-0">
-            <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
+            <span className="block text-xs font-medium text-ink-muted">
               Estadia
             </span>
             <Link
-              className="mt-[0.2rem] block text-[0.92rem] font-semibold text-[#1b4db3] underline"
+              className="pms-link mt-[0.2rem] block text-[0.92rem]"
               href={`/dashboard/reservations/account?stay_id=${encodeURIComponent(transaction.stay_id)}`}
             >
               Ver conta da estadia
@@ -151,7 +149,7 @@ function TransactionDataPreview({
         />
       </div>
 
-      <div className="rounded-lg border border-[#e4e7ec] bg-[#f8fafc] p-3 text-[0.93rem] text-[#364152]">
+      <div className="rounded-control bg-surface-sunken p-3 text-[0.93rem] text-ink">
         {transaction.description || "Sem descrição operacional cadastrada."}
       </div>
     </div>
@@ -168,7 +166,7 @@ function TransactionEditForm({
   return (
     <form
       action={updateTransactionAction}
-      className="mt-4 grid gap-3 border-t border-[#e5e7eb] pt-4"
+      className="mt-4 grid gap-3 border-t border-line-soft pt-4"
     >
       <input type="hidden" name="id" value={transaction.id} />
 
@@ -336,7 +334,7 @@ function TransactionEditForm({
 
       <button
         type="submit"
-        className="justify-self-start rounded-lg border border-[#14564c] bg-[#1b7a6c] px-[0.85rem] py-[0.6rem] font-semibold text-white"
+        className="pms-button-primary pms-button-sm justify-self-start"
       >
         Salvar lançamento
       </button>
@@ -362,36 +360,36 @@ export function TransactionListItem({
   );
 
   return (
-    <article className="rounded-lg border border-[#d9dfe7] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_150px_150px_170px] xl:items-center">
+    <article className="pms-surface-card">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_150px_150px_auto] xl:items-center">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`rounded-full border px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold ${typeClassNames[transaction.type]}`}
+              className={`pms-status-pill ${typeClassNames[transaction.type]}`}
             >
               {translateTransactionType(transaction.type)}
             </span>
             <span
-              className={`rounded-full border px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold ${statusClassNames[transaction.status]}`}
+              className={`pms-status-pill ${statusClassNames[transaction.status]}`}
             >
               {translateTransactionStatus(transaction.status)}
             </span>
             {overdue ? (
-              <span className="rounded-full border border-[#e67e22] bg-[#fff3e6] px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold text-[#9a4b00]">
+              <span className="pms-status-pill border-warn/30 bg-warn-soft text-warn">
                 Vencido
               </span>
             ) : null}
             {generatedByMaintenance ? (
-              <span className="rounded-full border border-violet-200 bg-violet-50 px-[0.55rem] py-[0.2rem] text-[0.76rem] font-semibold text-violet-700">
+              <span className="pms-status-pill border-info/30 bg-info-soft text-info">
                 Manutenção · caixa realizado
               </span>
             ) : null}
           </div>
 
-          <h3 className="mb-[0.2rem] mt-3 truncate text-[1rem] font-semibold text-[#121926]">
+          <h3 className="mb-[0.2rem] mt-3 truncate text-base font-semibold text-ink">
             {transaction.category}
           </h3>
-          <p className="m-0 truncate text-[0.9rem] text-[#52606d]">
+          <p className="m-0 truncate text-[0.9rem] text-ink-muted">
             {transaction.counterparty || "Sem fornecedor"}{" "}
             {transaction.reference_code
               ? `- ${transaction.reference_code}`
@@ -400,21 +398,21 @@ export function TransactionListItem({
         </div>
 
         <div>
-          <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
+          <span className="block text-xs font-medium text-ink-muted">
             Valor
           </span>
           <strong
-            className={`mt-[0.2rem] block text-[1rem] ${transaction.type === "INCOME" ? "text-[#157347]" : "text-[#b42318]"}`}
+            className={`mt-[0.2rem] block text-[1.0625rem] tabular-nums ${transaction.type === "INCOME" ? "text-ok" : "text-danger"}`}
           >
             {getSignedAmountLabel(transaction)}
           </strong>
         </div>
 
         <div>
-          <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.04em] text-[#52606d]">
+          <span className="block text-xs font-medium text-ink-muted">
             Vencimento
           </span>
-          <strong className="mt-[0.2rem] block text-[0.95rem] text-[#202939]">
+          <strong className="mt-[0.2rem] block text-[0.95rem] text-ink">
             {formatDate(transaction.due_date)}
           </strong>
         </div>
@@ -424,7 +422,7 @@ export function TransactionListItem({
             <Link
               href={viewHref}
               scroll={false}
-              className={`rounded-lg border px-[0.65rem] py-[0.45rem] no-underline ${isViewing ? "border-[#2d6cdf] bg-[#e9f0ff] text-[#1b4db3]" : "border-[#d2d6db] bg-white text-[#344054]"}`}
+              className={`pms-button-secondary pms-button-sm ${isViewing ? "border-lobby bg-lobby-soft text-lobby" : ""}`}
             >
               Ver
             </Link>
@@ -434,7 +432,7 @@ export function TransactionListItem({
             <Link
               href={editHref}
               scroll={false}
-              className={`rounded-lg border px-[0.65rem] py-[0.45rem] no-underline ${isEditing ? "border-[#0f766e] bg-[#ddf5f2] text-[#0a5f58]" : "border-[#d2d6db] bg-white text-[#344054]"}`}
+              className={`pms-button-secondary pms-button-sm ${isEditing ? "border-lobby bg-lobby-soft text-lobby" : ""}`}
             >
               Editar
             </Link>
@@ -443,10 +441,7 @@ export function TransactionListItem({
           {canDelete && !generatedByMaintenance ? (
             <form action={deleteTransactionAction}>
               <input type="hidden" name="id" value={transaction.id} />
-              <button
-                type="submit"
-                className="rounded-lg border border-[#f2b8b5] bg-white px-[0.65rem] py-[0.45rem] text-[#b42318]"
-              >
+              <button type="submit" className="pms-button-danger pms-button-sm">
                 Excluir
               </button>
             </form>

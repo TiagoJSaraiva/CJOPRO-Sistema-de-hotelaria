@@ -77,24 +77,21 @@ function MetricCard({
   detail: string;
   tone?: "neutral" | "good" | "danger" | "warning";
 }) {
-  const toneClassName = {
-    neutral: "border-[#d9dfe7] bg-white text-[#202939]",
-    good: "border-[#b6e4cb] bg-[#f1fbf5] text-[#176c43]",
-    danger: "border-[#f3b2b2] bg-[#fff5f5] text-[#b42318]",
-    warning: "border-[#f5d08a] bg-[#fff9eb] text-[#8a5a00]",
+  // O tom marca só o número; o cartão continua neutro.
+  const valueToneClassName = {
+    neutral: "text-ink",
+    good: "text-ok",
+    danger: "text-danger",
+    warning: "text-warn",
   }[tone];
 
   return (
-    <article
-      className={`rounded-lg border p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] ${toneClassName}`}
-    >
-      <span className="block text-[0.76rem] font-semibold uppercase tracking-[0.05em] text-[#52606d]">
-        {label}
-      </span>
-      <strong className="mt-2 block text-[1.45rem] leading-tight">
+    <article className="pms-kpi">
+      <span className="pms-kpi-label">{label}</span>
+      <strong className={`pms-kpi-value text-[1.5rem] ${valueToneClassName}`}>
         {value}
       </strong>
-      <p className="mb-0 mt-2 text-[0.86rem] text-[#52606d]">{detail}</p>
+      <p className="pms-kpi-detail">{detail}</p>
     </article>
   );
 }
@@ -112,10 +109,10 @@ function ExpenseCategoriesPanel({
   );
 
   return (
-    <aside className="grid gap-4 rounded-lg border border-[#d9dfe7] bg-white p-4">
+    <aside className="pms-surface-card grid gap-4">
       <div>
-        <h3 className="m-0 text-[1rem] text-[#121926]">Categorias de gasto</h3>
-        <p className="mb-0 mt-[0.25rem] text-[0.86rem] text-[#52606d]">
+        <h3 className="pms-panel-title">Categorias de gasto</h3>
+        <p className="pms-panel-description m-0 text-sm">
           Participação das principais despesas no recorte atual.
         </p>
       </div>
@@ -125,26 +122,26 @@ function ExpenseCategoriesPanel({
           insights.topExpenseCategories.map((category) => (
             <div key={category.category} className="grid gap-[0.35rem]">
               <div className="flex items-center justify-between gap-3 text-[0.88rem]">
-                <strong className="truncate text-[#202939]">
+                <strong className="truncate text-ink">
                   {category.category}
                 </strong>
-                <span className="text-[#52606d]">
+                <span className="text-ink-muted">
                   {formatMoney(category.amount)}
                 </span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-[#eef2f6]">
+              <div className="h-2 overflow-hidden rounded-full bg-surface-sunken">
                 <div
-                  className="h-full rounded-full bg-[#1b7a6c]"
+                  className="h-full rounded-full bg-lobby"
                   style={{ width: `${Math.max(category.share, 4)}%` }}
                 />
               </div>
-              <span className="text-[0.78rem] text-[#52606d]">
+              <span className="text-[0.78rem] text-ink-muted">
                 {category.share}% em {category.count} lançamento(s)
               </span>
             </div>
           ))
         ) : (
-          <p className="m-0 rounded-lg border border-dashed border-[#d9dfe7] p-3 text-[0.9rem] text-[#52606d]">
+          <p className="pms-empty-state">
             Sem despesas para consolidar neste recorte.
           </p>
         )}
@@ -166,12 +163,10 @@ function UpcomingExpensesPanel({
   );
 
   return (
-    <aside className="grid gap-4 rounded-lg border border-[#d9dfe7] bg-white p-4">
+    <aside className="pms-surface-card grid gap-4">
       <div>
-        <h3 className="m-0 text-[1rem] text-[#121926]">
-          Agenda de vencimentos
-        </h3>
-        <p className="mb-0 mt-[0.25rem] text-[0.86rem] text-[#52606d]">
+        <h3 className="pms-panel-title">Agenda de vencimentos</h3>
+        <p className="pms-panel-description m-0 text-sm">
           Proximas despesas pendentes para acompanhamento.
         </p>
       </div>
@@ -181,30 +176,30 @@ function UpcomingExpensesPanel({
           insights.upcomingExpenses.map((transaction) => (
             <div
               key={transaction.id}
-              className="rounded-lg border border-[#eef2f6] p-3"
+              className="rounded-control border border-line-soft p-3"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <strong className="block truncate text-[0.9rem] text-[#202939]">
+                  <strong className="block truncate text-[0.9rem] text-ink">
                     {transaction.category}
                   </strong>
-                  <span className="block truncate text-[0.8rem] text-[#52606d]">
+                  <span className="block truncate text-[0.8rem] text-ink-muted">
                     {transaction.counterparty ||
                       transaction.cost_center ||
                       "Sem fornecedor"}
                   </span>
                 </div>
-                <span className="whitespace-nowrap text-[0.88rem] font-semibold text-[#b42318]">
+                <span className="whitespace-nowrap text-[0.88rem] font-semibold text-danger">
                   {formatMoney(transaction.amount, transaction.currency)}
                 </span>
               </div>
-              <span className="mt-2 block text-[0.78rem] text-[#52606d]">
+              <span className="mt-2 block text-[0.78rem] text-ink-muted">
                 {formatDate(transaction.due_date)}
               </span>
             </div>
           ))
         ) : (
-          <p className="m-0 rounded-lg border border-dashed border-[#d9dfe7] p-3 text-[0.9rem] text-[#52606d]">
+          <p className="pms-empty-state">
             Nenhuma despesa pendente cadastrada.
           </p>
         )}
@@ -268,8 +263,8 @@ export function TransactionsViewFilterableSection({
   );
 
   return (
-    <section className="grid gap-4">
-      <section className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+    <section className="pms-stack">
+      <section className="pms-auto-grid gap-3 [--pms-grid-min:10.5rem]">
         <MetricCard
           label="Resultado realizado"
           value={formatMoney(insights.netRealized)}
@@ -315,7 +310,7 @@ export function TransactionsViewFilterableSection({
           {canCreate ? (
             <Link
               href="/dashboard/transactions/create"
-              className="rounded-lg border border-[#14564c] bg-[#1b7a6c] px-[0.75rem] py-[0.5rem] font-semibold text-white no-underline"
+              className="pms-button-primary pms-button-sm"
             >
               Novo lançamento
             </Link>
@@ -328,8 +323,8 @@ export function TransactionsViewFilterableSection({
         lançamentos financeiros.
       </p>
 
-      <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="grid gap-3">
+      <section className="pms-split [--pms-aside-width:22.5rem]">
+        <div className="pms-stack gap-3">
           {filteredTransactions.length ? (
             filteredTransactions.map((transaction) => (
               <TransactionListItem
@@ -357,7 +352,7 @@ export function TransactionsViewFilterableSection({
           )}
         </div>
 
-        <div className="grid content-start gap-4">
+        <div className="pms-split-aside pms-stack">
           <ExpenseCategoriesPanel
             transactions={filteredTransactions}
             referenceDate={referenceDate}

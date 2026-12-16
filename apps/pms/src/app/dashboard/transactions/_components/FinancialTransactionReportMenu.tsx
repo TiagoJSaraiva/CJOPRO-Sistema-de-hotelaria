@@ -15,8 +15,7 @@ type FinancialTransactionReportMenuProps = {
   timeZone: string;
 };
 
-const menuButtonClassName =
-  "cursor-pointer rounded-lg border border-[#14564c] bg-white px-[0.75rem] py-[0.5rem] font-semibold text-[#0a5f58]";
+const menuButtonClassName = "pms-button-secondary pms-button-sm";
 
 function getScopeLabel(scope: FinancialTransactionReportScope): string {
   return scope === "filtered" ? "Recorte filtrado" : "Todas do hotel";
@@ -142,7 +141,7 @@ export function FinancialTransactionReportMenu({
           role="menu"
           aria-label="Opções de relatório financeiro"
           onKeyDown={handleMenuKeyDown}
-          className="absolute right-0 z-20 mt-2 grid min-w-[210px] overflow-hidden rounded-lg border border-[#d9dfe7] bg-white p-1 shadow-lg"
+          className="absolute right-0 z-20 mt-2 grid min-w-[210px] overflow-hidden rounded-panel border border-line bg-surface p-1 shadow-overlay"
         >
           <button
             ref={(element) => {
@@ -151,7 +150,7 @@ export function FinancialTransactionReportMenu({
             type="button"
             role="menuitem"
             onClick={() => void handleGenerate("filtered")}
-            className="cursor-pointer rounded-md border-0 bg-white px-3 py-2 text-left text-[0.9rem] text-[#202939] hover:bg-[#eef7f5]"
+            className="cursor-pointer rounded-control border-0 bg-surface px-3 py-2 text-left text-[0.9rem] text-ink hover:bg-lobby-soft"
           >
             Recorte filtrado
           </button>
@@ -162,7 +161,7 @@ export function FinancialTransactionReportMenu({
             type="button"
             role="menuitem"
             onClick={() => void handleGenerate("all")}
-            className="cursor-pointer rounded-md border-0 bg-white px-3 py-2 text-left text-[0.9rem] text-[#202939] hover:bg-[#eef7f5]"
+            className="cursor-pointer rounded-control border-0 bg-surface px-3 py-2 text-left text-[0.9rem] text-ink hover:bg-lobby-soft"
           >
             Todas do hotel
           </button>
@@ -172,7 +171,7 @@ export function FinancialTransactionReportMenu({
       {errorMessage ? (
         <p
           role="status"
-          className="absolute right-0 mt-2 w-[240px] text-right text-[0.8rem] text-[#b42318]"
+          className="absolute right-0 mt-2 w-[240px] text-right text-[0.8rem] text-danger"
         >
           {errorMessage}
         </p>
