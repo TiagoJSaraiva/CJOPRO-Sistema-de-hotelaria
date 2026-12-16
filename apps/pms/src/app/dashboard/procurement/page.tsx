@@ -88,14 +88,14 @@ export default async function ProcurementPage({
       usageGuide={procurementGuide}
       status={status}
     >
-      <div className="grid gap-4">
+      <div className="pms-stack">
         <section
           className="pms-surface-card"
           data-usage-guide="procurement-shortages"
         >
           <div className="flex flex-wrap justify-between gap-3">
             <div>
-              <h2 className="mt-0">Solicitações de reposição</h2>
+              <h2 className="pms-panel-title">Solicitações de reposição</h2>
               <p>
                 Uma ruptura mantém um único episódio ativo até a recuperação do
                 saldo.
@@ -170,7 +170,10 @@ export default async function ProcurementPage({
           ) : null}
           <div className="mt-4 grid gap-2">
             {board.replenishments.map((r) => (
-              <article className="rounded border p-3" key={String(r.id)}>
+              <article
+                className="rounded-control border border-line p-3"
+                key={String(r.id)}
+              >
                 <strong>{String(r.product_name)}</strong> ·{" "}
                 {String(r.location_name)} · {procurementStatusLabel(r.status)} ·{" "}
                 {String(r.requested_quantity)} un.
@@ -224,7 +227,7 @@ export default async function ProcurementPage({
             className="pms-surface-card"
             data-usage-guide="procurement-policy"
           >
-            <h2 className="mt-0">Alçadas e tolerâncias</h2>
+            <h2 className="pms-panel-title">Alçadas e tolerâncias</h2>
             <p>
               {board.policy?.configuration_required
                 ? "Configure antes de submeter compras."
@@ -326,7 +329,7 @@ export default async function ProcurementPage({
           className="pms-surface-card"
           data-usage-guide="procurement-orders"
         >
-          <h2 className="mt-0">Pedidos de compra</h2>
+          <h2 className="pms-panel-title">Pedidos de compra</h2>
           {canRequest && board.suppliers.length ? (
             <form
               action={createPurchaseOrderAction}
@@ -461,7 +464,10 @@ export default async function ProcurementPage({
           )}
           <div className="mt-4 grid gap-2">
             {board.orders.map((o) => (
-              <article className="rounded border p-3" key={String(o.id)}>
+              <article
+                className="rounded-control border border-line p-3"
+                key={String(o.id)}
+              >
                 <strong>{String(o.supplier_name)}</strong> ·{" "}
                 {procurementStatusLabel(o.status)} ·{" "}
                 {Number(o.total_amount).toLocaleString("pt-BR", {
@@ -512,7 +518,7 @@ export default async function ProcurementPage({
                   ? o.lines.map((line: Record<string, unknown>) => (
                       <form
                         action={receivePurchaseOrderAction}
-                        className="mt-3 grid gap-2 rounded bg-slate-50 p-3 md:grid-cols-4"
+                        className="mt-3 grid gap-2 rounded-control bg-surface-sunken p-3 md:grid-cols-4"
                         key={String(line.id)}
                       >
                         <input type="hidden" name="id" value={String(o.id)} />
@@ -611,7 +617,7 @@ export default async function ProcurementPage({
           className="pms-surface-card"
           data-usage-guide="procurement-invoices"
         >
-          <h2 className="mt-0">Notas e contas a pagar</h2>
+          <h2 className="pms-panel-title">Notas e contas a pagar</h2>
           {canReviewInvoices ? (
             <form
               action={createProcurementInvoiceAction}
@@ -686,7 +692,10 @@ export default async function ProcurementPage({
           <div className="grid gap-2">
             {board.invoices.length ? (
               board.invoices.map((i) => (
-                <article className="rounded border p-3" key={String(i.id)}>
+                <article
+                  className="rounded-control border border-line p-3"
+                  key={String(i.id)}
+                >
                   <strong>Nota {String(i.invoice_number)}</strong> ·{" "}
                   {procurementStatusLabel(i.status)} ·{" "}
                   {Number(i.total_amount).toLocaleString("pt-BR", {
@@ -744,7 +753,7 @@ export default async function ProcurementPage({
                   {Array.isArray(i.due_dates)
                     ? i.due_dates.map((due: Record<string, unknown>) => (
                         <div
-                          className="mt-2 rounded bg-slate-50 p-2"
+                          className="mt-2 rounded-control bg-surface-sunken p-2"
                           key={String(due.id)}
                         >
                           <p className="m-0 text-sm">
