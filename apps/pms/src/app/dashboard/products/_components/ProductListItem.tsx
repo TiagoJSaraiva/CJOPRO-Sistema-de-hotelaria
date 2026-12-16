@@ -103,7 +103,7 @@ export function ProductListItem({
               <input type="hidden" name="id" value={product.id} />
               <button
                 type="submit"
-                className="rounded-lg border border-[#0f766e] bg-white px-[0.65rem] py-[0.45rem] text-[#0a5f58]"
+                className="pms-button-secondary pms-button-sm"
               >
                 Restaurar
               </button>
@@ -136,10 +136,10 @@ export function ProductListItem({
                 tabIndex={activeDetailTab === tab ? 0 : -1}
                 onClick={() => setActiveDetailTab(tab)}
                 onKeyDown={(event) => changeDetailTabWithKeyboard(event, index)}
-                className={`rounded-lg border px-3 py-2 ${
+                className={`rounded-control border px-3 py-2 ${
                   activeDetailTab === tab
-                    ? "border-[#0f766e] bg-[#ddf5f2] text-[#0a5f58]"
-                    : "border-slate-300 bg-white"
+                    ? "border-lobby bg-lobby-soft text-lobby"
+                    : "border-line bg-surface"
                 }`}
               >
                 {tab === "information"
@@ -242,7 +242,7 @@ export function ProductListItem({
               )}
               <a
                 href="/dashboard/consumption/offers"
-                className="font-semibold text-teal-700"
+                className="font-semibold text-lobby"
               >
                 Gerenciar em Vendas e consumo
               </a>
@@ -355,7 +355,7 @@ export function ProductListItem({
           </label>
           <button
             type="submit"
-            className="justify-self-start rounded-lg border-0 bg-[#1c6d4e] px-3 py-2 text-white"
+            className="pms-button-primary justify-self-start"
           >
             Salvar alterações
           </button>

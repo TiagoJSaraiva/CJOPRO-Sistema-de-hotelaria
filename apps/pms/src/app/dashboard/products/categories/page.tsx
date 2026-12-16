@@ -66,7 +66,7 @@ export default async function ProductCategoriesPage({
         {access.canCreate ? (
           <form
             action={createProductCategoryAction}
-            className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 md:grid-cols-[1fr_150px_auto] md:items-end"
+            className="grid gap-3 pms-surface-card md:grid-cols-[1fr_150px_auto] md:items-end"
           >
             <label className="pms-field">
               Nome
@@ -82,7 +82,7 @@ export default async function ProductCategoriesPage({
                 className="pms-field-input"
               />
             </label>
-            <button className="rounded-lg bg-[#1c6d4e] px-3 py-2 text-white">
+            <button className="pms-button-primary pms-button-sm">
               Criar categoria
             </button>
           </form>
@@ -92,7 +92,7 @@ export default async function ProductCategoriesPage({
             <form
               key={category.id}
               action={updateProductCategoryAction}
-              className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 md:grid-cols-[1fr_120px_auto_auto] md:items-end"
+              className="grid gap-3 pms-surface-card md:grid-cols-[1fr_120px_auto_auto] md:items-end"
             >
               <input type="hidden" name="id" value={category.id} />
               <input
@@ -131,12 +131,14 @@ export default async function ProductCategoriesPage({
                 Ativa
               </label>
               {access.canUpdate ? (
-                <button className="rounded border px-3 py-2">Salvar</button>
+                <button className="pms-button-secondary pms-button-sm">
+                  Salvar
+                </button>
               ) : null}
               {access.canDelete ? (
                 <button
                   formAction={archiveProductCategoryAction}
-                  className="rounded border px-3 py-2"
+                  className="pms-button-secondary pms-button-sm"
                 >
                   {category.archived_at ? "Restaurar" : "Arquivar"}
                 </button>
