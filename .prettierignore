@@ -1,2 +1,4 @@
 docs/openapi.json
 packages/shared/src/database.types.ts
+# Cópia fiel da skill oficial (anthropics/skills); manter idêntica à origem.
+.claude/skills/

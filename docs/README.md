@@ -17,6 +17,7 @@ Use este índice para localizar a fonte de verdade adequada à tarefa.
 | consultar regras do domínio financeiro       | [Regras financeiras](qa/rules-finance.md)                  |
 | alterar migrations, seed ou tipos Supabase   | [Workflow do banco](database-workflow.md)                  |
 | revisar snapshots ou acessibilidade          | [Qualidade de UI](ui-quality.md)                           |
+| usar cores, layout e componentes do PMS      | [Design system](design-system.md)                          |
 | planejar orientação de uma nova feature      | [Guias de uso no PMS](usage-guides.md)                     |
 | consultar o contrato HTTP                    | [OpenAPI versionado](openapi.json)                         |
 | operar preventivas, SLA e automação          | [Gestão avançada de manutenção](maintenance-management.md) |

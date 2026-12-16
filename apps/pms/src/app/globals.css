@@ -2,106 +2,273 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design system do PMS. Direção, tokens e primitivas descritos em docs/design-system.md.
+ * Cores em canais RGB para o Tailwind aplicar opacidade (bg-ink/10).
+ */
+:root {
+  --pms-paper: 238 240 237;
+  --pms-surface: 255 255 255;
+  --pms-surface-sunken: 246 247 245;
+  --pms-ink: 27 43 40;
+  --pms-ink-muted: 85 98 95;
+  --pms-line: 205 211 207;
+  --pms-line-soft: 227 231 228;
+  --pms-line-strong: 132 143 138;
+  --pms-lobby: 30 74 61;
+  --pms-lobby-strong: 21 55 41;
+  --pms-lobby-soft: 226 237 232;
+  --pms-brass: 201 154 69;
+  --pms-brass-ink: 122 86 25;
+  --pms-brass-light: 233 194 122;
+  --pms-sidebar: 22 59 48;
+  --pms-sidebar-text: 228 236 232;
+  --pms-sidebar-muted: 169 189 181;
+  --pms-ok: 28 98 52;
+  --pms-ok-soft: 228 241 231;
+  --pms-warn: 125 83 0;
+  --pms-warn-soft: 251 240 214;
+  --pms-danger: 161 38 30;
+  --pms-danger-soft: 251 232 230;
+  --pms-info: 29 76 117;
+  --pms-info-soft: 229 238 247;
+  --pms-focus: 31 111 168;
+
+  color-scheme: light;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
-  background: #f5f6f8;
+  background: rgb(var(--pms-paper));
 }
 
 * {
   box-sizing: border-box;
 }
 
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid #0b6e99;
-  outline-offset: 3px;
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--pms-focus));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer base {
   body {
-    @apply text-[#1f2933];
+    @apply font-sans text-[0.9375rem] leading-normal text-ink antialiased;
+  }
+
+  h1 {
+    @apply text-[1.625rem] font-semibold leading-tight tracking-[-0.01em];
+  }
+
+  h2 {
+    @apply text-lg font-semibold leading-snug;
+  }
+
+  h3 {
+    @apply text-base font-semibold leading-snug;
+  }
+
+  h4 {
+    @apply font-semibold;
+  }
+
+  table,
+  input,
+  select,
+  output,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: rgb(var(--pms-lobby));
+  }
+
+  ::selection {
+    background: rgb(var(--pms-brass-light) / 0.55);
   }
 }
 
 @layer components {
+  /* Superfícies */
   .pms-surface-card {
-    @apply rounded-xl border border-[#e2e2e2] bg-white p-4;
-  }
-
-  .pms-page-stack {
-    @apply grid gap-4;
-  }
-
-  .pms-page-title {
-    @apply ml-4 mb-[0.35rem] mt-0 text-5xl;
-  }
-
-  .pms-entity-tabs-header {
-    @apply mt-[0.6rem];
-  }
-
-  .pms-entity-tabs-inline {
-    @apply mt-[0.1rem];
-  }
-
-  .pms-panel-title {
-    @apply mb-[0.45rem] mt-0;
-  }
-
-  .pms-panel-description {
-    @apply mt-0 text-[#555];
-  }
-
-  .pms-field {
-    @apply min-w-0 grid gap-[0.35rem];
-  }
-
-  .pms-field-input {
-    @apply rounded-lg border border-[#d2d2d2] px-[0.55rem] py-[0.55rem];
-  }
-
-  .pms-status-muted {
-    @apply m-0 text-[#475467];
+    @apply rounded-panel border border-line bg-surface p-4 sm:p-5;
   }
 
   .pms-empty-state {
-    @apply rounded-xl border border-[#e2e2e2] bg-white p-4 text-[#666];
+    @apply rounded-panel border border-dashed border-line bg-surface-sunken p-4 text-ink-muted;
   }
 
-  .pms-button-primary {
-    @apply cursor-pointer rounded-lg border border-slate-800 bg-slate-800 px-3 py-2 text-white no-underline hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50;
+  /* Página */
+  .pms-page-stack {
+    @apply grid content-start gap-5;
   }
 
-  .pms-button-secondary {
-    @apply cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 no-underline hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50;
+  .pms-page-header {
+    @apply flex flex-wrap items-end justify-between gap-x-4 gap-y-2;
   }
 
-  .pms-link {
-    @apply text-teal-800 underline underline-offset-2 hover:text-teal-900;
+  .pms-page-title {
+    @apply m-0 text-[1.625rem] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[1.875rem];
+  }
+
+  .pms-page-lead {
+    @apply m-0 max-w-[68ch] text-ink-muted;
+  }
+
+  .pms-panel-title {
+    @apply mb-1 mt-0 text-lg font-semibold;
+  }
+
+  .pms-panel-description {
+    @apply mt-0 max-w-[72ch] text-ink-muted;
+  }
+
+  .pms-entity-tabs-header {
+    @apply mt-4;
+  }
+
+  .pms-entity-tabs-inline {
+    @apply mt-0;
+  }
+
+  /* Abas de seção: sublinhado, rolagem horizontal no celular */
+  .pms-tabs {
+    @apply -mx-1 flex gap-1 overflow-x-auto border-b border-line px-1 [scrollbar-width:thin];
+  }
+
+  .pms-tab {
+    @apply relative -mb-px inline-flex min-h-[2.75rem] shrink-0 items-center whitespace-nowrap border-b-2 border-transparent px-3 font-medium text-ink-muted no-underline transition-colors hover:text-ink;
+  }
+
+  .pms-tab[aria-current="page"] {
+    @apply border-lobby font-semibold text-ink;
+  }
+
+  /*
+   * Layout sensível a permissão. Um bloco que não renderiza nada deixa o contêiner vazio, e o
+   * contêiner vazio sai do fluxo: os demais ocupam o espaço sem deixar buraco.
+   */
+  .pms-auto-grid {
+    @apply grid gap-4;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, var(--pms-grid-min, 16rem)), 1fr)
+    );
+  }
+
+  .pms-auto-grid > :empty,
+  .pms-split > :empty,
+  .pms-stack > :empty {
+    display: none;
+  }
+
+  .pms-stack {
+    @apply grid content-start gap-4;
+  }
+
+  /* Conteúdo principal e painel lateral; o painel desce quando falta largura. */
+  .pms-split {
+    @apply flex flex-wrap items-start gap-4;
+  }
+
+  .pms-split > :not(.pms-split-aside) {
+    flex: 999 1 0;
+    min-inline-size: min(100%, 60%);
+  }
+
+  .pms-split > .pms-split-aside {
+    flex: 1 1 var(--pms-aside-width, 22rem);
+    min-inline-size: 0;
+  }
+
+  /* Indicadores */
+  .pms-kpi {
+    @apply grid content-start gap-1 rounded-panel border border-line bg-surface px-4 py-3;
+  }
+
+  .pms-kpi-label {
+    @apply m-0 text-sm font-medium text-ink-muted;
+  }
+
+  .pms-kpi-value {
+    @apply m-0 text-[1.75rem] font-semibold leading-none tabular-nums text-ink;
+  }
+
+  .pms-kpi-detail {
+    @apply m-0 text-sm text-ink-muted;
+  }
+
+  /* Formulários */
+  .pms-field {
+    @apply grid min-w-0 content-start gap-1.5 text-sm font-medium text-ink;
   }
 
   .pms-field-label {
-    @apply grid min-w-0 gap-[0.35rem];
+    @apply grid min-w-0 gap-1.5 text-sm font-medium text-ink;
   }
 
+  .pms-field-input {
+    @apply min-h-[2.5rem] w-full min-w-0 rounded-control border border-line-strong bg-surface px-3 py-2 text-[0.9375rem] font-normal text-ink transition-colors placeholder:text-ink-muted/70 hover:border-ink-muted focus:border-lobby disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted;
+  }
+
+  textarea.pms-field-input {
+    @apply min-h-[5.5rem] leading-relaxed;
+  }
+
+  .pms-status-muted {
+    @apply m-0 text-ink-muted;
+  }
+
+  /* Ações */
+  .pms-button-primary {
+    @apply inline-flex min-h-[2.5rem] cursor-pointer items-center justify-center gap-2 rounded-control border border-lobby bg-lobby px-4 py-2 font-semibold text-white no-underline transition-colors hover:border-lobby-strong hover:bg-lobby-strong disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pms-button-secondary {
+    @apply inline-flex min-h-[2.5rem] cursor-pointer items-center justify-center gap-2 rounded-control border border-line-strong bg-surface px-4 py-2 font-medium text-ink no-underline transition-colors hover:border-ink-muted hover:bg-surface-sunken disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pms-button-quiet {
+    @apply inline-flex min-h-[2.5rem] cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent bg-transparent px-3 py-2 font-medium text-ink no-underline transition-colors hover:bg-ink/5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pms-link {
+    @apply font-medium text-lobby underline decoration-lobby/40 underline-offset-[3px] hover:decoration-lobby;
+  }
+
+  /* Estados */
   .pms-badge,
   .pms-status-pill {
-    @apply inline-flex w-fit items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-[0.15rem] text-xs font-semibold text-slate-800;
+    @apply inline-flex w-fit items-center whitespace-nowrap rounded-full border border-line bg-surface-sunken px-2 py-0.5 text-xs font-semibold text-ink;
   }
 
   .pms-status-info {
-    @apply m-0 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sky-900;
+    @apply m-0 rounded-control border-l-[3px] border-info bg-info-soft px-3 py-2 text-info;
   }
 
   .pms-status-success,
   .pms-alert-success {
-    @apply m-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900;
+    @apply m-0 rounded-control border-l-[3px] border-ok bg-ok-soft px-3 py-2 text-ok;
   }
 
   .pms-status-error,
   .pms-alert-error {
-    @apply m-0 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-900;
+    @apply m-0 rounded-control border-l-[3px] border-danger bg-danger-soft px-3 py-2 text-danger;
   }
 }
 
