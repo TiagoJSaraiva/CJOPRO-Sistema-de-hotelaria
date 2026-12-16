@@ -127,14 +127,14 @@ export default async function CashPage({
         ) : null
       }
     >
-      <div className="grid gap-4">
+      <div className="pms-stack">
         <section className="pms-surface-card" data-usage-guide="cash-registers">
-          <h2 className="mt-0">Caixas físicos</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="pms-panel-title">Caixas físicos</h2>
+          <p className="text-sm text-ink-muted">
             O cadastro identifica o caixa. O dinheiro entra na abertura da
             sessão como fundo inicial e nos movimentos feitos durante o turno.
           </p>
-          <p className="rounded-lg bg-slate-50 p-3 font-medium">
+          <p className="rounded-control bg-surface-sunken p-3 font-medium">
             Cadastrar caixa → abrir sessão → registrar movimentos → contar
             dinheiro → fechar sessão → fechar o dia
           </p>
@@ -145,13 +145,16 @@ export default async function CashPage({
           ) : null}
           <div className="mt-4 grid gap-3">
             {data.registers.map((r) => (
-              <article key={r.id} className="rounded border p-3">
+              <article
+                key={r.id}
+                className="rounded-control border border-line p-3"
+              >
                 <strong>{r.name}</strong> · {r.code} · tolerância{" "}
                 {Number(r.difference_tolerance).toLocaleString("pt-BR", {
                   style: "currency",
                   currency: r.currency,
                 })}
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-muted">
                   {r.kind === "reception"
                     ? "Recepção"
                     : `Ponto de consumo: ${r.consumption_point_name || "não identificado"}`}
@@ -159,7 +162,7 @@ export default async function CashPage({
                 {!r.active_session && operate ? (
                   <>
                     {r.last_counted_cash != null ? (
-                      <p className="m-0 text-sm text-slate-600">
+                      <p className="m-0 text-sm text-ink-muted">
                         Última contagem:{" "}
                         {Number(r.last_counted_cash).toLocaleString("pt-BR", {
                           style: "currency",
@@ -215,11 +218,11 @@ export default async function CashPage({
         </section>
         <section
           id="daily-close"
-          className="pms-surface-card"
+          className="pms-surface-card grid gap-3"
           data-usage-guide="daily-close"
         >
-          <h2 className="mt-0">Fechamento diário</h2>
-          <form className="mb-3 flex flex-wrap items-end gap-2">
+          <h2 className="pms-panel-title m-0">Fechamento diário</h2>
+          <form className="flex flex-wrap items-end gap-2">
             <label className="pms-field">
               Data operacional
               <input
@@ -232,20 +235,23 @@ export default async function CashPage({
             <button className="pms-button-secondary">Consultar</button>
           </form>
           {daily.projection.is_zero_activity ? (
-            <p className="rounded-lg bg-blue-50 p-3 font-medium">
+            <p className="pms-status-info font-medium">
               Dia sem movimentação. Confirme as sessões e faça o fechamento
               normalmente para registrar que a operação foi conferida.
             </p>
           ) : null}
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="pms-auto-grid gap-3 [--pms-grid-min:10rem]">
             {[
               ["Receitas", daily.projection.totals.income],
               ["Despesas", daily.projection.totals.expense],
               ["Reembolsos", daily.projection.totals.refund],
             ].map(([label, amount]) => (
-              <div key={String(label)} className="rounded border p-3">
-                <span>{label}</span>
-                <strong className="block text-lg">
+              <div
+                key={String(label)}
+                className="rounded-control bg-surface-sunken px-3 py-2.5"
+              >
+                <span className="text-sm text-ink-muted">{label}</span>
+                <strong className="block text-lg tabular-nums">
                   {Number(amount).toLocaleString("pt-BR", {
                     style: "currency",
                     currency: data.currency,
@@ -304,9 +310,12 @@ export default async function CashPage({
           {daily.projection.cash_sessions.length ? (
             <div className="grid gap-2" data-testid="daily-cash-sessions">
               {daily.projection.cash_sessions.map((session) => (
-                <article key={session.id} className="rounded border p-3">
+                <article
+                  key={session.id}
+                  className="rounded-control border border-line p-3"
+                >
                   <strong>{session.register_name || "Caixa"}</strong>
-                  <p className="m-0 text-sm text-slate-600">
+                  <p className="m-0 text-sm text-ink-muted">
                     {session.operator_name || "Operador não identificado"} ·{" "}
                     {capitalize(cashSessionStatusLabel(session.status))}
                     {session.closed_by_name
@@ -370,7 +379,7 @@ export default async function CashPage({
                         </button>
                       </form>
                     ) : (
-                      <p className="m-0 text-sm text-slate-600">
+                      <p className="m-0 text-sm text-ink-muted">
                         Quem está com o dinheiro abre a própria sessão para
                         assumi-lo.
                       </p>
@@ -381,7 +390,7 @@ export default async function CashPage({
             </ul>
           ) : null}
           {daily.close ? (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-ink-muted">
               Estado: {dailyCloseStatusLabel(daily.close.status)}
               {daily.close.prepared_by_name
                 ? ` · preparado por ${daily.close.prepared_by_name}`
@@ -457,7 +466,10 @@ function SessionCard({
   currency: string;
 }) {
   return (
-    <div className="mt-3 rounded bg-slate-50 p-3" data-usage-guide="cash-count">
+    <div
+      className="mt-3 rounded-control bg-surface-sunken p-3"
+      data-usage-guide="cash-count"
+    >
       <p>
         <strong>Sessão {cashSessionStatusLabel(session.status)}</strong>
         {session.operator_name ? ` · operador ${session.operator_name}` : ""}
