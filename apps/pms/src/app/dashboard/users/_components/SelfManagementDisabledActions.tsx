@@ -31,7 +31,7 @@ export function SelfManagementDisabledActions({
         <button
           type="button"
           disabled
-          className="cursor-not-allowed rounded-lg border border-[#94a3b8] bg-[#f8fafc] px-[0.65rem] py-[0.45rem] text-[#64748b] opacity-95"
+          className="cursor-not-allowed rounded-control border border-line-strong bg-surface-sunken px-[0.65rem] py-[0.45rem] text-ink-muted opacity-95"
         >
           Editar dados
         </button>
@@ -41,7 +41,7 @@ export function SelfManagementDisabledActions({
         <button
           type="button"
           disabled
-          className="cursor-not-allowed rounded-lg border border-[#f1a1a1] bg-[#fff6f6] px-[0.65rem] py-[0.45rem] text-[#b45353] opacity-95"
+          className="cursor-not-allowed rounded-control border border-danger/30 bg-danger-soft px-[0.65rem] py-[0.45rem] text-danger opacity-95"
         >
           Apagar dados
         </button>
@@ -49,7 +49,7 @@ export function SelfManagementDisabledActions({
 
       {isHovering ? (
         <div
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-20 max-w-[360px] rounded-[10px] border border-[#d6dce7] bg-white px-[0.7rem] py-[0.55rem] text-[0.9rem] leading-[1.35] text-[#1f2937] shadow-[0_8px_20px_rgba(15,23,42,0.12)]"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-20 max-w-[360px] rounded-[10px] border border-line bg-surface px-[0.7rem] py-[0.55rem] text-[0.9rem] leading-[1.35] text-ink shadow-[0_8px_20px_rgba(15,23,42,0.12)]"
           role="tooltip"
         >
           {tooltipMessage} <strong>Início</strong> para mais opções de

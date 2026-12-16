@@ -62,7 +62,7 @@ export function UserCreateForm({
 
         <button
           type="submit"
-          className="justify-self-start rounded-lg border-0 bg-[#0f6d5f] px-[0.8rem] py-[0.6rem] text-white md:col-span-2"
+          className="pms-button-primary justify-self-start md:col-span-2"
         >
           Criar usuário
         </button>
