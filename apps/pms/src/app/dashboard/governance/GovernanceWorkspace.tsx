@@ -101,7 +101,7 @@ function AuthorizedMinibarForm({
   return (
     <form
       data-usage-guide="governance-minibar"
-      className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2"
+      className="grid gap-2 rounded-control border border-line p-3 sm:grid-cols-2"
       onSubmit={async (event) => {
         event.preventDefault();
         if (!selected || !mode) return;
@@ -283,7 +283,7 @@ function AuthorizedMinibarForm({
       </label>
       <button
         disabled={busy || !selected || !mode}
-        className="justify-self-start rounded-lg bg-[#1c6d4e] px-3 py-2 text-white"
+        className="pms-button-primary pms-button-sm justify-self-start"
       >
         Lançar e vincular à vistoria
       </button>
@@ -351,10 +351,10 @@ export function GovernanceWorkspace({
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="pms-stack">
       <div
         data-usage-guide="governance-summary"
-        className="grid gap-3 sm:grid-cols-4"
+        className="pms-auto-grid gap-3 [--pms-grid-min:10rem]"
       >
         {[
           ["Em giro", board.summary.total],
@@ -362,9 +362,9 @@ export function GovernanceWorkspace({
           ["Sem responsável", board.summary.unassigned],
           ["Em inspeção", board.summary.awaiting_inspection],
         ].map(([label, value]) => (
-          <div key={String(label)} className="pms-surface-card">
-            <span>{label}</span>
-            <strong className="block text-2xl">{value}</strong>
+          <div key={String(label)} className="pms-kpi">
+            <span className="pms-kpi-label">{label}</span>
+            <strong className="pms-kpi-value">{value}</strong>
           </div>
         ))}
       </div>
@@ -404,7 +404,7 @@ export function GovernanceWorkspace({
           </label>
           <button
             disabled={busy}
-            className="rounded-lg bg-[#1c6d4e] px-4 py-2 text-white sm:col-span-2 sm:justify-self-start"
+            className="pms-button-primary sm:col-span-2 sm:justify-self-start"
           >
             Abrir ciclo
           </button>
@@ -431,7 +431,7 @@ export function GovernanceWorkspace({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-semibold">
+                <h2 className="pms-panel-title m-0">
                   Quarto {cycle.room_number}
                 </h2>
                 <p>{statusLabels[cycle.status] || cycle.status}</p>
@@ -460,7 +460,7 @@ export function GovernanceWorkspace({
               </div>
             </div>
             {cycle.status === "maintenance_hold" ? (
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-3">
+              <div className="rounded-control border border-warn/30 bg-warn-soft p-3">
                 <p>
                   {cycle.maintenance_next_step ||
                     "Aguardando a manutenção liberar o quarto para inspeção."}
@@ -473,7 +473,7 @@ export function GovernanceWorkspace({
                     Abrir ocorrência {cycle.maintenance_occurrence_code}
                   </Link>
                 ) : (
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-ink-muted">
                     Bloqueio legado sem ocorrência vinculada. Procure o contexto
                     na Governança.
                   </p>
@@ -532,7 +532,7 @@ export function GovernanceWorkspace({
                     {task.checklist.map((item) => (
                       <fieldset
                         key={item.id}
-                        className="rounded-lg border border-[#d2d2d2] p-3"
+                        className="rounded-control border border-line p-3"
                       >
                         <legend className="font-medium">
                           {item.label}
@@ -591,7 +591,7 @@ export function GovernanceWorkspace({
                     (task.kind !== "inspection" || access.canInspect) ? (
                       <button
                         disabled={busy}
-                        className="justify-self-start rounded-lg bg-[#1c6d4e] px-4 py-2 text-white"
+                        className="pms-button-primary justify-self-start"
                       >
                         {task.kind === "inspection"
                           ? "Aprovar e liberar"
@@ -607,7 +607,7 @@ export function GovernanceWorkspace({
                       onClick={() =>
                         void act(cycle, { action: "claim", task_id: task.id })
                       }
-                      className="rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Assumir
                     </button>
@@ -618,7 +618,7 @@ export function GovernanceWorkspace({
                       onClick={() =>
                         void act(cycle, { action: "start", task_id: task.id })
                       }
-                      className="rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Iniciar
                     </button>
@@ -635,7 +635,7 @@ export function GovernanceWorkspace({
                           task_id: task.id,
                         })
                       }
-                      className="rounded-lg bg-[#1c6d4e] px-3 py-2 text-white"
+                      className="pms-button-primary pms-button-sm"
                     >
                       Concluir reposição
                     </button>
@@ -683,7 +683,7 @@ export function GovernanceWorkspace({
                     </label>
                     <button
                       disabled={busy}
-                      className="rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm"
                     >
                       Atribuir
                     </button>
@@ -705,7 +705,7 @@ export function GovernanceWorkspace({
                 board.minibar_options.length ? (
                   <form
                     data-usage-guide="governance-minibar"
-                    className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2"
+                    className="grid gap-2 rounded-control border border-line p-3 sm:grid-cols-2"
                     onSubmit={(event) => {
                       event.preventDefault();
                       const form = new FormData(event.currentTarget);
@@ -765,7 +765,7 @@ export function GovernanceWorkspace({
                     </label>
                     <button
                       disabled={busy}
-                      className="justify-self-start rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm justify-self-start"
                     >
                       Registrar divergência
                     </button>
@@ -774,7 +774,7 @@ export function GovernanceWorkspace({
                 {access.canExecute && board.maintenance_categories.length ? (
                   <form
                     data-usage-guide="governance-defect"
-                    className="grid gap-2 rounded-lg border p-3 sm:grid-cols-2"
+                    className="grid gap-2 rounded-control border border-line p-3 sm:grid-cols-2"
                     onSubmit={(event) => {
                       event.preventDefault();
                       const form = new FormData(event.currentTarget);
@@ -856,7 +856,7 @@ export function GovernanceWorkspace({
                     </label>
                     <button
                       disabled={busy}
-                      className="justify-self-start rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm justify-self-start"
                     >
                       Registrar avaria
                     </button>
@@ -899,7 +899,7 @@ export function GovernanceWorkspace({
                     </label>
                     <button
                       disabled={busy}
-                      className="justify-self-start rounded-lg border px-3 py-2"
+                      className="pms-button-secondary pms-button-sm justify-self-start"
                     >
                       Registrar passagem
                     </button>
@@ -912,7 +912,10 @@ export function GovernanceWorkspace({
                     </summary>
                     <ol className="mt-2 grid gap-2">
                       {cycle.events.map((event) => (
-                        <li key={event.id} className="rounded-lg border p-2">
+                        <li
+                          key={event.id}
+                          className="rounded-control border border-line p-2"
+                        >
                           <strong>
                             {eventLabels[event.action] ||
                               `Evento: ${event.action.replaceAll("_", " ")}`}
@@ -943,7 +946,7 @@ export function GovernanceWorkspace({
 
       {access.canManageTemplates ? (
         <section className="pms-surface-card grid gap-3">
-          <h2 className="text-lg font-semibold">Modelos de checklist</h2>
+          <h2 className="pms-panel-title m-0">Modelos de checklist</h2>
           <ul>
             {templates
               .filter((item) => item.is_active)
@@ -998,7 +1001,7 @@ export function GovernanceWorkspace({
             </label>
             <button
               disabled={busy}
-              className="justify-self-start rounded-lg bg-[#1c6d4e] px-4 py-2 text-white"
+              className="pms-button-primary justify-self-start"
             >
               Ativar nova versão
             </button>
