@@ -19,7 +19,7 @@ type DashboardEntityActionButtonsProps = {
   deleteLabel?: string;
 };
 
-const baseButtonClassName = "rounded-lg px-[0.65rem] py-[0.45rem]";
+const baseButtonClassName = "pms-button-sm";
 
 export function DashboardEntityActionButtons({
   canRead,
@@ -43,10 +43,11 @@ export function DashboardEntityActionButtons({
         <Link
           href={viewHref}
           scroll={false}
-          className={`${baseButtonClassName} border border-[#2d6cdf] no-underline ${
+          aria-current={isViewing ? "true" : undefined}
+          className={`${baseButtonClassName} ${
             isViewing
-              ? "bg-[#e9f0ff] text-[#1b4db3]"
-              : "bg-white text-[#1b4db3]"
+              ? "pms-button-secondary border-lobby bg-lobby-soft"
+              : "pms-button-secondary"
           }`}
         >
           Visualizar dados
@@ -57,10 +58,11 @@ export function DashboardEntityActionButtons({
         <Link
           href={editHref}
           scroll={false}
-          className={`${baseButtonClassName} border border-[#0f766e] no-underline ${
+          aria-current={isEditing ? "true" : undefined}
+          className={`${baseButtonClassName} ${
             isEditing
-              ? "bg-[#ddf5f2] text-[#0a5f58]"
-              : "bg-white text-[#0a5f58]"
+              ? "pms-button-secondary border-lobby bg-lobby-soft"
+              : "pms-button-secondary"
           }`}
         >
           Editar dados
@@ -72,7 +74,7 @@ export function DashboardEntityActionButtons({
           type="button"
           disabled
           title={editDisabledTitle}
-          className={`${baseButtonClassName} cursor-not-allowed border border-[#b8dccc] bg-[#effaf5] text-[#4f8b75]`}
+          className={`${baseButtonClassName} pms-button-secondary`}
         >
           Editar dados
         </button>
@@ -83,7 +85,7 @@ export function DashboardEntityActionButtons({
           <input type="hidden" name="id" value={deleteId} />
           <button
             type="submit"
-            className={`${baseButtonClassName} border border-[#c83a3a] bg-white text-[#b00020]`}
+            className={`${baseButtonClassName} pms-button-danger`}
           >
             {deleteLabel}
           </button>
@@ -95,7 +97,7 @@ export function DashboardEntityActionButtons({
           type="button"
           disabled
           title={deleteDisabledTitle}
-          className={`${baseButtonClassName} cursor-not-allowed border border-[#f1a1a1] bg-[#fff6f6] text-[#b45353]`}
+          className={`${baseButtonClassName} pms-button-danger`}
         >
           {deleteLabel}
         </button>

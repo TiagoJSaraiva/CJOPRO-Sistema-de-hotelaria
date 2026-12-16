@@ -15,17 +15,21 @@ export default async function DashboardPage() {
     : null;
   return (
     <section className="pms-page-stack">
-      <h1 className="pms-page-title">Painel administrativo</h1>
-      <p>Prioridades operacionais e financeiras do hotel ativo.</p>
+      <header className="grid gap-1.5">
+        <h1 className="pms-page-title">Painel administrativo</h1>
+        <p className="pms-page-lead">
+          Prioridades operacionais e financeiras do hotel ativo.
+        </p>
+      </header>
       {pending ? (
         <>
           <PendingCards data={pending} />
-          <Link className="pms-link" href="/dashboard/pending">
+          <Link className="pms-link w-fit" href="/dashboard/pending">
             Abrir central de pendências
           </Link>
         </>
       ) : (
-        <p>
+        <p className="pms-empty-state max-w-[40rem]">
           {allowed
             ? "Não foi possível consultar as pendências. Tente novamente na central."
             : "Os módulos disponíveis aparecem na navegação conforme suas permissões."}

@@ -1,5 +1,5 @@
 export const DASHBOARD_CREATE_FORM_GRID_CLASS =
-  "grid gap-[0.65rem] md:grid-cols-2";
+  "grid gap-x-4 gap-y-3.5 md:grid-cols-2";
 
 type FormFieldClassNameOptions = {
   fullWidth?: boolean;

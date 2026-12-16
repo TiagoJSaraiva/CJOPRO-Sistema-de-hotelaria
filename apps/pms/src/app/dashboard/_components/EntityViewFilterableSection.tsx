@@ -54,7 +54,7 @@ export function EntityViewFilterableSection<T>({
     ) : null;
 
   return (
-    <section className="grid gap-[0.85rem]">
+    <section className="grid gap-3">
       <ViewFiltersActionsBar
         appliedFilterCount={appliedFilterCount}
         onOpen={onOpenFilters}
@@ -68,7 +68,7 @@ export function EntityViewFilterableSection<T>({
         Exibindo {filteredItems.length} de {totalCount} {itemLabelPlural}.
       </p>
 
-      <section className="grid gap-[0.75rem]">
+      <section className="grid gap-2">
         {filteredItems.length ? (
           filteredItems.map((item) => (
             <div key={getItemKey(item)}>{renderItem(item)}</div>

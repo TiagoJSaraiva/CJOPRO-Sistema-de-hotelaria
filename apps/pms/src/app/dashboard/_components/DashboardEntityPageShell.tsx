@@ -32,14 +32,10 @@ export function DashboardEntityPageShell({
         <section
           data-usage-guide={usageGuide ? `${usageGuide.id}-header` : undefined}
         >
-          {usageGuide ? (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="pms-page-title">{title}</h1>
-              <UsageGuide definition={usageGuide} />
-            </div>
-          ) : (
+          <div className="pms-page-header">
             <h1 className="pms-page-title">{title}</h1>
-          )}
+            {usageGuide ? <UsageGuide definition={usageGuide} /> : null}
+          </div>
           {placeTabsInFilterBar ? null : (
             <PermissionTabs
               activeKey={activeTabKey}
@@ -47,7 +43,9 @@ export function DashboardEntityPageShell({
               className="pms-entity-tabs-header"
             />
           )}
-          {statusContent || <OperationStatus status={status} />}
+          <div className="mt-4 empty:hidden">
+            {statusContent || <OperationStatus status={status} />}
+          </div>
         </section>
 
         {children}

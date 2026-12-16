@@ -8,9 +8,9 @@ export function DashboardAccessDeniedCard({
   message,
 }: DashboardAccessDeniedCardProps) {
   return (
-    <section className="pms-surface-card">
-      <h2 className="mt-0">{title}</h2>
-      <p>{message}</p>
+    <section className="pms-empty-state grid max-w-[40rem] gap-1 border-solid">
+      <h2 className="m-0 text-base text-ink">{title}</h2>
+      <p className="m-0">{message}</p>
     </section>
   );
 }

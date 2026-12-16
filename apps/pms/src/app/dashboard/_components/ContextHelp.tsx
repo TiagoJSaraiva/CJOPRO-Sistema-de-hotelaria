@@ -99,7 +99,7 @@ export function ContextHelp({ label, children }: ContextHelpProps) {
             setPinned(true);
           }
         }}
-        className="ml-1 inline-grid h-6 w-6 cursor-help place-items-center rounded-full border border-[#0f766e] bg-white text-xs font-bold leading-none text-[#0a5f58]"
+        className="ml-1 inline-grid h-6 w-6 cursor-help place-items-center rounded-full border border-line-strong bg-surface text-xs font-bold leading-none text-lobby hover:border-lobby"
       >
         ?
       </button>
@@ -108,7 +108,7 @@ export function ContextHelp({ label, children }: ContextHelpProps) {
             <span
               id={tooltipId}
               role="tooltip"
-              className="fixed z-[1500] rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-sm font-normal leading-relaxed text-white shadow-lg"
+              className="fixed z-[1500] rounded-control bg-ink px-3 py-2 text-sm font-normal leading-relaxed text-white shadow-overlay"
               style={{
                 top: position.top,
                 left: position.left,

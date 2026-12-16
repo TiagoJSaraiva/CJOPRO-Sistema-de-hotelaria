@@ -156,7 +156,7 @@ function GuideBackdrop({ rect }: { rect: TargetRect | null }) {
     return <div className="fixed inset-0 bg-[rgba(9,18,31,0.68)]" />;
   }
 
-  const backdropClassName = "fixed bg-[rgba(9,18,31,0.68)]";
+  const backdropClassName = "fixed bg-ink/60";
   return (
     <>
       <div
@@ -187,7 +187,7 @@ function GuideBackdrop({ rect }: { rect: TargetRect | null }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed rounded-lg ring-4 ring-[#38bdf8] ring-offset-2 ring-offset-white"
+        className="pointer-events-none fixed rounded-panel ring-[3px] ring-brass-light ring-offset-2 ring-offset-white"
         style={{
           top: rect.top,
           left: rect.left,
@@ -309,7 +309,7 @@ export function UsageGuide({
         ref={launcherRef}
         type="button"
         onClick={startGuide}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#0f766e] bg-white px-3 py-2 text-sm font-semibold text-[#0a5f58]"
+        className="pms-button-secondary pms-button-sm"
       >
         <span aria-hidden="true">?</span>
         Guia desta página
@@ -326,15 +326,18 @@ export function UsageGuide({
                 aria-labelledby={titleId}
                 aria-describedby={descriptionId}
                 tabIndex={-1}
-                className="fixed z-[1601] grid max-h-[calc(100vh-2rem)] gap-3 overflow-auto rounded-xl border border-slate-200 bg-white p-4 shadow-[0_18px_50px_rgba(15,23,42,0.3)]"
+                className="fixed z-[1601] grid max-h-[calc(100vh-2rem)] gap-3 overflow-auto rounded-panel border border-line bg-surface p-5 shadow-overlay"
                 style={panelStyle}
                 data-usage-guide-dialog={definition.id}
               >
                 <header className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="m-0 text-xs font-semibold uppercase tracking-wide text-[#0f766e]">
-                      {definition.title} · Passo {currentIndex + 1} de{" "}
-                      {availableSteps.length}
+                    <p className="m-0 text-sm text-ink-muted">
+                      Passo {currentIndex + 1} de {availableSteps.length}
+                      <span className="sr-only">
+                        {" "}
+                        do guia {definition.title}
+                      </span>
                     </p>
                     <h2 id={titleId} className="mb-0 mt-1 text-lg">
                       {currentStep.title}
@@ -343,23 +346,23 @@ export function UsageGuide({
                   <button
                     type="button"
                     onClick={closeGuide}
-                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm"
+                    className="pms-button-quiet pms-button-sm -mr-2 -mt-1"
                   >
                     Fechar
                   </button>
                 </header>
                 <p
                   id={descriptionId}
-                  className="m-0 leading-relaxed text-slate-700"
+                  className="m-0 max-w-[60ch] leading-relaxed text-ink"
                 >
                   {currentStep.description}
                 </p>
-                <footer className="flex justify-between gap-3">
+                <footer className="flex justify-between gap-3 pt-1">
                   <button
                     type="button"
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex((index) => index - 1)}
-                    className="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 font-medium disabled:cursor-not-allowed disabled:opacity-50"
+                    className="pms-button-secondary"
                   >
                     Anterior
                   </button>
@@ -370,7 +373,7 @@ export function UsageGuide({
                         ? closeGuide()
                         : setCurrentIndex((index) => index + 1)
                     }
-                    className="cursor-pointer rounded-lg bg-[#102a43] px-3 py-2 font-semibold text-white"
+                    className="pms-button-primary"
                   >
                     {isLastStep ? "Concluir" : "Próximo"}
                   </button>

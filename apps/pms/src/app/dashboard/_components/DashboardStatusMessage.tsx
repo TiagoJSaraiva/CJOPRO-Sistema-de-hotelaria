@@ -27,7 +27,7 @@ export function DashboardStatusMessage({
   return (
     <p
       role={isError ? "alert" : "status"}
-      className={`mb-0 ${isError ? "text-[#b00020]" : "text-[#1f6f51]"}`}
+      className={isError ? "pms-status-error" : "pms-status-success"}
     >
       {renderedText}
     </p>

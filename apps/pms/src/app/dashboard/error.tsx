@@ -8,9 +8,9 @@ import Link from "next/link";
  */
 export default function DashboardError({ reset }: { reset: () => void }) {
   return (
-    <section className="pms-surface-card" role="alert">
-      <h1 className="mt-0">Não foi possível carregar esta tela</h1>
-      <p>
+    <section className="pms-surface-card grid max-w-[40rem] gap-3" role="alert">
+      <h1 className="m-0 text-xl">Não foi possível carregar esta tela</h1>
+      <p className="m-0 text-ink-muted">
         Tente de novo. Se o erro continuar, volte ao início e avise o
         responsável pelo sistema.
       </p>
@@ -18,7 +18,7 @@ export default function DashboardError({ reset }: { reset: () => void }) {
         <button type="button" className="pms-button-primary" onClick={reset}>
           Tentar novamente
         </button>
-        <Link className="pms-button-secondary inline-flex" href="/dashboard">
+        <Link className="pms-button-secondary" href="/dashboard">
           Voltar ao início
         </Link>
       </div>
