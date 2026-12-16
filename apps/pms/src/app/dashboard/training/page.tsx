@@ -75,7 +75,7 @@ export default async function TrainingPage({
         className="pms-surface-card"
         data-usage-guide="training-clock-status"
       >
-        <h2 className="mt-0">Estado do cenário</h2>
+        <h2 className="pms-panel-title">Estado do cenário</h2>
         <dl className="grid gap-3 sm:grid-cols-2">
           <div>
             <dt className="font-medium">Cenário</dt>
@@ -106,10 +106,7 @@ export default async function TrainingPage({
           </div>
         </dl>
         {environment.clock_mode === "frozen" ? (
-          <p
-            role="status"
-            className="rounded-lg border border-blue-300 bg-blue-50 p-3"
-          >
+          <p role="status" className="pms-status-info mt-4">
             O relógio operacional está congelado. Sessões e controles de
             segurança continuam usando o tempo real.
           </p>
@@ -119,11 +116,11 @@ export default async function TrainingPage({
         className="pms-surface-card"
         data-usage-guide="training-clock-controls"
       >
-        <h2 className="mt-0">Controles</h2>
+        <h2 className="pms-panel-title">Controles</h2>
         <div className="grid gap-4 lg:grid-cols-3">
           <form
             action={actTrainingClockAction}
-            className="grid gap-2 rounded border p-3"
+            className="grid content-start gap-2 rounded-panel border border-line p-3"
           >
             <input
               type="hidden"
@@ -147,7 +144,7 @@ export default async function TrainingPage({
           </form>
           <form
             action={actTrainingClockAction}
-            className="grid gap-2 rounded border p-3"
+            className="grid content-start gap-2 rounded-panel border border-line p-3"
           >
             <input
               type="hidden"
@@ -173,7 +170,7 @@ export default async function TrainingPage({
           </form>
           <form
             action={actTrainingClockAction}
-            className="grid gap-2 rounded border p-3"
+            className="grid content-start gap-2 rounded-panel border border-line p-3"
           >
             <input
               type="hidden"
@@ -214,7 +211,7 @@ export default async function TrainingPage({
         </div>
         <form
           action={actTrainingClockAction}
-          className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3"
+          className="mt-4 rounded-control border border-warn/30 bg-warn-soft p-3"
         >
           <input
             type="hidden"
@@ -238,7 +235,7 @@ export default async function TrainingPage({
             Retomar tempo real
           </button>
         </form>
-        <p className="mt-4 text-sm text-slate-600">
+        <p className="mt-4 text-sm text-ink-muted">
           A restauração destrutiva de cenários existe somente no comando{" "}
           <code>pnpm training reset</code>; ela nunca é oferecida nesta página.
         </p>
