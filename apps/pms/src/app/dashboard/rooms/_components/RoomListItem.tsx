@@ -61,7 +61,7 @@ function RoomDataPreview({ room }: { room: AdminRoom }) {
         room.status === "blocked" ? (
           <Link
             href={`/dashboard/maintenance/view?room_id=${room.id}`}
-            className="mt-1 inline-block font-semibold text-[#0f766e]"
+            className="mt-1 inline-block font-semibold text-lobby"
           >
             Ver manutenção
           </Link>
@@ -69,7 +69,7 @@ function RoomDataPreview({ room }: { room: AdminRoom }) {
         {operational?.readiness !== "ready" ? (
           <Link
             href={`/dashboard/governance?room_id=${room.id}`}
-            className="ml-3 mt-1 inline-block font-semibold text-[#0f766e]"
+            className="ml-3 mt-1 inline-block font-semibold text-lobby"
           >
             Ver governança
           </Link>
@@ -157,10 +157,7 @@ function RoomEditForm({ room }: { room: AdminRoom }) {
         />
       </div>
 
-      <button
-        type="submit"
-        className="justify-self-start rounded-lg border-0 bg-[#1c6d4e] px-[0.75rem] py-[0.55rem] text-white"
-      >
+      <button type="submit" className="pms-button-primary justify-self-start">
         Salvar alterações
       </button>
     </form>
