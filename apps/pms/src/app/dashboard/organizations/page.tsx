@@ -106,7 +106,7 @@ export default async function OrganizationsPage({
             className="pms-surface-card"
             data-usage-guide="organization-identity"
           >
-            <h2 className="mt-0">Nova organização</h2>
+            <h2 className="pms-panel-title">Nova organização</h2>
             <form
               action={createOrganizationAction}
               className="grid gap-3 md:grid-cols-3"
@@ -159,10 +159,13 @@ export default async function OrganizationsPage({
           className="pms-surface-card"
           data-usage-guide="organization-roles"
         >
-          <h2 className="mt-0">Identidades e papéis</h2>
+          <h2 className="pms-panel-title">Identidades e papéis</h2>
           <div className="grid gap-2">
             {items.map((o) => (
-              <article className="rounded border p-3" key={o.id}>
+              <article
+                className="rounded-control border border-line p-3"
+                key={o.id}
+              >
                 <strong>{o.trade_name || o.legal_name}</strong>
                 <p className="mb-1 text-sm">
                   {o.legal_name} · {o.tax_id || "sem documento"}
@@ -188,7 +191,7 @@ export default async function OrganizationsPage({
             className="pms-surface-card"
             data-usage-guide="organization-overview"
           >
-            <h2 className="mt-0">
+            <h2 className="pms-panel-title">
               Visão consolidada de {overview.trade_name || overview.legal_name}
             </h2>
             <div className="grid gap-2 md:grid-cols-2">
@@ -204,7 +207,10 @@ export default async function OrganizationsPage({
               ]
                 .filter((entry) => entry[1] !== null && entry[1] !== undefined)
                 .map(([title, values]) => (
-                  <article className="rounded border p-3" key={String(title)}>
+                  <article
+                    className="rounded-control border border-line p-3"
+                    key={String(title)}
+                  >
                     <strong>{String(title)}</strong>
                     <p className="m-0 text-sm">
                       {Array.isArray(values) ? values.length : 0} registro(s)
@@ -218,7 +224,7 @@ export default async function OrganizationsPage({
                 <h3 className="m-0">Divergências cadastrais</h3>
                 {overview.conflicts.map((conflict) => (
                   <article
-                    className="rounded border border-amber-300 bg-amber-50 p-3"
+                    className="rounded-control border border-warn/30 bg-warn-soft p-3"
                     key={conflict.id}
                   >
                     <strong>{conflict.role_type}</strong>
@@ -268,7 +274,7 @@ export default async function OrganizationsPage({
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 <form
                   action={actOrganizationAction}
-                  className="rounded border p-3 grid gap-2"
+                  className="rounded-control border border-line p-3 grid gap-2"
                 >
                   <h3 className="m-0">Consolidar cadastro</h3>
                   <input type="hidden" name="id" value={overview.id} />
@@ -307,7 +313,7 @@ export default async function OrganizationsPage({
                 </form>
                 <form
                   action={actOrganizationAction}
-                  className="rounded border p-3 grid gap-2"
+                  className="rounded-control border border-line p-3 grid gap-2"
                 >
                   <h3 className="m-0">Separar um papel</h3>
                   <input type="hidden" name="id" value={overview.id} />
